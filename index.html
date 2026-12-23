@@ -454,7 +454,7 @@ function leaves(b, v) {
 }
 const SPECIAL = /^(?!!).*(roshChodesh|cholHamoed|chanukah|purim|aseretYemeiTeshuva|fastDay|motzaeiShabbat|talUmatar|mashivHaruach|avinuMalkeinu|omer\b|ledavid|asaraBTevet|taanitEsther|tzomTammuz|tishaBav)/;
 let menN = 0; // the words about the menorah stay behind a button
-const men = (l, i) => { const k = MENORAH.indexOf('<p'), id = 'm' + menN++; return `<div class="men" data-l="${l}" data-i="${i}.5">${MENORAH.slice(0, k)}</div><button class="off ex" data-x="${id}">＋ על צורת המנורה</button><div data-y="${id}" hidden><div class="men">${MENORAH.slice(k)}</div></div>`; };
+const men = (l, i) => { const k = MENORAH.indexOf('</svg>') + 6, id = 'm' + menN++; return `<div class="men" data-l="${l}" data-i="${i}.5">${MENORAH.slice(0, k)}</div><button class="off ex" data-x="${id}">＋ על צורת המנורה</button><div data-y="${id}" hidden><div class="men">${MENORAH.slice(k)}</div></div>`; };
 // Ksav Ashuris only: the Shem as the user's siddur prints it, Adnus inside the last he and the two woven together after it.
 // Where it is read Elokim (chirik under the vav) it stays as it is.
 const SHEM = /(י[\u0591-\u05c7]*ה[\u0591-\u05c7]*ו(?![\u0591-\u05c7]*\u05b4)[\u0591-\u05c7]*)ה(?![\u0591-\u05bd\u05bf\u05c1-\u05c7א-ת])/;
