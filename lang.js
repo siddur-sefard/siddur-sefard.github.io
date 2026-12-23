@@ -110,6 +110,17 @@ const _ = (k, ...a) => { const x = LX[k], l = LNG, s = x && (l === 'en' ? x[0] :
 סוף ספר תהילים|End of Sefer Tehillim|סוף ספר תהלים
 סבב חדש|New round|א נייער סיבוב
 שוחזר ✓|Restored ✓|צוריקגעברענגט ✓
+שמות בפרק קי״ט|Names in Kapitel 119|נעמען אין קאפיטל קי״ט
+הפסוקים לפי אותיות השם|The pesukim for each letter of a name|די פסוקים לויט די אותיות פונעם נאמען
+כתוב שם, ותקבל את הפסוקים של כל אות לפי הסדר.|Type a name and get the pesukim of each letter, in order.|שרייבט א נאמען, און באקומט די פסוקים פון יעדן אות לויטן סדר.
+Type the name in Hebrew letters||שרייבט דעם נאמען מיט אידישע אותיות|כתוב את השם באותיות עבריות
+Hebrew letters||אותיות|אותיות
+רווח|Space
+להוסיף {0}|Add {0}|צולייגן {0}
+לעילוי נשמת|For a neshamah|לעילוי נשמת
+יש נוהגים, לחולה|Some say this for a choleh|טייל זאגן עס פאר א חולה
+פתח את הפסוקים|Open the pesukim|עפן די פסוקים
+שמות שמורים|Saved names|געהיטענע נעמען
 Finish the sefer||ענדיג דעם ספר|סיום הספר
 My own pace||אין מיין טעמפא|בקצב שלי
 Weekly||יעדע וואך|כל שבוע

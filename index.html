@@ -60,7 +60,7 @@ h2{font:700 19px/1.2 "Noto Serif Hebrew",serif;color:var(--rub);margin:0 0 6px}
 #sr{grid-column:1/-1}.wrap.finding>section:not(#sr){display:none}#found{margin-top:8px}
 #zl{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;min-height:56px;padding:8px 18px;border-radius:14px;background:var(--card);margin-top:10px;font-size:17px}#zl b{color:var(--rub)}#zl i{flex:none;font-style:normal;color:var(--soft);font-size:14px}#zl bdi{font-variant-numeric:tabular-nums}#zl:active{opacity:.45}
 #today{margin-top:10px}#toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}#marks:not(:empty){margin-bottom:22px}
-[dir=ltr] .item::after{content:"›"}[dir=ltr] #cover .ico{margin:-6px -10px 0 0}#teh[dir=ltr] [data-t=home] svg{transform:scaleX(-1)}
+[dir=ltr] .item:not(.x)::after{content:"›"}[dir=ltr] #cover .ico{margin:-6px -10px 0 0}#teh[dir=ltr] [data-t=home] svg{transform:scaleX(-1)}
 .langs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:4px 0 12px}.langs button{min-height:58px;border-radius:12px;background:var(--card);text-align:center;font:700 19px/1.2 "Noto Serif Hebrew",serif}.langs button[aria-pressed=true]{background:var(--cover);color:#fff}
 .lat .off,.lat .warn,.lat .lt,.lat .done{direction:ltr}.lat .off{text-align:left}
 @media(min-width:640px){.wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -78,6 +78,11 @@ h2{font:700 19px/1.2 "Noto Serif Hebrew",serif;color:var(--rub);margin:0 0 6px}
 <style>
 #tehgo{display:flex;align-items:center;gap:14px;width:100%;margin-top:10px;background:var(--card);border-radius:14px;padding:12px 18px;min-height:64px}
 #tehgo b{font:700 23px/1.1 "Noto Serif Hebrew",serif}#tehgo span{flex:1;font-size:14px;line-height:1.35;color:var(--soft)}#tehgo strong{font-size:22px;color:var(--rub);line-height:1}#tehgo small{display:block;font-size:13px;color:var(--soft);font-weight:400;margin-top:3px}#tehgo div{text-align:center}
+#nmb{display:flex;width:100%;align-items:center;gap:14px;min-height:60px;padding:10px 18px;margin:0 0 22px;border-radius:14px;background:var(--card)}#nmb b{font:700 20px/1.2 "Noto Serif Hebrew",serif;color:var(--rub);flex:none}#nmb span{font-size:14px;line-height:1.35;color:var(--soft)}#nmb:active{opacity:.45}
+.nmi input{padding-inline:20px!important;font-size:22px!important}.pad{margin:8px 0;font-size:14px;color:var(--soft)}.pad summary{min-height:40px;line-height:40px}.pad div{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px}.pad button{height:42px;border-radius:8px;background:var(--card);color:var(--ink);text-align:center;font-size:19px}
+.ck{flex:none;width:28px;height:28px;border:2px solid var(--line);border-radius:8px;display:grid;place-items:center;font-style:normal;font-weight:700}[aria-pressed=true]>.ck{background:var(--cover);border-color:var(--cover);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px 16px;margin:14px 0 10px}.chips span{display:flex;gap:4px}.chips i{font:700 20px/36px "Noto Serif Hebrew",serif;width:34px;border-radius:8px;background:var(--now);color:var(--nowink);text-align:center}.chips p{margin:0;color:var(--rub)}
+.wd{color:light-dark(#d3bfc7,#5b4450);font-size:1.35em}.wd b{color:var(--rub)}
 #teh{overflow-y:auto;padding:0}
 #tcover{background:var(--cover);color:#fff;padding:12px calc(env(safe-area-inset-right) + 20px) 26px calc(env(safe-area-inset-left) + 20px)}
 #tcover .row{display:flex;align-items:center;gap:6px}#tcover h1{flex:1;font:700 32px/1.1 "Noto Serif Hebrew",serif;margin:0}#tcover button.ico{width:44px;height:44px;display:grid;place-items:center;flex:none}
@@ -156,6 +161,17 @@ h2{font:700 19px/1.2 "Noto Serif Hebrew",serif;color:var(--rub);margin:0 0 6px}
 #read.wide #bar,#read.wide.full #bar{display:flex;position:absolute;z-index:2;top:calc(max(40px,env(safe-area-inset-top)) + 8px);right:env(safe-area-inset-right);width:50px;height:auto;flex-direction:column;gap:8px;padding:0;border:0;touch-action:none}
 #read.wide #where{flex:none;order:-1;font-size:0;width:46px}#read.wide #where::after{content:"☰";font-size:23px}
 #read.wide #text{max-width:1080px}
+/* open and wider than tall: the middle of the text is the crease of the phone, so both sides give up the same width; the buttons stand under the clock */
+#read.book{padding-inline:0}#read.book #box{margin-right:0}#read.book #cap{padding-inline:var(--m)}#read.wide.book #foot,#read.wide.book.full #foot{margin-inline:var(--m)}
+#read.wide.book #bar,#read.wide.book.full #bar{right:0;width:var(--m);align-items:center}
+#read.wide.book.clock #bar,#read.wide.book.clock.full #bar{top:max(126px,19%);padding-right:calc(var(--m)*.33);gap:10px}
+#read.wide.book.clock.left #bar,#read.wide.book.clock.left.full #bar{right:auto;left:0;padding:0 0 0 calc(var(--m)*.33)}
+/* a page being turned */
+#leaf{position:absolute;inset:0;z-index:1;overflow:hidden;perspective:2600px;pointer-events:none}
+#leaf .pn{position:absolute;top:0;bottom:0;overflow:hidden;background:var(--bg);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+#leaf .lf{position:absolute;top:0;bottom:0;-webkit-transform-style:preserve-3d;transform-style:preserve-3d;will-change:transform}
+#leaf .bk{-webkit-transform:rotateY(180deg);transform:rotateY(180deg)}
+#leaf .gh{position:absolute;top:0;bottom:0}#leaf .sh{position:absolute;inset:0;opacity:0}
 /* closed phone: the text owns the whole screen and the menu floats over it */
 #read.slim #bar{position:absolute;z-index:2;top:env(safe-area-inset-top);inset-inline:env(safe-area-inset-right) env(safe-area-inset-left);background:var(--bg);transition:transform .2s}
 #read.slim.full #bar{display:flex;transform:translateY(calc(-101% - env(safe-area-inset-top)));visibility:hidden;transition:transform .2s,visibility 0s .2s}
@@ -273,11 +289,12 @@ $('zl').onclick = () => { C = clock(); const Z = zmanim(), nx = Z.find(z => C.z[
 const lab = m => { const r = D[m.id]; return r ? gname(m.b) + ' · ' + _(r.t) : m.label; };
 const NAMES = {"Upon Arising": "סדר השכמת הבוקר", "Weekday Shacharit": "שחרית לימות החול", "Additional Prayers": "תוספות אחרי שחרית", "Weekday Mincha": "מנחה לימות החול", "Weekday Maariv": "ערבית לימות החול", "Lag BaOmer Songs": "שירים לל\"ג בעומר", "Various Blessings": "ברכות ותפילות שונות", "Birchat HaMazon": "סדר ברכת המזון", "Blessings": "ברכות הנהנין", "Shabbat Eve Mincha": "מנחה לערב שבת", "Shabbat Eve Maariv": "ערבית של שבת", "Shabbat Evening Meal": "סעודת ליל שבת", "Shabbat Morning Services": "שחרית של שבת", "Shabbat Day Meal": "סעודת שבת", "Shabbat Mincha": "מנחה לשבת קודש", "Third Meal": "סעודה שלישית", "Motzaei Shabbat": "למוצאי שבת", "Rosh Chodesh": "לראש חודש", "Holidays": "לשלש רגלים", "Nissan": "ניסן", "Pesach Haggadah": "הגדה של פסח", "Sukkot": "סוכות", "Simchat Torah": "שמחת תורה", "Yotzerot": "יוצרות", "Chanukah": "חנוכה", "Purim": "פורים", "Fast Days": "תעניות ואבלות", "Torah Readings": "סדר הקריאות", "Various Prayers & Segulot": "תפילות וסגולות שונות", "Musaf": "מוסף של שבת"};
 const SHELF = [['ימי החול', ['Upon Arising', 'Additional Prayers', 'Bedtime Shema', 'Kiddush Levanah', 'Torah Readings', 'Priestly Blessing']], ['ברכות', ['Mealtime Blessings', 'Birchat HaMazon', 'Blessings', 'Various Blessings']], ['שבת', ['Eruv Tavshilin', 'Shabbat Candle Lighting', 'Shabbat Eve Mincha', 'Kabbalat Shabbat', 'Shabbat Eve Maariv', 'Shabbat Evening Meal', 'Shabbat Morning Services', 'Musaf', 'Shabbat Day Meal', 'Shabbat Mincha', 'Third Meal', 'Motzaei Shabbat']], ['ראש חודש ומועדים', ['Rosh Chodesh', 'Holidays', 'Nissan', 'Pesach Haggadah', 'Lag BaOmer Songs', 'Shavuot', 'Sukkot', 'Shaking Lulav', 'Simchat Torah', 'Chanukah', 'Purim', 'Yotzerot', 'Fast Days']], ['תפילות וסגולות', ['Various Prayers & Segulot']]];
-const gname = g => _(isT(g) ? 'תהילים' : HELP[g] || NAMES[g] || (order.find(r => r.g === g) || { t: '' }).t);
+const gname = g => isN(g) ? _('פרק {0}', G(119)) + ': ' + g.slice(2) : _(isT(g) ? 'תהילים' : HELP[g] || NAMES[g] || (order.find(r => r.g === g) || { t: '' }).t);
 function toc() { $('toc').innerHTML = SHELF.map((s, i) => link(_(s[0]), '', `data-shelf="${i}"`)).join(''); }
 
 // ---- Tehillim: where I'm up to, what I've said, and four ribbons
 const isT = b => typeof b === 'string' && b.startsWith('T:');
+const isN = b => typeof b === 'string' && b.startsWith('N:'); // a name said letter by letter in kapitel 119
 const TKEY = 'my-siddur-tehillim-1', INK = ['#a3244b', '#1a7190', '#3b7446', '#8a5a0c'];
 const te = { main: { u: 0, i: 0, r: 0 }, plan: 'free', log: {}, from: null, rib: ['סימניה א׳', 'סימניה ב׳', 'סימניה ג׳', 'סימניה ד׳'].map(name => ({ name })) };
 try { Object.assign(te, JSON.parse(localStorage.getItem(TKEY) || '{}')); } catch (e) {}
@@ -348,12 +365,38 @@ function teh() {
     <button id="tgo" data-t="go">${g.over ? _('סיימת את של היום ✓') : _('המשך: {0}', pname(g.u))}<small>${g.over ? _('אפשר להמשיך מ{0}', pname(te.main.u)) : P ? _('תהילים של {0} · נשארו {1} מתוך {2}', P.t, g.left.length, P.L.length) : pasuk(g)}</small></button></header>
   <div class="ribs">${te.rib.map((x, k) => `<button class="rib ${x.u === undefined ? 'no' : ''}" style="--c:${INK[k]}" data-t="rib" data-n="${k}">${x.u === undefined ? '<b>＋</b>' : `<b>${G(PART[x.u][0])}</b>`}${esc(rib(x))}</button>`).join('')}</div>
   <div class="wrap"><section>
+    <button id="nmb" data-t="name"><b>${_('שמות בפרק קי״ט')}</b><span>${_('הפסוקים לפי אותיות השם')}</span></button>
     ${P ? `<h2>${_('תהילים של {0}', P.t)}</h2><div class="meter"><i style="width:${doneP / P.L.length * 100}%"></i></div><p style="margin:0 0 18px;color:var(--soft);font-size:14px">${_('{0} מתוך {1}', doneP, P.L.length)}</p>` : ''}
     <div class="nums"><div><b>${num(sum(d, d))}</b>${_('היום')}</div><div><b>${num(sum(w0, d))}</b>${_('השבוע')}<small>${_('שבוע שעבר {0}', num(sum(w0 - 7, w0 - 1)))}</small></div><div><b>${num(sum(m0, d))}</b>${_(Day.name(h))}<small>${_(Day.name(Day.heb(m0 - 1)))} ${num(sum(lm, m0 - 1))}</small></div></div>
     <div class="week">${seven}</div></section>
   <section><h2>${_('הסבב הזה: {0} מתוך 150', `<bdi>${num(R.n)}</bdi>`)}</h2><div class="meter"><i style="width:${R.n / 1.5}%"></i></div>${R.full ? `<p style="margin:4px 0 0;font-weight:700">${R.full === 1 ? _('סיימת את כל התהילים פעם אחת') : _('סיימת את כל התהילים {0} פעמים', R.full)}</p>` : ''}${grid()}</section></div>`;
 }
 const doneBtn = (r, l) => { const y = saidOn(r.u), last = r.u === book_last(r); return `<button class="done${y ? ' y' : ''}" data-t="done" data-u="${r.u}" data-l="${l}" data-i="${r.s.length}">${_(y ? '✓ נאמר' : 'סיימתי')}${last ? _(' · המשך') : ''}</button>`; };
+// ---- a name in kapitel 119: each letter of it is a stanza of eight pesukim
+const ABC = 'אבגדהוזחטיכלמנסעפצקרשת', FIN = { 'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' };
+const heb119 = s => s.replace(/[\u0591-\u05bd\u05bf-\u05c7׳״'"]/g, '').replace(/ײ/g, 'יי').replace(/ױ/g, 'וי').replace(/װ/g, 'וו').replace(/[^א-ת]+/g, ' ').trim();
+function spell(name) {
+  const L = [], u = uOf(119);
+  heb119(name).split(' ').filter(Boolean).forEach(w => [...w].forEach((c, j) => {
+    const k = ABC.indexOf(FIN[c] || c), s = TR.length ? TR[u + (k > 11)].s.slice(k % 12 * 8, k % 12 * 8 + 8) : [];
+    L.push({ id: 'N/' + L.length, g: 'N', sub: w, t: ABC[k] + '׳', hh: '<span class="wd">' + [...w].map((x, i) => i === j ? `<b>${x}</b>` : x).join('') + '</span>', s, w: null });
+  }));
+  return L;
+}
+let nm = { t: '', n: false, k: false };
+const full119 = () => [heb119(nm.t), nm.n && 'נשמה', nm.k && 'קרע שטן'].filter(Boolean).join(' ');
+const chips = () => { const x = full119(); return x ? x.split(' ').map(w => `<span>${[...w].map(c => `<i>${FIN[c] || c}</i>`).join('')}</span>`).join('') : /[a-z]/i.test(nm.t) ? `<p>${_('Type the name in Hebrew letters')}</p>` : ''; };
+function nameSheet() {
+  const chk = (k, t, s) => `<button class="item x" data-t="nopt" data-n="${k}" aria-pressed="${nm[k]}"><span>${t}<small>${s}</small></span><i class="ck">${nm[k] ? '✓' : ''}</i></button>`, old = st.names || [];
+  show(_('שמות בפרק קי״ט'), `<p style="margin:0 0 10px;color:var(--soft);font-size:14px">${_('כתוב שם, ותקבל את הפסוקים של כל אות לפי הסדר.')}</p>
+  <div class="find nmi" dir="rtl"><input id="nmt" autocomplete="off" autocorrect="off" spellcheck="false" lang="he" placeholder="יעקב בן שלמה" value="${esc(nm.t)}"></div>
+  <details class="pad" ${st.lang === 'en' ? 'open' : ''}><summary>${_('Hebrew letters')}</summary><div dir="rtl">${[...ABC].map(c => `<button data-t="nkey" data-v="${c}">${c}</button>`).join('')}<button data-t="nkey" data-v=" " style="grid-column:span 3">${_('רווח')}</button><button data-t="nkey" data-v="" aria-label="Delete" style="grid-column:span 2">⌫</button></div></details>
+  ${chk('n', _('להוסיף {0}', 'נשמה'), _('לעילוי נשמת'))}${chk('k', _('להוסיף {0}', 'קרע שטן'), _('יש נוהגים, לחולה'))}
+  <div class="chips" id="chips" dir="rtl">${chips()}</div><button class="big" data-t="ngo">${_('פתח את הפסוקים')}</button>
+  ${old.length ? `<p style="font-weight:700;margin:16px 0 0">${_('שמות שמורים')}</p>` + old.map((x, i) => `<div style="display:flex">${link(esc(x), '', `data-t="nuse" data-n="${i}"`)}<button data-t="ndel" data-n="${i}" aria-label="Remove" style="width:44px;text-align:center;color:var(--soft);font-size:22px;border-bottom:1px solid var(--line)">×</button></div>`).join('') : ''}`);
+  $('nmt').oninput = e => { nm.t = e.target.value; $('chips').innerHTML = chips(); };
+}
+const goName = x => { if (!spell(x).length) return; st.names = [x, ...(st.names || []).filter(y => y !== x)].slice(0, 12); save(); shut(); open('N:' + x); };
 const book_last = r => CH[r.ch][CH[r.ch].length - 1];
 let toast; const tell = t => { $('say').textContent = t; $('say').hidden = false; clearTimeout(toast); toast = setTimeout(() => { $('say').hidden = true; }, 1900); };
 const openT = (p, tr) => { next = tr; open('T:' + TR[p.u].ch, 'T/' + p.u, p.i || 0, p.r || 0); };
@@ -388,6 +431,12 @@ function tap(d, b) {
   else if (d.t === 'view') { if (TR.length) { $('home').hidden = true; $('teh').hidden = false; $('teh').scrollTop = 0; teh(); } }
   else if (d.t === 'go') openT(goal(), 'main');
   else if (d.t === 'opts') opts();
+  else if (d.t === 'name') { nm = { t: '', n: false, k: false }; nameSheet(); }
+  else if (d.t === 'nopt') { nm[d.n] = !nm[d.n]; const y = $('sheet').scrollTop; nameSheet(); $('sheet').scrollTop = y; }
+  else if (d.t === 'nkey') { nm.t = d.v ? nm.t + d.v : nm.t.slice(0, -1); $('nmt').value = nm.t; $('chips').innerHTML = chips(); }
+  else if (d.t === 'ngo') { if (full119()) goName(full119()); else $('nmt').focus(); }
+  else if (d.t === 'nuse') goName(st.names[n]);
+  else if (d.t === 'ndel') { st.names.splice(n, 1); save(); nameSheet(); }
   else if (d.t === 'cap') { shut(); openT({ u: +d.c }, 'free'); }
   else if (d.t === 'rib') { if (te.rib[n].u === undefined) tell(_('פתח פרק ולחץ על הסימניה')); else openT(te.rib[n], 'free'); }
   else if (d.t === 'put') { Object.assign(te.rib[n], here()); tsave(); shut(); status(); tell(rib(te.rib[n]) + ': ' + pname(te.rib[n].u)); }
@@ -466,6 +515,7 @@ function reading(b, v) {
   return { id: `Weekday ${b === 'mincha' ? 'Mincha' : 'Shacharit'}/Reading`, g: 'Weekday', t: _('קריאת התורה: {0}', PARSHA(t)), s: S };
 }
 function leaves(b, v) {
+  if (isN(b)) return spell(b.slice(2));
   if (isT(b)) return CH[+b.slice(2)].map(u => TR[u]);
   if (!HELP[b]) return order.filter(r => r.g === b);
   let L = order.filter(r => r.g === 'Weekday ' + b[0].toUpperCase() + b.slice(1) || (b === 'shacharit' && r.g === 'Upon Arising'));
@@ -500,7 +550,7 @@ function shem(root) {
 // Scrolling always starts at the first section; pages start near the place and fetch earlier ones when turned back.
 let S = [], upto = [], lo = 0, hi = 0, notice = '', job, touching = false;
 function put(a, b, front) {
-  const d = document.createElement('div'); let t = S.slice(a, b).map(x => x[1]).join(''); if (!isT(book.b)) t = t.replace(/־/g, ' '); // no makaf, as in the printed siddur
+  const d = document.createElement('div'); let t = S.slice(a, b).map(x => x[1]).join(''); if (!isT(book.b) && !isN(book.b)) t = t.replace(/־/g, ' '); // no makaf, as in the printed siddur
   d.innerHTML = (a === 0 ? notice : '') + t; shem(d); indent(d);
   const T = [...d.querySelectorAll(':scope > .lt')]; $('text')[front ? 'prepend' : 'append'](...d.childNodes); return T;
 }
@@ -602,7 +652,7 @@ function draw(b) {
       if (/למנצח בנגינו?ת מזמור שיר אלהים/.test(bare(P.map(p => p[1]).join('')))) out0(men(li, i));
     });
     flush(); fl(); body += tail; if (r.id === 'T/66') body += men(li, r.s.length - 1);
-    const title = `<div class="lt${r.h === '' ? ' no' : ''}" data-l="${li}" data-i="0"><span>${r.h === '' ? '' : esc(_(r.h || r.t))}</span></div>`;
+    const title = `<div class="lt${r.h === '' ? ' no' : ''}" data-l="${li}" data-i="0"><span>${r.hh || (r.h === '' ? '' : esc(_(r.h || r.t)))}</span></div>`;
     if (!body) { r.on = false; return; } let out = '';
     if (r.u !== undefined) body += doneBtn(r, li);
     if (leafOn && r.fold && (HELP[b] || b === 'Blessings')) out += `<button class="off ex" data-x="${n}">＋ ${esc(_(r.fold))}</button><div data-y="${n++}" hidden>${title + body}</div>`;
@@ -630,19 +680,25 @@ function indent(root) {
 }
 const PER = { stam: .594, serif: .5, sans: .5, art: .5 };
 let laid = '';
+// partly folded, where the phone tells (still a preview in Safari 27.1): then it is always two pages, whatever the setting
+const BENT = matchMedia('(horizontal-viewport-segments: 2)'), bent = () => BENT.matches || navigator.devicePosture?.type === 'folded';
+BENT.addEventListener?.('change', () => { laid = ''; turned(); }); navigator.devicePosture?.addEventListener?.('change', () => { laid = ''; turned(); });
 const size = () => [$('box').clientWidth, $('box').clientHeight, $('probe').offsetWidth, $('probeL').offsetWidth].join();
 function lay() {
   let w = document.body.clientWidth; if (!w || $('read').hidden) return;
   const narrow = w < 640, slim = narrow || document.body.clientHeight < 575, right = $('probe').offsetWidth >= 38, left = !right && $('probeL').offsetWidth >= 38, rail = slim && (right || left);
-  $('read').classList.toggle('slim', slim); $('read').classList.toggle('wide', !slim); $('read').classList.toggle('rail', rail); $('read').classList.toggle('left', rail && left);
-  w = Math.floor($('box').getBoundingClientRect().width / 2) * 2; const wide = !narrow && w >= 560;
-  paged = st.layout === 'pages' || (st.layout === 'auto' && wide);
+  $('read').classList.toggle('slim', slim); $('read').classList.toggle('wide', !slim); $('read').classList.toggle('rail', rail); 
+  // the crease runs down the middle of the open phone when it is wider than tall
+  const cl = $('read').classList, inset = Math.max($('probe').offsetWidth, $('probeL').offsetWidth), bk = !slim && w > document.body.clientHeight, m = Math.max(inset, 50), side = bk ? m - 20 : 0;
+  leafOff(); cl.toggle('book', bk); cl.toggle('clock', bk && inset >= 38); cl.toggle('left', (rail || bk) && left); $('read').style.setProperty('--m', m + 'px');
+  w = Math.floor($('box').getBoundingClientRect().width / 2) * 2 - 2 * side; const wide = !narrow && w >= 560;
+  paged = st.layout === 'pages' || (st.layout === 'auto' && wide) || (bk && bent());
   const h = $('box').clientHeight;
   const two = paged && wide, p = two ? 26 : narrow ? 13 : 18; W = w;
   document.documentElement.style.setProperty('--fs', st.fs + 'px');
   flow.className = (paged ? 'paged' : '') + ' ' + st.font;
   // the number of columns is stated, and the width is whole and even: a screen 790.86 points wide would otherwise fall back to one column
-  flow.style.width = w + 'px'; flow.style.setProperty('--cc', two ? 2 : 1);
+  flow.style.width = w + 'px'; flow.style.right = side + ($('box').getBoundingClientRect().width - 2 * side - w) / 2 + 'px'; flow.style.setProperty('--cc', two ? 2 : 1);
   flow.style.setProperty('--ph', h + 'px'); flow.style.setProperty('--p', p + 'px'); flow.style.setProperty('--cw', (two ? w / 2 - 2 * p : w - 2 * p) + 'px');
   $('fold').hidden = !two;
   build(); reserve(); count(); restore(); laid = size(); more();
@@ -656,7 +712,9 @@ function reserve(T = [...$('text').querySelectorAll(':scope > .lt')]) {
 }
 // the floating menu covers the top line while it is showing
 const lead = () => { const c = $('read').classList; return c.contains('slim') && !c.contains('rail') && !c.contains('full') && !paged ? 54 : 6; };
-const count = () => { pages = paged ? Math.max(1, Math.ceil((flow.scrollWidth - 30) / W)) : 1; };
+// a full last page always has room to be turned to, even when it is half empty
+const end1 = document.createElement('div'); end1.style.cssText = 'position:absolute;top:0;width:1px;height:1px';
+const count = () => { const x = flow.scrollLeft; end1.remove(); pages = paged ? Math.max(1, Math.ceil((flow.scrollWidth - 30) / W)) : 1; if (paged) { end1.style.right = pages * W - 1 + 'px'; flow.append(end1); flow.scrollLeft = x; } };
 const el = p => (!p.i && !p.r && flow.querySelector(`.lt[data-l="${p.l}"]`)) || flow.querySelector(`[data-l="${p.l}"][data-i="${p.i}"]:not(.lt)`) || flow.querySelector(`[data-l="${p.l}"]`);
 function restore() {
   const e = el(place); if (!e) return;
@@ -668,14 +726,67 @@ function restore() {
   } else { const r = top.getBoundingClientRect(); flow.scrollTop += r.top - flow.getBoundingClientRect().top + r.height * place.r - lead(); lastY = flow.scrollTop; status(); }
 }
 const pageOf = r => Math.floor((flow.getBoundingClientRect().right - (r.left + r.right) / 2 - flow.scrollLeft) / W + 1e-6);
-let anim;
+let leaf = null; const leafOff = () => { if (leaf) { const x = leaf; leaf = null; x.el.remove(); } };
+const calm = matchMedia('(prefers-reduced-motion:reduce)');
 function turn(p, still) {
-  anim?.cancel(); const fwd = p > page; while (p >= pages - 1 && hi < S.length) grow();
+  if (!still) { const f = flip(p); if (f) f.end(true); return; }
+  leafOff(); toPage(p); status();
+}
+function toPage(p) {
+  while (p >= pages - 1 && hi < S.length) grow();
   if (p < 0 && lo > 0) { flow.scrollLeft = 0; page = -1; p = Math.max(0, back()); }
-  const q = Math.max(0, Math.min(pages - 1, p)); if (!still && q === page && p !== page) return; page = q;
-  flow.scrollLeft = -page * W;
-  if (!still) { hide(true); note(); if (!matchMedia('(prefers-reduced-motion:reduce)').matches) anim = $('text').animate([{ opacity: .25, transform: `translateX(${fwd ? -22 : 22}px)` }, { opacity: 1, transform: 'none' }], { duration: 150, easing: 'ease-out' }); }
-  status();
+  page = Math.max(0, Math.min(pages - 1, p)); flow.scrollLeft = -page * W;
+}
+// A page picked up by its edge. The text is already on the new page underneath; copies of the old and new pages lie on top and turn.
+// flip() picks it up, set(0..1) moves it with the finger, end() lets it fall one way or the other.
+function flip(p) {
+  leafOff(); const was = page, fwd = p > page; if (p < 0 && lo <= 0) return null;
+  toPage(p); if (page === was && fwd) return null;
+  const from = fwd ? page - 1 : page + 1, to = page, undo = () => { page = Math.min(pages - 1, from); flow.scrollLeft = -page * W; };
+  const done = ok => { if (ok) { hide(true); note(); } else undo(); status(); };
+  if (calm.matches) return { set() {}, end: done };
+  const bw = $('box').clientWidth, two = getComputedStyle(flow).getPropertyValue('--cc').trim() === '2', E = (c, css = '') => { const e = document.createElement('div'); e.className = c; e.style.cssText = css; return e; };
+  const el = E(''); el.id = 'leaf'; $('box').append(el);
+  const G = { [from]: () => ghost(from), [to]: () => ghost(to) }, late = [];
+  // one half of the open book (or the whole small page), showing its part of the given page
+  const pane = (half, pg, cls = '') => { const w = half === 'all' ? bw : bw / 2, e = E('pn ' + cls, `width:${w}px;${half === 'l' ? 'left' : 'right'}:0`), g = E('gh', `width:${bw}px;${half === 'l' ? 'left' : 'right'}:0`), [f, x] = G[pg](); g.append(f); e.append(g); late.push(() => { f.scrollLeft = x; }); return e; };
+  const dark = matchMedia('(prefers-color-scheme:dark)').matches && st.look !== 'light' || st.look === 'dark', ink = dark ? '#000' : '#3a1523', shade = (e, dir) => { const s = E('sh', `background:linear-gradient(to ${dir},${ink}${dark ? 'cc' : '66'},${ink}${dark ? '55' : '14'} 45%,transparent)`); e.append(s); return s; };
+  const paper = e => { const s = E('sh', `background:${dark ? '#ffd9e612' : '#fff0'};box-shadow:inset 0 0 0 1px ${dark ? '#ffd9e638' : '#5e103030'}`); e.append(s); return s; }; // the lifted page catches a little light
+  let lf, set;
+  if (two) {
+    // Hebrew: going on, the left page is lifted and laid down on the right
+    const near = fwd ? 'l' : 'r', far = fwd ? 'r' : 'l', out = x => x === 'l' ? 'left' : 'right';
+    const still = pane(far, from), cast = E('pn', `background:none;width:${bw / 2}px;${out(near)}:0`);
+    lf = E('lf', `width:${bw / 2}px;${out(near)}:0;transform-origin:${out(far)} center`);
+    const front = pane(near, from), back = pane(far, to, 'bk'); front.style.left = front.style.right = back.style.left = back.style.right = ''; front.style.inset = back.style.inset = '0';
+    lf.append(front, back); el.append(still, cast, lf);
+    const a = shade(front, out(near)), b = shade(back, out(near)), c = shade(cast, out(near)), d = shade(still, out(far)), l1 = paper(front), l2 = paper(back);
+    set = t => { lf.style.transform = `rotateY(${(fwd ? 180 : -180) * t}deg)`; const s = Math.sin(Math.PI * t); a.style.opacity = s * .8; b.style.opacity = s * .6; c.style.opacity = (1 - t) * .8; d.style.opacity = t > .5 ? s * .8 : 0; l1.style.opacity = l2.style.opacity = Math.min(1, s * 2.5); };
+  } else {
+    // the closed phone shows one page, bound on the right
+    if (!fwd) el.append(pane('all', from));
+    lf = pane('all', fwd ? from : to); lf.style.transformOrigin = 'right center'; lf.style.boxShadow = `0 0 30px ${ink}66`; const a = shade(lf, 'left'), l1 = paper(lf);
+    el.append(lf); set = t => { const k = fwd ? t : 1 - t; lf.style.transform = `rotateY(${92 * k}deg)`; a.style.opacity = k * .9; l1.style.opacity = Math.min(1, k * 4); };
+  }
+  late.forEach(f => f()); set(0);
+  let at = 0; const me = leaf = { el, set: t => { at = Math.max(0, Math.min(1, t)); set(at); }, end(ok) {
+    const a = at, b = ok ? 1 : 0, ms = 160 + 420 * Math.abs(b - a), t0 = performance.now(); if (ok) done(true);
+    const step = now => { if (leaf !== me) return; const x = Math.min(1, (now - t0) / ms), e = a ? 1 - (1 - x) ** 2.4 : x < .5 ? 2 * x * x : 1 - (2 - 2 * x) ** 2 / 2; me.set(a + (b - a) * e); if (x < 1) return requestAnimationFrame(step); if (!ok) done(false); leafOff(); };
+    requestAnimationFrame(step);
+  }, drop() { undo(); leafOff(); } };
+  return me;
+}
+// a light copy of one page: only the sections that are on it, set down exactly where they stand
+function ghost(pg) {
+  const f = flow.cloneNode(false), t = $('text').cloneNode(false), cc = +flow.style.getPropertyValue('--cc'), cw = W / cc, R = flow.getBoundingClientRect(), col = r => Math.floor((R.right - (r.left + r.right) / 2 - flow.scrollLeft) / cw + 1e-6);
+  let c0 = null; for (const e of $('text').children) {
+    const r = e.getClientRects(); if (!r.length) continue; const b = col(r[r.length - 1]); if (b < pg * cc) continue; const a = col(r[0]); if (a >= (pg + 1) * cc) break;
+    const c = e.cloneNode(true);
+    if (c0 === null) { c0 = a; const y = r[0].top - R.top - parseFloat(getComputedStyle($('text')).paddingTop); if (y > .5) { const s = document.createElement('div'); s.style.height = y + 'px'; t.append(s); } c.style.marginTop = 0; if (e.classList.contains('lt')) c.style.paddingTop = getComputedStyle(e).paddingTop; }
+    t.append(c);
+  }
+  for (let k = 0; k <= cc; k++) { const s = document.createElement('div'); s.style.cssText = 'break-before:column;-webkit-column-break-before:always;height:1px'; t.append(s); }
+  f.append(t); return [f, -(pg * cc - (c0 ?? pg * cc)) * cw];
 }
 // remember the first line on screen
 function note() {
@@ -692,7 +803,7 @@ function note() {
   status();
 }
 function status() {
-  const leaf = book.L[place.l]; $('where').textContent = leaf ? isT(book.b) ? pname(leaf.u) : _(leaf.t) : book.title;
+  const leaf = book.L[place.l]; $('where').textContent = leaf ? isT(book.b) ? pname(leaf.u) : isN(book.b) ? leaf.sub + ' · ' + leaf.t : _(leaf.t) : book.title;
   // how far along: by the amount of text, so it doesn't depend on what is on the page yet
   const k = S.findIndex(x => x[0] === place.l), a = k > 0 ? upto[k - 1] : 0, end = hi >= S.length && (paged ? page >= pages - 1 : flow.scrollTop + flow.clientHeight * 1.2 >= flow.scrollHeight);
   const f = end ? 1 : k < 0 || !leaf ? 0 : (a + (upto[k] - a) * Math.min(1, (place.i + place.r) / Math.max(1, leaf.s.length))) / upto.at(-1);
@@ -701,7 +812,7 @@ function status() {
 }
 function reveal(k) { const y = flow.querySelector(`[data-y="${k}"]`), x = flow.querySelector(`[data-x="${k}"]`); if (y) { y.hidden = !y.hidden; count(); } }
 function open(b, id, i = 0, r = 0) {
-  draw(b); $('home').hidden = $('teh').hidden = true; $('read').hidden = false; $('read').classList.toggle('tt', !!isT(b)); $('back').setAttribute('aria-label', isT(b) ? 'Tehillim' : 'Home'); $('read').classList.remove('full'); clear();
+  draw(b); $('home').hidden = $('teh').hidden = true; $('read').hidden = false; $('read').classList.toggle('tt', isT(b) || isN(b)); $('back').setAttribute('aria-label', isT(b) || isN(b) ? 'Tehillim' : 'Home'); $('read').classList.remove('full'); clear();
   const l = Math.max(0, book.L.findIndex(x => x.id === id)); place = { l: id ? l : 0, i: +i || 0, r };
   if (isT(b)) { track = next; next = 'free'; run = { u: book.L[place.l].u, i: place.i, t: Date.now() }; if (track === 'main') { te.main = { u: run.u, i: place.i, r }; tsave(); } }
   flow.scrollTop = 0; flow.scrollLeft = 0; page = 0; lay();
@@ -711,7 +822,7 @@ function open(b, id, i = 0, r = 0) {
 }
 // if the letters were still loading, lay the page out once more when they arrive
 function settle() { if (!document.fonts || document.fonts.status === 'loaded') return; const keep = { ...place }; document.fonts.ready.then(() => { if ($('read').hidden) return; if (place.l === keep.l) place = keep; lay(); }); }
-const close = () => { const T = isT(book.b); clearTimeout(job); $('read').hidden = true; $(T ? 'teh' : 'home').hidden = false; if (T) teh(); lock?.release?.().catch(() => {}); lock = null; home(); };
+const close = () => { const T = isT(book.b) || isN(book.b); clearTimeout(job); $('read').hidden = true; $(T ? 'teh' : 'home').hidden = false; if (T) teh(); lock?.release?.().catch(() => {}); lock = null; home(); };
 let lock = null; const awake = async () => { try { lock = await navigator.wakeLock.request('screen'); } catch (e) {} };
 // scrolling on hides the menu; a clear scroll back, or a tap, brings it
 let lastY = 0, held = 0, sc;
@@ -727,17 +838,22 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) retur
 setInterval(() => { if (!$('home').hidden && !document.activeElement?.matches('#q')) home(); }, 6e4);
 
 // swipe like a Hebrew sefer: left-to-right turns forward
-let sx = 0, sy = 0, moved = false;
-flow.addEventListener('touchstart', () => { touching = true; }, { passive: true }); for (const e of ['touchend', 'touchcancel']) flow.addEventListener(e, e => { touching = e.touches.length > 0; }, { passive: true });
-flow.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; moved = false; }, { passive: true });
-flow.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; if (paged && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3 && e.touches.length === 0) { moved = true; turn(page + (dx > 0 ? 1 : -1)); } }, { passive: true });
-flow.addEventListener('click', e => {
+let sx = 0, sy = 0, moved = false, held3 = null, vx = 0, lx = 0, lt = 0; const pad = $('box');
+pad.addEventListener('touchstart', e => { touching = true; sx = lx = e.touches[0].clientX; sy = e.touches[0].clientY; lt = e.timeStamp; vx = 0; moved = false; if (held3) { held3.drop?.(); held3 = null; } }, { passive: true });
+pad.addEventListener('touchmove', e => {
+  if (!paged || e.touches.length > 1) return; const x = e.touches[0].clientX, dx = x - sx, dy = e.touches[0].clientY - sy;
+  if (!moved && Math.abs(dx) > 14 && Math.abs(dx) > Math.abs(dy) * 1.3) { moved = true; held3 = flip(page + (dx > 0 ? 1 : -1)); if (held3) held3.dir = Math.sign(dx); }
+  if (held3) { held3.set((dx * held3.dir - 14) / (pad.clientWidth * .8)); held3.at = dx * held3.dir; }
+  if (e.timeStamp > lt) vx = (x - lx) / (e.timeStamp - lt); lx = x; lt = e.timeStamp;
+}, { passive: true });
+for (const n of ['touchend', 'touchcancel']) pad.addEventListener(n, e => { touching = e.touches.length > 0; if (held3) { const f = held3; held3 = null; f.end(n === 'touchend' && (vx * f.dir > .25 || (f.at > pad.clientWidth * .3 && vx * f.dir > -.25))); } }, { passive: true });
+pad.addEventListener('click', e => {
   if (moved) { moved = false; return; }
   if (e.target.closest('.done')) return;
   if (e.target.closest('[data-nt],[data-om]')) return;
   const t = e.target.closest('[data-x]');
   if (t?.dataset.x) return reveal(t.dataset.x);
-  const f = flow.getBoundingClientRect(), x = (e.clientX - f.left) / f.width;
+  const f = pad.getBoundingClientRect(), x = (e.clientX - f.left) / f.width;
   if (paged && x < .22) return turn(page + 1); if (paged && x > .78) return turn(page - 1);
   if (!paged) note(); $('read').classList.toggle('full');
 });
