@@ -102,7 +102,7 @@ h2{font:700 19px/1.2 "Noto Serif Hebrew",serif;color:var(--rub);margin:0 0 6px}
 #where::after{content:" ⌄";color:var(--rub)}
 #mark.on svg{fill:currentColor}#back .ar,.tt #back .hm{display:none}.tt #back .ar{display:inline}
 #box{flex:1;position:relative;overflow:hidden}
-#flow{position:absolute;inset:0;overflow-x:hidden;overflow-y:auto;font-family:"Noto Serif Hebrew",serif;font-size:var(--fs);line-height:1.62}
+#flow{position:absolute;inset:0 0 0 auto;width:100%;overflow-x:hidden;overflow-y:auto;font-family:"Noto Serif Hebrew",serif;font-size:var(--fs);line-height:1.62}
 #flow.sans{font-family:"Noto Sans Hebrew",sans-serif}
 /* set like the printed siddur: even black letters, open words, second line set in, last line centered */
 #flow.stam{font-family:Stam,"Noto Serif Hebrew",serif;font-size:calc(var(--fs)*1.1);line-height:1.56;word-spacing:.14em;-webkit-text-stroke:.012em currentColor}
@@ -115,7 +115,7 @@ h2{font:700 19px/1.2 "Noto Serif Hebrew",serif;color:var(--rub);margin:0 0 6px}
 .fonts button{background:var(--card);border-radius:12px;padding:8px 6px 10px;text-align:center;font-size:13px;min-height:84px}.fonts button span{display:block;white-space:nowrap;direction:rtl;font-size:27px;line-height:1.7}.fonts button[aria-pressed=true]{background:var(--cover);color:#fff}
 #text{padding:8px 18px 40vh;max-width:760px;margin:auto}
 #flow.paged{overflow:hidden;touch-action:none}
-#flow.paged #text{height:100%;max-width:none;margin:0;padding:14px var(--p) calc(min(34px,env(safe-area-inset-bottom)) + 6px);column-width:var(--cw);column-gap:calc(2*var(--p));column-fill:auto;orphans:2;widows:2}
+#flow.paged #text{height:100%;max-width:none;margin:0;padding:14px var(--p) calc(min(34px,env(safe-area-inset-bottom)) + 6px);column-count:var(--cc);column-gap:calc(2*var(--p));column-fill:auto;orphans:2;widows:2}
 #flow.two::after{content:none}
 #fold{position:absolute;inset:0 50% 0 auto;width:1px;background:var(--line);pointer-events:none}
 #foot{height:26px;flex:none;display:flex;justify-content:center;align-items:center;gap:12px;color:var(--soft);font-size:13px;margin-bottom:env(safe-area-inset-bottom)}
@@ -530,12 +530,14 @@ function lay() {
   let w = document.body.clientWidth; if (!w || $('read').hidden) return;
   const narrow = w < 640, slim = narrow || document.body.clientHeight < 575, right = $('probe').offsetWidth >= 38, left = !right && $('probeL').offsetWidth >= 38, rail = slim && (right || left);
   $('read').classList.toggle('slim', slim); $('read').classList.toggle('wide', !slim); $('read').classList.toggle('rail', rail); $('read').classList.toggle('left', rail && left);
-  w = $('box').clientWidth; const wide = !narrow && w >= 560;
+  w = Math.floor($('box').getBoundingClientRect().width / 2) * 2; const wide = !narrow && w >= 560;
   paged = st.layout === 'pages' || (st.layout === 'auto' && wide);
   const h = $('box').clientHeight;
   const two = paged && wide, p = two ? 26 : narrow ? 13 : 18; W = w;
   document.documentElement.style.setProperty('--fs', st.fs + 'px');
   flow.className = (paged ? 'paged' : '') + ' ' + st.font;
+  // the number of columns is stated, and the width is whole and even: a screen 790.86 points wide would otherwise fall back to one column
+  flow.style.width = w + 'px'; flow.style.setProperty('--cc', two ? 2 : 1);
   flow.style.setProperty('--ph', h + 'px'); flow.style.setProperty('--p', p + 'px'); flow.style.setProperty('--cw', (two ? w / 2 - 2 * p : w - 2 * p) + 'px');
   $('fold').hidden = !two;
   build(); reserve(); count(); restore(); laid = size(); more();
