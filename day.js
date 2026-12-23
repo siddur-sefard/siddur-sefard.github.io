@@ -162,6 +162,19 @@ const Day = (() => {
     if (h.m === 7) return h.d < 3 ? 'ראש השנה' : h.d === 10 ? 'יום כיפור' : h.d === 15 ? 'סוכות' : h.d < 22 ? 'שבת חול המועד סוכות' : 'שמיני עצרת';
     return h.m === 3 ? 'שבועות' : h.d === 15 || h.d >= 21 ? 'פסח' : 'שבת חול המועד פסח';
   }
-  return { rd, fromRd, heb, vars, test, sun, gem, name, leap, len, parsha, isYomTov };
+  // the name of a special day for the luach: [short, kind, full]; kind: yt = Yom Tov, moed, fast, rc = Rosh Chodesh
+  function special(n, il) {
+    const h = heb(n), { m, d } = h, v = vars(n, 'shacharit', il), R = (a, k, b = a) => [a, k, b];
+    if (v.roshHashana) return R('ראש השנה', 'yt'); if (v.yomKippur) return R('יום כיפור', 'yt');
+    if (v.hoshanaRaba) return R('הושענא רבה', 'moed'); if (v.cholHamoed) return R('חוה״מ', 'moed', 'חול המועד ' + (m === 1 ? 'פסח' : 'סוכות'));
+    if (v.yomTov) return m === 3 ? R('שבועות', 'yt') : m === 1 ? R('פסח', 'yt', d === 21 ? 'שביעי של פסח' : d === 22 ? 'אחרון של פסח' : 'פסח') : d < 20 ? R('סוכות', 'yt') : d === 22 ? R('שמיני עצרת', 'yt') : R('שמחת תורה', 'yt');
+    if (v.chanukah) return R('חנוכה', 'moed', 'חנוכה, יום ' + gem(v.chanukahDay) + (v.roshChodesh ? ' · ראש חודש' : ''));
+    if (v.purim) return R('פורים', 'moed'); if (v.shushanPurim) return R('שושן פורים', 'moed'); if (v.purimKatan && d === 14) return R('פורים קטן', 'rc');
+    if (v.fastDay) return R(...(v.tzomGedaliah ? ['צום גדליה', 'fast'] : v.asaraBTevet ? ['עשרה בטבת', 'fast'] : v.taanitEsther ? ['תענית אסתר', 'fast'] : v.tzomTammuz ? ['י״ז בתמוז', 'fast', 'שבעה עשר בתמוז'] : ['תשעה באב', 'fast']));
+    if (v.roshChodesh) return R('ר״ח', 'rc', 'ראש חודש');
+    if (m === 11 && d === 15) return R('ט״ו בשבט', 'rc'); if (m === 2 && d === 14) return R('פסח שני', 'rc'); if (v.lagBaomer) return R('ל״ג בעומר', 'rc'); if (m === 5 && d === 15) return R('ט״ו באב', 'rc');
+    return null;
+  }
+  return { rd, fromRd, heb, vars, test, sun, gem, name, leap, len, parsha, special };
 })();
 if (typeof module !== 'undefined') module.exports = Day;
