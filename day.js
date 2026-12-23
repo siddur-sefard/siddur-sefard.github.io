@@ -78,6 +78,8 @@ const Day = (() => {
       talUmatar: beforePesach || (il ? (m === 8 && d >= 7) || [9, 10, 11, 12, 13].includes(m)
         : (winterMonth && (g.m < 5 || (g.m === 12 && g.d >= decStart)))),
       hallel, wholeHallel: hallel && (!!cd || at(7, 15, 23) || at(3, 6, 7) || at(1, 15, il ? 15 : 16)), halfHallel: hallel && !cd && (rc || at(1, 16, 22)),
+      // El Erech Apayim, Lamenatzeach and Beis Yaakov are left out on fewer days than Tachanun
+      elErech: !(shabbat || yomTov || rc || ch || cd || av9 || at(1, 14) || at(7, 9) || ([12, adar].includes(m) && (d === 14 || d === 15))),
       tachanunShacharit: !noT,
       tachanunMincha: !noT && dow !== 5 && !(noTachanun(n + 1, il) && !(heb(n + 1).m === 6 && heb(n + 1).d === 29) && !(heb(n + 1).m === 7 && heb(n + 1).d === 9)),
       monThu: dow === 1 || dow === 4,

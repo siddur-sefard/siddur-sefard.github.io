@@ -108,8 +108,14 @@ h2{font:700 19px/1.2 "Noto Serif Hebrew",serif;color:var(--rub);margin:0 0 6px}
 #flow.stam{font-family:Stam,"Noto Serif Hebrew",serif;font-size:calc(var(--fs)*1.1);line-height:1.56;word-spacing:.14em;-webkit-text-stroke:.012em currentColor}
 .yh{font-size:.52em;line-height:0;position:relative;top:-.14em;margin-left:.25em;-webkit-text-stroke:.012em currentColor;font-weight:400}
 .stam .i,.stam .n,.stam .off,.stam .men,.stam .warn,.stam .done{-webkit-text-stroke:0;word-spacing:normal}
-.stam .s:not(.i):not(.n):not(.h){text-align:justify;text-align-last:center}
-.stam .s.in::before{content:"";float:right;width:1.5em;height:2.7em;shape-outside:inset(1.75em 0 0 0)}
+#text .s:not(.i):not(.n):not(.h):not(.bl){text-align:justify;text-align-last:center}
+.s .w1{font-size:1.24em;line-height:1}
+.s.b1{font-size:1.1em}.s.b2{font-size:1.24em;line-height:1.5;margin-bottom:.45em}.s.sm{font-size:.84em}.nm{font:400 .52em/1 "Noto Sans Hebrew",sans-serif;color:var(--rub);-webkit-text-stroke:0}
+/* the short brachos: the ending on a line of its own, set in */
+.s.bl{padding-inline-start:1.5em;text-indent:-1.5em}.s.bl .i{text-indent:0}
+.s.an{position:relative;text-align:start!important;text-align-last:auto!important;padding-inline-end:4.2em}.ab{position:absolute;inset-inline-end:0;font:400 .56em/2.9 "Noto Sans Hebrew",sans-serif;color:var(--soft);-webkit-text-stroke:0}
+.s>.i{display:inline-block;margin-inline:.1em .35em}.off u{text-underline-offset:3px;color:var(--rub)}.off.nt,.off.ex{color:var(--soft)}
+#text .s.in::before{content:"";float:right;width:1.5em;height:2.7em;shape-outside:inset(1.75em 0 0 0)}
 #flow.art{font-family:Hadas,"Noto Serif Hebrew",serif;font-size:calc(var(--fs)*1.08)}
 .fonts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:4px 0 14px;border-bottom:1px solid var(--line)}
 .fonts button{background:var(--card);border-radius:12px;padding:8px 6px 10px;text-align:center;font-size:13px;min-height:84px}.fonts button span{display:block;white-space:nowrap;direction:rtl;font-size:27px;line-height:1.7}.fonts button[aria-pressed=true]{background:var(--cover);color:#fff}
@@ -123,10 +129,10 @@ h2{font:700 19px/1.2 "Noto Serif Hebrew",serif;color:var(--rub);margin:0 0 6px}
 #read.full #bar,#read.full #foot{display:none}
 .s{margin:0 0 .5em;overflow-wrap:break-word}
 .s small{font-size:.9em}.s small small{font-size:1em}.s big{font-size:1.18em}
-.lt{font-weight:700;font-size:1.02em;text-align:center;color:var(--rub);margin:1.1em 0 .45em;break-after:avoid;display:flex;gap:12px;align-items:center;line-height:1.25}
-.lt::before,.lt::after{content:"";flex:1;height:5px;border-block:1px solid var(--line)}
+.lt{font-weight:700;font-size:1.12em;text-align:center;color:var(--rub);margin:1.1em 0 .45em;break-after:avoid;display:flex;justify-content:center;line-height:1.25}
+.lt.no{height:1px;margin:0 0 .35em!important;padding:0!important;overflow:hidden}
 #text>.lt:first-child{margin-top:.2em}
-.i,.n{font-family:"Noto Sans Hebrew",sans-serif;font-size:calc(var(--fs)*.62 + 2px);line-height:1.45;color:var(--rub)}
+.i,.n{font-family:"Noto Sans Hebrew",sans-serif;font-size:calc(var(--fs)*.62 + 2px);line-height:1.45;color:var(--rub);text-align:center}
 .paged .i{break-after:avoid}.i small,.n small{font-size:1em}.n{color:var(--soft)}
 .h{text-align:center;font-weight:700;color:var(--rub);break-after:avoid}
 .t{background:var(--now);border-radius:.25em;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:.06em .18em}
@@ -398,7 +404,7 @@ function find() {
   for (const r of order) {
     const b = { 'Weekday Shacharit': 'shacharit', 'Weekday Mincha': 'mincha', 'Weekday Maariv': 'maariv', After: 'shacharit' }[r.g] || r.g;
     if (bare(r.t).includes(q)) A.push(link(esc(r.t), esc(gname(b)), go(b, r.id)));
-    if (B.length < 30) { r.x ||= r.s.map(s => bare(s.map(p => p === 'J' ? '' : p[1]).join(''))); const i = r.x.findIndex(x => x.includes(q)); if (i >= 0) { const x = r.x[i], k = x.indexOf(q); B.push(link('…' + esc(x.slice(Math.max(0, k - 18), k + q.length + 30)) + '…', esc(gname(b) + ' · ' + r.t), go(b, r.id, i))); } }
+    if (B.length < 30) { r.x ||= r.s.map(s => bare(s.map(p => typeof p === 'string' ? '' : p[1]).join(''))); const i = r.x.findIndex(x => x.includes(q)); if (i >= 0) { const x = r.x[i], k = x.indexOf(q); B.push(link('…' + esc(x.slice(Math.max(0, k - 18), k + q.length + 30)) + '…', esc(gname(b) + ' · ' + r.t), go(b, r.id, i))); } }
   }
   for (const r of TR) { if (B.length > 50) break; r.x ||= r.s.map(s => bare(s[0][1].replace(/^<b.*?<\/b> /, ''))); const i = r.x.findIndex(x => x.includes(q)); if (i >= 0) { const x = r.x[i], k = x.indexOf(q); B.push(link('…' + esc(x.slice(Math.max(0, k - 18), k + q.length + 30)) + '…', 'תהילים · ' + r.t, go('T:' + r.ch, r.id, i))); } }
   $('toc').innerHTML = (A.slice(0, 20).concat(B).join('')) || '<p>לא נמצא. נסה מילה אחרת.</p>';
@@ -410,7 +416,7 @@ function leaves(b, v) {
   if (!HELP[b]) return order.filter(r => r.g === b);
   let L = order.filter(r => r.g === 'Weekday ' + b[0].toUpperCase() + b.slice(1) || (b === 'shacharit' && r.g === 'Upon Arising'));
   // what is said after davening, in the order of the user's own siddur
-  if (b === 'shacharit') L.push(...['After/Psalms', 'Additional Prayers /Six Rememberances', 'Additional Prayers /Thirteen Principles'].map(id => D[id]).filter(Boolean));
+  if (b === 'shacharit') L.push(...['After/Psalms', 'Additional Prayers /Six Rememberances', 'Additional Prayers /Thirteen Principles', ...['Fear of God', 'Repentance', 'Manna'].map(x => 'Additional Prayers /Chapter of ' + x)].map(id => D[id]).filter(Boolean));
   if (b === 'shacharit' && v.weekday) {
     const put = (after, id) => { const i = L.findIndex(r => r.id === after); if (D[id] && i >= 0) L.splice(i + 1, 0, D[id]); };
     if (v.hallel) put('Weekday Shacharit/Avinu Malkeinu', 'Rosh Chodesh/Hallel');
@@ -436,7 +442,8 @@ function shem(root) {
 // Scrolling always starts at the first section; pages start near the place and fetch earlier ones when turned back.
 let S = [], upto = [], lo = 0, hi = 0, notice = '', job, touching = false;
 function put(a, b, front) {
-  const d = document.createElement('div'); d.innerHTML = (a === 0 ? notice : '') + S.slice(a, b).map(x => x[1]).join(''); shem(d); indent(d);
+  const d = document.createElement('div'); let t = S.slice(a, b).map(x => x[1]).join(''); if (!isT(book.b)) t = t.replace(/־/g, ' '); // no makaf, as in the printed siddur
+  d.innerHTML = (a === 0 ? notice : '') + t; shem(d); indent(d);
   const T = [...d.querySelectorAll(':scope > .lt')]; $('text')[front ? 'prepend' : 'append'](...d.childNodes); return T;
 }
 function build() {
@@ -457,13 +464,24 @@ function more(wait = 90) {
   clearTimeout(job); if (hi >= S.length) return;
   job = setTimeout(() => { if ($('read').hidden) return; if (touching) return more(200); grow(); status(); more(); }, wait);
 }
+// sizes, as printed: B the short brachos and Shema, b the main tefillos, sm what is only for some
+const SIZE = { B: 'b2', b: 'b1', sm: 'sm', bl: 'bl', an: 'an' };
+// the first word of a paragraph stands a little larger
+const W1 = (r, P, K) => !K.includes('B') && !K.includes('an') && r.u === undefined && P.some(p => p[0] === 'p' && (/^\s*(<small[^>]*>[^<]*<\/small>\s*)*(<(small|big)>)*<b>/.test(p[1]) || (/^(Weekday|Upon|Maariv|After)/.test(r.id) && !r.id.endsWith('Avinu Malkeinu') && p[1].length > 90)));
+function word1(h) {
+  const m = h.match(/^((?:\s|<small class="nm">[^<]*<\/small>|<(?:small|big)>)*)(<b>)?/), b = !!m[2]; let t = h.slice(m[0].length), rest = '';
+  if (b) { const k = t.indexOf('</b>'), a = t.slice(0, k); if (/</.test(a)) return h; const after = t.slice(k + 4); if (bare(after).length < 4 && a.includes(' ')) return h; t = a + after; }
+  const w = t.match(/^[^\s<]+/); if (!w) return h;
+  return m[1] + '<b class="w1">' + w[0] + '</b>' + t.slice(w[0].length);
+}
 function draw(b) {
   C = clock();
   // only daily prayers are matched to today; Shabbos and Yom Tov sections always show everything
   const daily = HELP[b] || ['Upon Arising', 'Bedtime Shema', 'Birchat HaMazon', 'Mealtime Blessings', 'Rosh Chodesh', 'Additional Prayers'].includes(b);
   const base = HELP[b] ? b : 'none', v0 = Day.vars(dayOf(base), base, C.il), holy = HELP[b] && !v0.weekday;
   const smart = daily && !st.all && !holy, L = leaves(b, v0), VS = {};
-  const vars = r => { const s = r.v === 'musaf' ? 'musaf' : r.g === 'Rosh Chodesh' && !HELP[b] ? 'shacharit' : base; return VS[s] ||= Day.vars(dayOf(s), s, C.il); };
+  const noT = smart && st.noT === dayOf(base) + b;
+  const vars = r => { const s = r.v === 'musaf' ? 'musaf' : r.g === 'Rosh Chodesh' && !HELP[b] ? 'shacharit' : base; return VS[s] ||= { ...Day.vars(dayOf(s), s, C.il), ...(noT ? { tachanunShacharit: false, tachanunMincha: false } : {}) }; };
   let n = 0; const all = [];
   const offRow = (html, words) => `<button class="off" data-x="${n}">לא היום: ${esc(words.slice(0, 60))}</button><div data-y="${n++}" hidden>${html}</div>`;
   let sub;
@@ -472,37 +490,51 @@ function draw(b) {
     const leafOn = !smart || Day.test(r.w, v) !== false;
     let body = '', hid = '', words = '';
     const flush = () => { if (hid) { body += offRow(hid, words); hid = words = ''; } };
+    // Tachanun left out today, by one tap on the line above it (a chosson, a bris). Holds for this tefillah on this day only.
+    const tach = / tachanun|^tachanun/.test(r.w || '');
+    if (noT && tach && Day.test(r.w, { ...v, tachanunShacharit: true, tachanunMincha: true }) !== false) {
+      r.on = false; if (!r.id.endsWith('/Tachanun')) return;
+      return void all.push([li, `<button class="off nt" data-l="${li}" data-i="0" data-nt="1">היום אין תחנון ✓ <u>להחזיר</u></button>`]);
+    }
+    if (smart && leafOn && r.id.endsWith('/Tachanun')) body += `<button class="off nt" data-nt="1">היום אין תחנון ›</button>`;
+    // what the user's own siddur does not have stays in its place, folded into one line
+    let fold = '', inner = '';
+    const fl = () => { if (fold) { body += `<button class="off ex" data-x="${n}">＋ ${esc(fold)}</button><div data-y="${n++}" hidden>${inner}</div>`; fold = inner = ''; } };
     r.s.forEach((s, i) => {
-      const join = s[0] === 'J', P = join ? s.slice(1) : s;
+      const K = s.filter(x => typeof x === 'string'), P = s.filter(x => typeof x !== 'string'), join = K.includes('J'), f = (K.find(x => x.startsWith('f:')) || '').slice(2);
+      if (f !== fold) { fl(); fold = f; }
+      const out0 = x => { if (fold) inner += x; else body += x; };
       const state = P.map(p => p[1].trim() ? Day.test(p[2], v) : null), real = state.filter(x => x !== null);
       if (!st.notes && P.every(p => p[0] === 'n')) return;
-      if (P.every(p => p[0] === 'h') && i < 2 && bare(P.map(p => p[1]).join('')).trim() === bare(r.t).trim()) return;
+      if (P.every(p => p[0] === 'h') && i < 2 && r.h !== '' && bare(P.map(p => p[1]).join('')).trim() === bare(r.h || r.t).trim()) return;
       const id = `id="s${li}-${i}" data-l="${li}" data-i="${i}"`;
       const solo = P.every(p => p[0] === P[0][0]) ? P[0][0] : 'p';
-      const cls = solo === 'p' ? 's' : 's ' + solo;
+      const cls = 's' + (solo === 'p' ? '' : ' ' + solo) + K.filter(x => SIZE[x]).map(x => ' ' + SIZE[x]).join('');
       if (smart && leafOn && real.every(x => x === false)) {
         // nothing in this line is said today: fold it away, one tap to see it
-        if (P.every(p => p[3] || p[2] === 'false' || !p[1].trim())) return;
+        if (fold || P.every(p => p[3] || p[2] === 'false' || !p[1].trim())) return;
         if (solo === 'i' || solo === 'n') { if (hid) hid += `<div class="${cls} dim">${P.map(p => p[1]).join('')}</div>`; return; }
         hid += `<div class="${cls} dim">${P.map(p => p[1]).join('')}</div>`; words = words || bare(P.filter(p => p[0] === 'p').map(p => p[1]).join(''));
         return;
       }
       flush();
       const lit1 = smart && leafOn && solo === 'p' && !join && P.every((p, k) => p[2] && state[k] && SPECIAL.test(p[2]));
-      body += `<div ${id} class="${cls}${lit1 ? ' t' : ''}">` + P.map((p, k) => {
+      let first = W1(r, P, K); out0(`<div ${id} class="${cls}${lit1 ? ' t' : ''}">` + P.map((p, k) => {
         if (smart && leafOn && state[k] === false) return '';
         const lit = smart && leafOn && !lit1 && p[0] === 'p' && p[2] && SPECIAL.test(p[2]);
         const c = p[0] === solo ? '' : p[0]; if (join && p[0] === 'i' && smart) return '';
         if (p[0] === 'n' && !st.notes) return '';
-        return lit || c ? `<span class="${c}${lit ? ' t' : ''}">${p[1]}</span>` : p[1];
-      }).join('') + '</div>';
+        const x = first && p[0] === 'p' && p[1].trim() ? (first = false, word1(p[1])) : p[1];
+        return lit || c ? `<span class="${c}${lit ? ' t' : ''}">${x}</span>` : x;
+      }).join('') + '</div>');
       if (/למנצח בנגינו?ת מזמור שיר אלהים/.test(bare(P.map(p => p[1]).join('')))) body += men(li, i);
     });
-    flush(); if (r.id === 'T/66') body += men(li, r.s.length - 1);
-    const title = `<div class="lt" data-l="${li}" data-i="0"><span>${esc(r.t)}</span></div>`;
+    flush(); fl(); if (r.id === 'T/66') body += men(li, r.s.length - 1);
+    const title = `<div class="lt${r.h === '' ? ' no' : ''}" data-l="${li}" data-i="0"><span>${r.h === '' ? '' : esc(r.h || r.t)}</span></div>`;
     if (!body) { r.on = false; return; } let out = '';
     if (r.u !== undefined) body += doneBtn(r, li);
-    if (leafOn) out += title + body;
+    if (leafOn && r.fold && HELP[b]) out += `<button class="off ex" data-x="${n}">＋ ${esc(r.fold)}</button><div data-y="${n++}" hidden>${title + body}</div>`;
+    else if (leafOn) out += title + body;
     else out += offRow(title + body, r.t);
     r.on = leafOn; all.push([li, out]);
   });
@@ -520,10 +552,10 @@ if (navigator.standalone) document.documentElement.classList.add('tall');
 addEventListener('scroll', () => { if (scrollY || scrollX) scrollTo(0, 0); });
 // Ksav Ashuris: paragraphs of three lines or more get the second line set in. Judged by length, since measuring means a second layout.
 function indent(root) {
-  if (st.font !== 'stam') return; const p = parseFloat(flow.style.getPropertyValue('--cw')) || W, line = p / (st.fs * 1.1 * PER);
-  for (const e of root.querySelectorAll('.s')) { const n = e._n ??= bare(e.textContent).length; e.classList.toggle('in', n > line * 2.12 && !e.matches('.i,.n,.h')); }
+  const p = parseFloat(flow.style.getPropertyValue('--cw')) || W, line = p / (st.fs * PER[st.font]);
+  for (const e of root.querySelectorAll('.s')) { const n = e._n ??= bare(e.textContent).length; e.classList.toggle('in', n * (e.matches('.b1') ? 1.1 : e.matches('.b2') ? 1.24 : e.matches('.sm') ? .84 : 1) > line * 2.12 && !e.matches('.i,.n,.h,.bl,.an')); }
 }
-const PER = .54;
+const PER = { stam: .594, serif: .5, sans: .5, art: .5 };
 let laid = '';
 const size = () => [$('box').clientWidth, $('box').clientHeight, $('probe').offsetWidth, $('probeL').offsetWidth].join();
 function lay() {
@@ -545,14 +577,14 @@ function lay() {
 // how much of its page each title needs: the whole section if short, else a good part of a page
 function reserve(T = [...$('text').querySelectorAll(':scope > .lt')]) {
   const h = $('box').clientHeight;
-  T.forEach(t => t.style.removeProperty('--need')); if (!paged) return;
+  T.forEach(t => t.style.removeProperty('--need')); if (!paged) return; T = T.filter(t => !t.classList.contains('no'));
   const need = T.map(t => { let sum = 0, e = t.nextElementSibling; while (e && !e.classList.contains('lt') && sum < h * .24) { for (const q of e.getClientRects()) sum += q.height; sum += st.fs * .5; e = e.nextElementSibling; } return Math.min(sum, h * .24); });
   T.forEach((t, i) => t.style.setProperty('--need', Math.round(need[i]) + 'px'));
 }
 // the floating menu covers the top line while it is showing
 const lead = () => { const c = $('read').classList; return c.contains('slim') && !c.contains('rail') && !c.contains('full') && !paged ? 54 : 6; };
 const count = () => { pages = paged ? Math.max(1, Math.ceil((flow.scrollWidth - 30) / W)) : 1; };
-const el = p => flow.querySelector(`[data-l="${p.l}"][data-i="${p.i}"]:not(.lt)`) || flow.querySelector(`[data-l="${p.l}"]`);
+const el = p => (!p.i && !p.r && flow.querySelector(`.lt[data-l="${p.l}"]`)) || flow.querySelector(`[data-l="${p.l}"][data-i="${p.i}"]:not(.lt)`) || flow.querySelector(`[data-l="${p.l}"]`);
 function restore() {
   const e = el(place); if (!e) return;
   const x = e.closest('[data-y]'); if (x && x.hidden) reveal(x.dataset.y);
@@ -629,6 +661,7 @@ flow.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX 
 flow.addEventListener('click', e => {
   if (moved) { moved = false; return; }
   if (e.target.closest('.done')) return;
+  if (e.target.closest('[data-nt]')) return;
   const t = e.target.closest('[data-x]');
   if (t?.dataset.x) return reveal(t.dataset.x);
   const f = flow.getBoundingClientRect(), x = (e.clientX - f.left) / f.width;
@@ -688,6 +721,7 @@ $('mark').onclick = () => { if (isT(book.b)) return ribbons(); const r = book.L[
 document.addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) return; const d = t.dataset;
   if (d.t) tap(d, t);
+  else if (d.nt) { const k = book.day + book.b, l = book.L.findIndex(r => r.id.endsWith('/Tachanun')); st.noT = st.noT === k ? '' : k; save(); draw(book.b); place = { l, i: 0, r: 0 }; lay(); }
   else if (d.shut) shut();
   else if (d.cal) { const y = $('sheet').scrollTop; month(+d.cal); $('sheet').scrollTop = y; }
   else if (d.mo) { const y = $('sheet').scrollTop; month(+d.mo, calN); $('sheet').scrollTop = y; }
