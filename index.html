@@ -16,7 +16,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff,#150a0f);--ink:light-dark(#1a1014,#f4ecee);--soft:light-dark(#75636a,#a8949b);--line:light-dark(#e6dbdf,#3a2530);--cover:light-dark(#5e1030,#3d0b20);--rub:light-dark(#96204f,#ee9ab6);--now:light-dark(#d5f0f7,#0d3c49);--nowink:light-dark(#075469,#9be4f5);--card:light-dark(#faf4f6,#21121a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html,body{height:100%;overflow:hidden;overscroll-behavior:none;touch-action:pan-y}
-body{position:fixed;inset:0 0 auto;height:var(--H,100%)}#home,#teh,#sheet,#flow{overflow-x:hidden;overflow-x:clip;overscroll-behavior:none;touch-action:pan-y}
+body{position:fixed;inset:0 0 auto;height:var(--H,100%)}html.tall{height:var(--H);overflow:visible}html.tall body{position:absolute}#home,#teh,#sheet,#flow{overflow-x:hidden;overflow-x:clip;overscroll-behavior:none;touch-action:pan-y}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Noto Sans Hebrew",system-ui,sans-serif;overflow:hidden;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit;touch-action:manipulation}
 .find{position:relative}.find input{padding-inline-end:52px}.find input::-webkit-search-cancel-button{display:none;-webkit-appearance:none}#qx{position:absolute;inset-inline-end:2px;top:50%;transform:translateY(-50%);width:46px;height:46px;text-align:center;font-size:20px;color:var(--soft)}
@@ -37,7 +37,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--nowink);outline
 #cal .m button{min-height:54px;border-radius:9px;background:var(--card);text-align:center;font:700 19px/1.15 "Noto Serif Hebrew",serif;padding:5px 1px}#cal .m button small{display:block;font:400 12px/1.3 "Noto Sans Hebrew",sans-serif;color:var(--soft)}#cal .m button em{display:block;font:700 10.5px/1.1 "Noto Sans Hebrew",sans-serif;margin-top:2px}
 #cal .m .yt{background:#eab73c;color:#3a0a1c}#cal .m .yt small{color:#3a0a1c}#cal .m .moed{background:light-dark(#fbe9b7,#57431a)}#cal .m .moed small{color:inherit}#cal .m .fast{background:light-dark(#dcd7da,#4a3f45)}#cal .m .rc em{color:var(--nowink)}
 #cal .m .now{background:var(--cover);color:#fff}#cal .m .now small,#cal .m .now em{color:#fff}#cal .m .now.yt em,#cal .m .now.moed em{color:#ffd46b}#cal .m .sel{outline:2px solid var(--nowink);outline-offset:-2px}
-#cal .m p{grid-column:1/-1;margin:0 0 5px;text-align:left;font-size:12.5px;color:var(--soft)}#cal .is{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:var(--now);color:var(--nowink);text-align:center;line-height:1.55}#cal .is b{font-size:18px}#cal .why{direction:ltr;text-align:left;font-size:14px;color:var(--soft)}
+#cal .m p{grid-column:1/-1;margin:0 0 5px;text-align:left;font-size:12.5px;color:var(--soft)}#cal .is .td{display:table;margin:6px auto 2px;background:var(--cover);color:#fff;border-radius:18px;padding:8px 15px;font-weight:700;font-size:15px}#cal .is{display:block;width:100%;position:relative;margin:0 0 10px;padding:10px 12px;border-radius:12px;background:var(--now);color:var(--nowink);text-align:center;line-height:1.55}#cal .is b{font-size:18px}#cal .why{direction:ltr;text-align:left;font-size:14px;color:var(--soft)}
 #cover .ico{width:44px;height:44px;margin:-6px 0 0 -10px;display:grid;place-items:center;flex:none}
 .stripes{height:34px;margin-top:16px;margin-inline:-200px;background:linear-gradient(#fff 0 3px,transparent 3px 7px,#fff 7px 17px,transparent 17px 21px,#fff 21px 23px,transparent 23px 27px,#fff 27px 28px,transparent 28px)}
 .wrap{max-width:1080px;margin:auto;padding:18px calc(env(safe-area-inset-right) + 20px) calc(env(safe-area-inset-bottom) + 40px) calc(env(safe-area-inset-left) + 20px);display:grid;gap:22px 40px;grid-template-columns:minmax(0,1fr)}
@@ -100,7 +100,7 @@ h2{font:700 19px/1.2 "Noto Serif Hebrew",serif;color:var(--rub);margin:0 0 6px}
 #bar button{height:48px;min-width:46px;display:grid;place-items:center;color:var(--rub);flex:none}
 #bar #where{flex:1;display:block;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;padding:0 4px}
 #where::after{content:" ⌄";color:var(--rub)}
-#mark.on svg{fill:currentColor}
+#mark.on svg{fill:currentColor}#back .ar,.tt #back .hm{display:none}.tt #back .ar{display:inline}
 #box{flex:1;position:relative;overflow:hidden}
 #flow{position:absolute;inset:0;overflow-x:hidden;overflow-y:auto;font-family:"Noto Serif Hebrew",serif;font-size:var(--fs);line-height:1.62}
 #flow.sans{font-family:"Noto Sans Hebrew",sans-serif}
@@ -115,7 +115,7 @@ h2{font:700 19px/1.2 "Noto Serif Hebrew",serif;color:var(--rub);margin:0 0 6px}
 .fonts button{background:var(--card);border-radius:12px;padding:8px 6px 10px;text-align:center;font-size:13px;min-height:84px}.fonts button span{display:block;white-space:nowrap;direction:rtl;font-size:27px;line-height:1.7}.fonts button[aria-pressed=true]{background:var(--cover);color:#fff}
 #text{padding:8px 18px 40vh;max-width:760px;margin:auto}
 #flow.paged{overflow:hidden;touch-action:none}
-#flow.paged #text{height:100%;max-width:none;margin:0;padding:14px var(--p) calc(min(34px,env(safe-area-inset-bottom)) + 6px);column-width:var(--cw);column-gap:calc(2*var(--p));column-fill:auto;orphans:2;widows:2}
+#flow.paged #text{height:100%;max-width:none;margin:0;padding:14px var(--p) calc(min(34px,env(safe-area-inset-bottom)) + 6px + var(--foot,0px));column-width:var(--cw);column-gap:calc(2*var(--p));column-fill:auto;orphans:2;widows:2}
 #flow.two::after{content:none}
 #fold{position:absolute;inset:0 50% 0 auto;width:1px;background:var(--line);pointer-events:none}
 #foot{height:26px;flex:none;display:flex;justify-content:center;align-items:center;gap:12px;color:var(--soft);font-size:13px;margin-bottom:env(safe-area-inset-bottom)}
@@ -159,12 +159,12 @@ h2{font:700 19px/1.2 "Noto Serif Hebrew",serif;color:var(--rub);margin:0 0 6px}
 .men svg{display:block;width:100%;max-width:620px;margin:auto;--au:light-dark(#efd595,#5f4715);--ed:light-dark(#a47a22,#b8903c);--hi:light-dark(#f8ebc6,#46340f);overflow:visible}
 .men .b{fill:none;stroke:var(--au);stroke-width:62}.men .g{fill:var(--au);stroke:var(--ed);stroke-width:2.5}.men .k{fill:var(--hi);stroke:var(--ed);stroke-width:2.5}.men .f{fill:#f0a030}.men .ln{stroke:var(--ed);stroke-width:2.5}
 .men text{font-family:Stam;fill:var(--ink);text-anchor:middle;stroke:var(--hi);stroke-width:7;stroke-linejoin:round;paint-order:stroke}.men .w{direction:rtl;stroke:none}
-.dim{color:var(--soft)}.dot{color:var(--soft);padding:0 .35em}
+.dim{color:var(--soft)}
 .warn{background:var(--now);color:var(--nowink);border-radius:10px;padding:8px 12px;font:400 14px/1.4 "Noto Sans Hebrew",sans-serif;margin:0 0 12px}
 </style>
 <main id="read" class="view" hidden>
   <div id="cap"><span id="capt"></span><small id="capn" dir="ltr"></small></div>
-  <div id="bar"><button id="back" aria-label="Home"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5l8 8-8 8"/></svg></button>
+  <div id="bar"><button id="back" aria-label="Home"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path class="hm" d="M3.5 12.5L13 4l9.5 8.5M6 10.5V22h5v-6h4v6h5V10.5"/><path class="ar" d="M10 5l8 8-8 8"/></svg></button>
     <button id="where"></button>
     <button id="mark" aria-label="Bookmark"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-5-6 5z"/></svg></button>
     <button id="set2" aria-label="Text size and settings" style="font:700 20px 'Noto Serif Hebrew',serif"><span>א<span style="font-size:14px">א</span></span></button></div>
@@ -408,7 +408,7 @@ function leaves(b, v) {
   if (!HELP[b]) return order.filter(r => r.g === b);
   let L = order.filter(r => r.g === 'Weekday ' + b[0].toUpperCase() + b.slice(1) || (b === 'shacharit' && r.g === 'Upon Arising'));
   // what is said after davening, in the order of the user's own siddur
-  L.push(...['After/Psalms', ...(b === 'shacharit' ? ['Additional Prayers /Six Rememberances', 'Additional Prayers /Thirteen Principles'] : [])].map(id => D[id]).filter(Boolean));
+  if (b === 'shacharit') L.push(...['After/Psalms', 'Additional Prayers /Six Rememberances', 'Additional Prayers /Thirteen Principles'].map(id => D[id]).filter(Boolean));
   if (b === 'shacharit' && v.weekday) {
     const put = (after, id) => { const i = L.findIndex(r => r.id === after); if (D[id] && i >= 0) L.splice(i + 1, 0, D[id]); };
     if (v.hallel) put('Weekday Shacharit/Avinu Malkeinu', 'Rosh Chodesh/Hallel');
@@ -462,7 +462,7 @@ function draw(b) {
     const flush = () => { if (hid) { body += offRow(hid, words); hid = words = ''; } };
     r.s.forEach((s, i) => {
       const join = s[0] === 'J', P = join ? s.slice(1) : s;
-      const state = P.map(p => p[1].trim() ? Day.test(p[2], v) : null), real = state.filter(x => x !== null); let gap = false;
+      const state = P.map(p => p[1].trim() ? Day.test(p[2], v) : null), real = state.filter(x => x !== null);
       if (!st.notes && P.every(p => p[0] === 'n')) return;
       if (P.every(p => p[0] === 'h') && i < 2 && bare(P.map(p => p[1]).join('')).trim() === bare(r.t).trim()) return;
       const id = `id="s${li}-${i}" data-l="${li}" data-i="${i}"`;
@@ -478,8 +478,7 @@ function draw(b) {
       flush();
       const all = smart && leafOn && solo === 'p' && !join && P.every((p, k) => p[2] && state[k] && SPECIAL.test(p[2]));
       body += `<div ${id} class="${cls}${all ? ' t' : ''}">` + P.map((p, k) => {
-        if (smart && leafOn && state[k] === false) { if (gap || p[0] !== 'p') return ''; gap = true; return `<button class="dot" data-d="${esc(p[1])}" aria-label="Not said today">⋯</button>`; }
-        if (p[1].trim()) gap = false;
+        if (smart && leafOn && state[k] === false) return '';
         const lit = smart && leafOn && !all && p[0] === 'p' && p[2] && SPECIAL.test(p[2]);
         const c = p[0] === solo ? '' : p[0]; if (join && p[0] === 'i' && smart) return '';
         if (p[0] === 'n' && !st.notes) return '';
@@ -503,9 +502,11 @@ function draw(b) {
 
 // ---- pages, scrolling, and keeping the place when the phone folds
 const flow = $('flow'); let paged = false, page = 0, pages = 1, place = { l: 0, i: 0, r: 0 }, W = 0;
-// iOS can report the page shorter than the screen. 100lvh is the real height; the body takes it, or text would be cut there.
-const tall = () => { if (!('standalone' in navigator)) return 0; const g = $('probeV').offsetHeight - innerHeight; return g > 3 && g < 180 ? g : 0; };
-const stretch = () => { const g = navigator.standalone || (!$('read').hidden && !paged) ? tall() : 0, r = document.documentElement.style; r.setProperty('--H', g ? innerHeight + g + 'px' : '100%'); };
+// From the Home Screen iOS can report the page shorter than the screen, and it paints only as far as the document goes.
+// So the document itself is made as tall as the window. Every way of asking for the height is tried.
+const heights = () => ({ inner: innerHeight, lvh: $('probeV').offsetHeight, outer: outerHeight, screen: innerHeight > innerWidth ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height) });
+const tall = () => { if (!('standalone' in navigator)) return 0; const h = heights(), L = navigator.standalone ? [h.lvh, h.outer, h.screen] : [h.lvh]; return Math.max(0, ...L.map(x => x - innerHeight).filter(g => g > 3 && g < 180)); };
+const stretch = () => { const own = navigator.standalone, g = own || (!$('read').hidden && !paged) ? tall() : 0, r = document.documentElement; r.style.setProperty('--H', g ? innerHeight + g + 'px' : '100%'); r.style.setProperty('--gap', own && g ? g + 'px' : '0px'); r.classList.toggle('tall', !!(own && g)); };
 addEventListener('scroll', () => { if (scrollY || scrollX) scrollTo(0, 0); });
 // Ksav Ashuris: paragraphs of three lines or more get the second line set in. Judged by length, since measuring means a second layout.
 function indent(root) {
@@ -519,7 +520,7 @@ function lay() {
   $('read').classList.toggle('slim', slim); $('read').classList.toggle('wide', !slim); $('read').classList.toggle('rail', rail); $('read').classList.toggle('left', rail && left);
   w = $('box').clientWidth; const wide = w >= 640;
   paged = st.layout === 'pages' || (st.layout === 'auto' && wide);
-  stretch();
+  stretch(); const sure = $('probeV').offsetHeight - innerHeight > 3; flow.style.setProperty('--foot', sure ? '0px' : 'var(--gap,0px)');
   const h = $('box').clientHeight;
   const two = paged && wide, p = two ? 26 : narrow ? 13 : 18; W = w;
   document.documentElement.style.setProperty('--fs', st.fs + 'px');
@@ -577,7 +578,7 @@ function status() {
 }
 function reveal(k) { const y = flow.querySelector(`[data-y="${k}"]`), x = flow.querySelector(`[data-x="${k}"]`); if (y) { y.hidden = !y.hidden; count(); } }
 function open(b, id, i = 0, r = 0) {
-  draw(b); $('home').hidden = $('teh').hidden = true; $('read').hidden = false; $('read').classList.remove('full'); $('q').blur();
+  draw(b); $('home').hidden = $('teh').hidden = true; $('read').hidden = false; $('read').classList.toggle('tt', !!isT(b)); $('back').setAttribute('aria-label', isT(b) ? 'Tehillim' : 'Home'); $('read').classList.remove('full'); $('q').blur();
   const l = Math.max(0, book.L.findIndex(x => x.id === id)); place = { l: id ? l : 0, i: +i || 0, r };
   if (isT(b)) { track = next; next = 'free'; run = { u: book.L[place.l].u, i: place.i, t: Date.now() }; if (track === 'main') { te.main = { u: run.u, i: place.i, r }; tsave(); } }
   flow.scrollTop = 0; flow.scrollLeft = 0; page = 0; first(); lay(); more();
@@ -610,9 +611,8 @@ flow.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX 
 flow.addEventListener('click', e => {
   if (moved) { moved = false; return; }
   if (e.target.closest('.done')) return;
-  const t = e.target.closest('[data-x],.dot');
+  const t = e.target.closest('[data-x]');
   if (t?.dataset.x) return reveal(t.dataset.x);
-  if (t?.classList.contains('dot')) { const s = document.createElement('span'); s.className = 'dim'; s.innerHTML = ' ' + t.dataset.d + ' '; shem(s); t.replaceWith(s); return count(), status(); }
   const f = flow.getBoundingClientRect(), x = (e.clientX - f.left) / f.width;
   if (paged && x < .22) return turn(page + 1); if (paged && x > .78) return turn(page - 1);
   if (!paged) note(); $('read').classList.toggle('full');
@@ -631,7 +631,7 @@ function calendar(first, sel) {
     if (n % 7 === 6 || n === last) g += (n % 7 < 6 ? `<span style="grid-column:span ${6 - n % 7}"></span>` : '') + `<p>${n % 7 === 6 ? Day.parsha(n, il) : ''}</p>`;
   }
   const s = Day.heb(sel), sp = Day.special(sel, il), night = C.heb !== C.n && C.t >= C.z.set;
-  show('לוח', `<div id="cal"><div class="is"><b>${Day.gem(s.d)} ${Day.name(s)} ${Day.gem(s.y % 1000)}</b><br><span dir="ltr">${eng(sel, 'long')}</span>${sp ? `<br><b>${sp[2]}</b>` : ''}</div>
+  show('לוח', `<div id="cal"><button class="is" data-cal="${C.heb}" aria-label="Back to today"><b>${Day.gem(s.d)} ${Day.name(s)} ${Day.gem(s.y % 1000)}</b><br><span dir="ltr">${eng(sel, 'long')}</span>${sp ? `<br><b>${sp[2]}</b>` : ''}${sel === C.heb && Day.heb(first).m === Day.heb(C.heb).m && Day.heb(first).y === Day.heb(C.heb).y ? '' : '<span class="td">חזרה להיום</span>'}</button>
   <div class="nav"><button data-mo="${first - 1}" aria-label="Previous month">›</button><b>${Day.name(h)} ${Day.gem(h.y % 1000)}<small dir="ltr">${m(first)}${f.m !== e.m ? ' – ' + m(last) : ''} ${e.y}</small></b><button data-mo="${last + 1}" aria-label="Next month">‹</button></div>
   <div class="m">${g}</div><p class="why">The Jewish day starts the evening before. ${night ? 'It is after sunset, so it is already ' : 'Tonight at sunset it becomes '}<bdi>${(x => Day.gem(x.d) + ' ' + Day.name(x))(Day.heb(night ? C.heb : C.n + 1))}</bdi>.</p></div>`);
 }
@@ -659,7 +659,7 @@ function settings() {
   <div class="set"><label for="cty">City</label><select id="cty">${CITY.map((c, i) => `<option value="${i}" ${i === st.city ? 'selected' : ''}>${c[0]}</option>`).join('')}</select></div>
   <p style="color:var(--soft);font-size:14px">Auto layout: two pages when the phone is open, one column when it is closed. When closed, the menu slides away as you scroll. Tap the text to bring it back.</p>
   <p style="color:var(--soft);font-size:14px">Additions and zmanim are calculated, and minhagim differ. Check a printed siddur or luach when in doubt.</p>
-  <p style="color:var(--soft);font-size:13px">Text: Siddur Sefard, Torat Emet (public domain) and the Metsudah siddur, 1981 (CC BY), through <a href="https://www.sefaria.org" style="color:var(--rub)">Sefaria</a>. Day markings adapted from the <a href="https://github.com/Nt-f/amud" style="color:var(--rub)">Amud</a> project (GPL-3.0). Vowels unchanged; cantillation marks removed. Tehillim: Miqra according to the Masorah (CC BY-SA), through Sefaria, shown as it is read and without cantillation marks. Fonts: Siddur Stam, adapted from Sofer Stam Ashkenaz with letters by Yoram Gnat (GPL with font exception), Hadassah from Culmus and Sofer (GPL with font exception), Noto Hebrew (OFL).</p>`, 'en');
+  <p style="color:var(--soft);font-size:13px">Text: Siddur Sefard, Torat Emet (public domain) and the Metsudah siddur, 1981 (CC BY), through <a href="https://www.sefaria.org" style="color:var(--rub)">Sefaria</a>. Day markings adapted from the <a href="https://github.com/Nt-f/amud" style="color:var(--rub)">Amud</a> project (GPL-3.0). Vowels unchanged; cantillation marks removed. Tehillim: Miqra according to the Masorah (CC BY-SA), through Sefaria, shown as it is read and without cantillation marks. Fonts: Siddur Stam, adapted from Sofer Stam Ashkenaz with letters by Yoram Gnat (GPL with font exception), Hadassah from Culmus and Sofer (GPL with font exception), Noto Hebrew (OFL).</p><p style="color:var(--soft);font-size:12px">Screen: ${innerWidth}×${Object.entries(heights()).map(x => x.join(' ')).join(', ')}, bottom ${Math.round($('read').getBoundingClientRect().bottom || document.body.getBoundingClientRect().bottom)}${navigator.standalone ? ', home screen' : ''}</p>`, 'en');
   $('cty').onchange = e => { st.city = +e.target.value; save(); redo(); };
 }
 const look = () => { document.documentElement.style.colorScheme = st.look === 'auto' ? '' : st.look; };
