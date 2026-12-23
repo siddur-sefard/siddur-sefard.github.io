@@ -157,6 +157,15 @@ const Day = (() => {
     free(rh, rdOf(y + 1, 7, 15)).forEach((n, k) => { out[n] = SED[two ? 51 + k : 52]; });
     return YEAR[key] = out;
   }
+  // what is read on a Monday or Thursday: the number of the next sedra (0-52), 53 = Vezos Habracha
+  function leyn(n, il) {
+    for (let s = n + 6 - n % 7, k = 0; k < 6; k++, s += 7) {
+      const h = heb(s), y = h.m === 7 && h.d < 24 ? h.y - 1 : h.y, p = sedras(y, il)[s] || (h.m === 7 && sedras(h.y, il)[s]);
+      if (p) { const i = SED.indexOf(p.split('־')[0]), t = heb(n); return i === 0 && t.m === 7 && t.d < 15 ? 53 : i; }
+    }
+    return -1;
+  }
+  const sedra = i => i === 53 ? 'וזאת הברכה' : SED[i];
   // for any day: the coming Shabbos (or today)
   function parsha(n, il) {
     const s = n + 6 - n % 7, h = heb(s), y = h.m === 7 && h.d < 24 ? h.y - 1 : h.y, p = sedras(y, il)[s] || (h.m === 7 && sedras(h.y, il)[s]);
@@ -177,6 +186,6 @@ const Day = (() => {
     if (m === 11 && d === 15) return R('ט״ו בשבט', 'rc'); if (m === 2 && d === 14) return R('פסח שני', 'rc'); if (v.lagBaomer) return R('ל״ג בעומר', 'rc'); if (m === 5 && d === 15) return R('ט״ו באב', 'rc');
     return null;
   }
-  return { rd, fromRd, heb, vars, test, sun, gem, name, leap, len, parsha, special };
+  return { rd, fromRd, heb, vars, test, sun, gem, name, leap, len, parsha, leyn, sedra, special };
 })();
 if (typeof module !== 'undefined') module.exports = Day;

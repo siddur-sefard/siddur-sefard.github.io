@@ -411,12 +411,38 @@ function find() {
 }
 
 // ---- the service, in the order it is said today
+// what is read from the Torah on this day; data/leyn.json holds every weekday reading
+let LEYN;
+function reading(b, v) {
+  if (!LEYN || !v.weekday || !v.torahReading) return null;
+  const n = dayOf(b), d = v.hDay, NM = ['כהן', 'לוי', 'ישראל', 'רביעי'], S = [], p = (t, c) => S.push([['i', c]], [['p', t]]);
+  const al = (a, k = 0) => a.forEach((t, j) => p(t, NM[j + k]));
+  let t, ch = LEYN.chan[v.chanukahDay];
+  if (b === 'mincha') { t = 'ויחל'; al(LEYN.fast); p(LEYN.haft, 'הפטרה (השלישי הוא המפטיר)'); }
+  else if (v.tishaBav) { t = 'תשעה באב'; al(LEYN.av); p(LEYN.avH, 'הפטרה (השלישי הוא המפטיר)'); }
+  else if (v.fastDay) { t = 'ויחל'; al(LEYN.fast); }
+  else if (v.chanukah && v.roshChodesh) { t = 'ראש חודש וחנוכה'; al(LEYN.rcCh); p(ch[2], 'רביעי, בספר שני'); }
+  else if (v.chanukah) { t = 'יום ' + Day.gem(v.chanukahDay) + ' של חנוכה'; al(ch); }
+  else if (v.purim) { t = 'פורים'; al(LEYN.purim); }
+  else if (v.cholHamoedPesach) {
+    const sh = ((v.dow - d + 17) % 7 + 7) % 7 === 6 && d > 17; // when the 17th is Shabbos the readings move a day
+    t = 'חול המועד פסח'; al(LEYN.chp[sh ? { 18: 17, 19: 18, 20: 20 }[d] : d]); p(LEYN.chp4, 'רביעי, בספר שני');
+  } else if (v.cholHamoedSukkot) {
+    const k = v.hoshanaDay, a = Math.min(k - 1, 5), q = LEYN.chs; t = v.hoshanaRaba ? 'הושענא רבה' : 'חול המועד סוכות';
+    al(v.il ? [q[k], q[k], q[k], q[k]] : [q[a], q[a + 1], q[a + 2], q[k - 1] + ' ' + q[k]]);
+  } else if (v.roshChodesh) { t = 'ראש חודש'; al(LEYN.rc); }
+  else if (v.monThu) { const i = Day.leyn(n, v.il); if (i < 0) return null; t = 'פרשת ' + Day.sedra(i); al(LEYN.parsha[i]); }
+  else return null;
+  return { id: `Weekday ${b === 'mincha' ? 'Mincha' : 'Shacharit'}/Reading`, g: 'Weekday', t: 'קריאת התורה: ' + t, s: S };
+}
 function leaves(b, v) {
   if (isT(b)) return CH[+b.slice(2)].map(u => TR[u]);
   if (!HELP[b]) return order.filter(r => r.g === b);
   let L = order.filter(r => r.g === 'Weekday ' + b[0].toUpperCase() + b.slice(1) || (b === 'shacharit' && r.g === 'Upon Arising'));
   // what is said after davening, in the order of the user's own siddur
   if (b === 'maariv' && st.omEarly) { const o = L.findIndex(r => r.id.endsWith('Sefirat HaOmer')), [x] = L.splice(o, 1); L.splice(L.findIndex(r => r.id === 'Weekday Maariv/Aleinu'), 0, x); }
+  const day = b !== 'maariv' && reading(b, v), at = day && L.findIndex(r => /Shacharit\/Torah Reading$|Torah Reading for Fast Day$/.test(r.id));
+  if (day && at >= 0) L.splice(at + 1, 0, day);
   if (b === 'shacharit') L.push(...['After/Psalms', 'Additional Prayers /Six Rememberances', 'Additional Prayers /Thirteen Principles', ...['Fear of God', 'Repentance', 'Manna'].map(x => 'Additional Prayers /Chapter of ' + x)].map(id => D[id]).filter(Boolean));
   if (b === 'shacharit' && v.weekday) {
     const put = (after, id) => { const i = L.findIndex(r => r.id === after); if (D[id] && i >= 0) L.splice(i + 1, 0, D[id]); };
@@ -427,7 +453,8 @@ function leaves(b, v) {
   return L;
 }
 const SPECIAL = /^(?!!).*(roshChodesh|cholHamoed|chanukah|purim|aseretYemeiTeshuva|fastDay|motzaeiShabbat|talUmatar|mashivHaruach|avinuMalkeinu|omer\b|ledavid|asaraBTevet|taanitEsther|tzomTammuz|tishaBav)/;
-const men = (l, i) => `<div class="men" data-l="${l}" data-i="${i}.5">${MENORAH}</div>`;
+let menN = 0; // the words about the menorah stay behind a button
+const men = (l, i) => { const k = MENORAH.indexOf('<p'), id = 'm' + menN++; return `<div class="men" data-l="${l}" data-i="${i}.5">${MENORAH.slice(0, k)}</div><button class="off ex" data-x="${id}">＋ על צורת המנורה</button><div data-y="${id}" hidden><div class="men">${MENORAH.slice(k)}</div></div>`; };
 // Ksav Ashuris only: the Shem as the user's siddur prints it, Adnus inside the last he and the two woven together after it.
 // Where it is read Elokim (chirik under the vav) it stays as it is.
 const SHEM = /(י[\u0591-\u05c7]*ה[\u0591-\u05c7]*ו(?![\u0591-\u05c7]*\u05b4)[\u0591-\u05c7]*)ה(?![\u0591-\u05bd\u05bf\u05c1-\u05c7א-ת])/;
@@ -519,7 +546,7 @@ function draw(b) {
       const id = `id="s${li}-${i}" data-l="${li}" data-i="${i}"`;
       const solo = P.every(p => p[0] === P[0][0]) ? P[0][0] : 'p';
       const cls = 's' + (solo === 'p' ? '' : ' ' + solo) + K.filter(x => SIZE[x]).map(x => ' ' + SIZE[x]).join('');
-      if (smart && leafOn && real.every(x => x === false)) {
+      const oo = oOf(s); if (smart && (leafOn || oo) && real.every(x => x === false)) {
         // nothing in this line is said today: fold it away, one tap to see it
         // יעלה ויבוא, על הנסים: always one short line with its name, and all its versions inside
         const o = oOf(s); if (o && !onO.has(o)) {
@@ -542,7 +569,7 @@ function draw(b) {
         const x = first && p[0] === 'p' && p[1].trim() ? (first = false, word1(p[1])) : p[1];
         return lit || c ? `<span class="${c}${lit ? ' t' : ''}">${x}</span>` : x;
       }).join('').replace(/<span class="sef">.*?<\/span>/, m => v.omerDay ? SEF[(v.omerDay - 1) % 7] + ' ' + SHEB[(v.omerDay - 1) / 7 | 0] : m) + '</div>');
-      if (/למנצח בנגינו?ת מזמור שיר אלהים/.test(bare(P.map(p => p[1]).join('')))) body += men(li, i);
+      if (/למנצח בנגינו?ת מזמור שיר אלהים/.test(bare(P.map(p => p[1]).join('')))) out0(men(li, i));
     });
     flush(); fl(); body += tail; if (r.id === 'T/66') body += men(li, r.s.length - 1);
     const title = `<div class="lt${r.h === '' ? ' no' : ''}" data-l="${li}" data-i="0"><span>${r.h === '' ? '' : esc(r.h || r.t)}</span></div>`;
@@ -550,7 +577,7 @@ function draw(b) {
     if (r.u !== undefined) body += doneBtn(r, li);
     if (leafOn && r.fold && (HELP[b] || b === 'Blessings')) out += `<button class="off ex" data-x="${n}">＋ ${esc(r.fold)}</button><div data-y="${n++}" hidden>${title + body}</div>`;
     else if (leafOn) out += title + body;
-    else if (/^il /.test(r.w)) { r.on = false; return; } // only in Eretz Yisroel
+    else if (/^il /.test(r.w) || r.id.endsWith('After Aliyah')) { r.on = false; return; } // only in Eretz Yisroel
     else out += offRow(title + body, r.t);
     r.on = leafOn; all.push([li, out]);
   });
@@ -763,7 +790,7 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then
 navigator.storage?.persist?.().catch(() => {});
 const take = R => { for (const r of R) { D[r.id] = r; order.push(r); } };
 const get = f => fetch(f).then(r => { if (!r.ok) throw r.status; return r.json(); });
-get('data/daily.json').then(R => { take(R); toc(); $('svc').dataset.ready = 1; return get('data/tehillim.json'); }).then(P => { tload(P); tile(); return get('data/more.json'); }).then(R => { take(R); document.body.dataset.ready = 1; })
+Promise.all([get('data/daily.json'), get('data/leyn.json').catch(() => null)]).then(([R, Y]) => { LEYN = Y; take(R); toc(); $('svc').dataset.ready = 1; return get('data/tehillim.json'); }).then(P => { tload(P); tile(); return get('data/more.json'); }).then(R => { take(R); document.body.dataset.ready = 1; })
   .catch(() => { $('toc').innerHTML = '<p class="en">The text did not load. Check the connection, then open the siddur again.</p>'; });
 }
 </script></body></html>
