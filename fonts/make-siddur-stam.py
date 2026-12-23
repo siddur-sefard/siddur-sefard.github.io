@@ -71,5 +71,9 @@ for t in('fpgm','prep','cvt ','gasp','DSIG','FFTM'):
     if t in f: del f[t]
 for r in f['name'].names:
     if r.nameID in(1,3,4,6,16): f['name'].setName('SiddurStam' if r.nameID==6 else 'Siddur Stam',r.nameID,r.platformID,r.platEncID,r.langID)
+# only letters and vowels: the hundreds of trop rules slow a phone down badly
+from fontTools import subset
+o=subset.Options(); o.layout_features=['*']; o.name_IDs=['*']; o.notdef_outline=True
+q=subset.Subsetter(o); q.populate(unicodes=[0x20,0xa0,0x21,0x22,0x27,0x28,0x29,0x2c,0x2d,0x2e,0x3a,0x3b,0x3f,0x25cc,0xe000,*range(0x5b0,0x5c8),*range(0x5d0,0x5f5),*range(0x200c,0x2011),*range(0xfb1d,0xfb50)]); q.subset(f)
 if sys.argv[2].endswith('2'): f.flavor='woff2'
 f.save(sys.argv[2]); print('cap/em',cap/f['head'].unitsPerEm)

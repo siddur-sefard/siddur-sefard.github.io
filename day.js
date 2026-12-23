@@ -132,6 +132,36 @@ const Day = (() => {
   }
   const gem = n => { let s = ''; for (const [v, l] of [[400, 'ת'], [300, 'ש'], [200, 'ר'], [100, 'ק'], [90, 'צ'], [80, 'פ'], [70, 'ע'], [60, 'ס'], [50, 'נ'], [40, 'מ'], [30, 'ל'], [20, 'כ']]) while (n >= v) { s += l; n -= v; } if (n === 15) s += 'טו'; else if (n === 16) s += 'טז'; else { if (n >= 10) { s += 'י'; n -= 10; } if (n) s += 'אבגדהוזחט'[n - 1]; } return s.length > 1 ? s.slice(0, -1) + '״' + s.slice(-1) : s + '׳'; };
   const name = h => ['', 'ניסן', 'אייר', 'סיון', 'תמוז', 'אב', 'אלול', 'תשרי', 'חשון', 'כסלו', 'טבת', 'שבט', leap(h.y) ? 'אדר א׳' : 'אדר', 'אדר ב׳'][h.m];
-  return { rd, fromRd, heb, vars, test, sun, gem, name, leap };
+  // the sedra of a Shabbos: the list runs from one Simchas Torah to the next, and the paired sedras are joined so it comes out right before Pesach, Tisha B'Av and Rosh Hashana
+  const SED = 'בראשית נח לך_לך וירא חיי_שרה תולדות ויצא וישלח וישב מקץ ויגש ויחי שמות וארא בא בשלח יתרו משפטים תרומה תצוה כי_תשא ויקהל פקודי ויקרא צו שמיני תזריע מצורע אחרי קדושים אמור בהר בחוקתי במדבר נשא בהעלותך שלח קרח חוקת בלק פינחס מטות מסעי דברים ואתחנן עקב ראה שופטים כי_תצא כי_תבוא נצבים וילך האזינו'.split(' ').map(x => x.replace('_', ' '));
+  const rdOf = (y, m, d) => { let n = newYear(y); for (const k of order(y)) { if (k === m) return n + d - 1; n += len(y, k); } };
+  const YEAR = {};
+  function sedras(y, il) {
+    const key = y + (il ? 'i' : ''); if (YEAR[key]) return YEAR[key];
+    const out = {}, free = (a, b) => { const L = []; for (let n = a + (6 - a % 7 + 7) % 7; n < b; n += 7) { const h = heb(n); if (!isYomTov(h, il) && !(h.m === 1 && h.d >= 15 && h.d <= 21) && !(h.m === 7 && h.d >= 15 && h.d <= 21)) L.push(n); } return L; };
+    const start = rdOf(y, 7, il ? 23 : 24), pesach = rdOf(y, 1, 15), av = rdOf(y, 5, 9), rh = newYear(y + 1);
+    let i = 0;
+    const put = (L, last, pairs) => {
+      let extra = last - i + 1 - L.length; const J = new Set();
+      for (const q of pairs) if (extra > 0) { J.add(q); extra--; }
+      for (const n of L) { if (J.has(i)) { out[n] = SED[i] + '־' + SED[i + 1]; i += 2; } else out[n] = SED[i++]; }
+    };
+    const a = free(start, pesach), b = free(pesach, av + 1), c = free(b[b.length - 1] + 1, rh);
+    put(a, leap(y) ? a.length - 1 : 24, [21]);
+    const n3 = 43 - i + 1 - b.length; // how many pairs this summer needs
+    put(b, 43, leap(y) ? [41, 38] : n3 === 3 ? [26, 28, 41] : [26, 28, 31, 41, 38]);
+    put(c, 50, []);
+    const two = [1, 2].includes(rh % 7); if (!two && c.length) out[c[c.length - 1]] += '־' + SED[51];
+    free(rh, rdOf(y + 1, 7, 15)).forEach((n, k) => { out[n] = SED[two ? 51 + k : 52]; });
+    return YEAR[key] = out;
+  }
+  // for any day: the coming Shabbos (or today)
+  function parsha(n, il) {
+    const s = n + 6 - n % 7, h = heb(s), y = h.m === 7 && h.d < 24 ? h.y - 1 : h.y, p = sedras(y, il)[s] || (h.m === 7 && sedras(h.y, il)[s]);
+    if (p) return 'פרשת ' + p;
+    if (h.m === 7) return h.d < 3 ? 'ראש השנה' : h.d === 10 ? 'יום כיפור' : h.d === 15 ? 'סוכות' : h.d < 22 ? 'שבת חול המועד סוכות' : 'שמיני עצרת';
+    return h.m === 3 ? 'שבועות' : h.d === 15 || h.d >= 21 ? 'פסח' : 'שבת חול המועד פסח';
+  }
+  return { rd, fromRd, heb, vars, test, sun, gem, name, leap, len, parsha, isYomTov };
 })();
 if (typeof module !== 'undefined') module.exports = Day;

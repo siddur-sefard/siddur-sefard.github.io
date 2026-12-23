@@ -16,9 +16,11 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff,#150a0f);--ink:light-dark(#1a1014,#f4ecee);--soft:light-dark(#75636a,#a8949b);--line:light-dark(#e6dbdf,#3a2530);--cover:light-dark(#5e1030,#3d0b20);--rub:light-dark(#96204f,#ee9ab6);--now:light-dark(#d5f0f7,#0d3c49);--nowink:light-dark(#075469,#9be4f5);--card:light-dark(#faf4f6,#21121a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html,body{height:100%;overflow:hidden;overscroll-behavior:none;touch-action:pan-y}
-body{position:fixed;inset:0}#home,#teh,#sheet,#flow{overflow-x:hidden;overflow-x:clip;overscroll-behavior:none;touch-action:pan-y}
+body{position:fixed;inset:0 0 auto;height:var(--H,100%)}#home,#teh,#sheet,#flow{overflow-x:hidden;overflow-x:clip;overscroll-behavior:none;touch-action:pan-y}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Noto Sans Hebrew",system-ui,sans-serif;overflow:hidden;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit;touch-action:manipulation}
+.find{position:relative}.find input{padding-inline-end:52px}.find input::-webkit-search-cancel-button{display:none;-webkit-appearance:none}#qx{position:absolute;inset-inline-end:2px;top:50%;transform:translateY(-50%);width:46px;height:46px;text-align:center;font-size:20px;color:var(--soft)}
+#svc button:active,.item:active,#tehgo:active,#bar button:active{opacity:.45}
 button:focus-visible,input:focus-visible{outline:3px solid var(--nowink);outline-offset:-3px}
 [hidden]{display:none!important}.en{direction:ltr;text-align:left}
 .view{position:absolute;inset:0;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
@@ -29,7 +31,11 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--nowink);outline
 #cover{background:var(--cover);color:#fff;overflow:hidden;padding:calc(env(safe-area-inset-top) + 16px) calc(env(safe-area-inset-right) + 20px) 0 calc(env(safe-area-inset-left) + 20px)}
 #cover .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 #cover h1{font:700 36px/1.05 "Noto Serif Hebrew",serif;margin:0}
-#cover p{margin:6px 0 0;opacity:.85}
+#cover p{margin:6px 0 0;opacity:.9}#cover p#hsub{font-size:18px}#cover p#hen{margin-top:3px;font-size:15px;text-align:right}#dates{flex:1;touch-action:manipulation}#hdate::after{content:" ⌄";font:400 20px/1 sans-serif;opacity:.7}
+#cal .nav{display:flex;align-items:center;justify-content:space-between}#cal .nav button{width:48px;height:48px;text-align:center;font-size:26px;color:var(--rub)}#cal .nav b{font:700 23px/1.2 "Noto Serif Hebrew",serif;text-align:center}#cal .nav small{display:block;font:400 13px/1.4 "Noto Sans Hebrew",sans-serif;color:var(--soft)}
+#cal .m{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}#cal .m i{font-style:normal;text-align:center;font-size:12px;color:var(--soft);padding:4px 0}
+#cal .m button{min-height:54px;border-radius:9px;background:var(--card);text-align:center;font:700 19px/1.15 "Noto Serif Hebrew",serif;padding:5px 1px}#cal .m button small{display:block;font:400 12px/1.3 "Noto Sans Hebrew",sans-serif;color:var(--soft)}#cal .m .yt{color:var(--rub)}#cal .m .now{background:var(--cover);color:#fff}#cal .m .now small{color:#fff}#cal .m .sel{outline:2px solid var(--nowink);outline-offset:-2px}
+#cal .m p{grid-column:1/-1;margin:0 0 5px;text-align:left;font-size:12.5px;color:var(--soft)}#cal .is{margin:0 0 10px;padding:10px 12px;border-radius:12px;background:var(--now);color:var(--nowink);text-align:center;line-height:1.55}#cal .is b{font-size:18px}#cal .why{direction:ltr;text-align:left;font-size:14px;color:var(--soft)}
 #cover .ico{width:44px;height:44px;margin:-6px 0 0 -10px;display:grid;place-items:center;flex:none}
 .stripes{height:34px;margin-top:16px;margin-inline:-200px;background:linear-gradient(#fff 0 3px,transparent 3px 7px,#fff 7px 17px,transparent 17px 21px,#fff 21px 23px,transparent 23px 27px,#fff 27px 28px,transparent 28px)}
 .wrap{max-width:1080px;margin:auto;padding:18px calc(env(safe-area-inset-right) + 20px) calc(env(safe-area-inset-bottom) + 40px) calc(env(safe-area-inset-left) + 20px);display:grid;gap:22px 40px;grid-template-columns:minmax(0,1fr)}
@@ -52,14 +58,14 @@ h2{font:700 19px/1.2 "Noto Serif Hebrew",serif;color:var(--rub);margin:0 0 6px}
 @media(min-width:640px){.wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <main id="home" class="view">
-  <header id="cover"><div class="row"><div><h1 id="hdate">סידור</h1><p id="hsub">נוסח ספרד</p></div>
+  <header id="cover"><div class="row"><button id="dates" aria-label="Calendar"><h1 id="hdate">סידור</h1><p id="hsub">נוסח ספרד</p><p id="hen" class="en"></p></button>
     <button class="ico" id="set1" aria-label="Settings"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M20 7h2M4 19h2M12 19h10"/><circle cx="17" cy="7" r="3"/><circle cx="9" cy="19" r="3"/></svg></button></div>
     <div class="stripes"></div></header>
   <div class="wrap">
     <section><div class="svc" id="svc"></div><button id="tehgo"></button><div class="quick" id="quick"></div></section>
     <section><div id="today" hidden></div><div id="marks" style="margin-top:14px"></div></section>
     <section><h2>זמנים <span id="city" style="font:400 14px 'Noto Sans Hebrew',system-ui,sans-serif;color:var(--soft)"></span></h2><div id="zman"></div></section>
-    <section><h2>כל הסידור</h2><input id="q" type="search" placeholder="חיפוש בסידור" aria-label="Search the siddur" autocomplete="off"><div id="toc" style="margin-top:6px"></div><p id="off" hidden style="color:var(--soft);font-size:13px">✓ שמור במכשיר, עובד בלי אינטרנט</p></section>
+    <section><h2>כל הסידור <small style="font:400 14px 'Noto Sans Hebrew',sans-serif;color:var(--soft)">נוסח ספרד</small></h2><div class="find"><input id="q" type="search" placeholder="חיפוש בסידור" aria-label="Search the siddur" autocomplete="off"><button id="qx" aria-label="Clear search" hidden>✕</button></div><div id="toc" style="margin-top:6px"></div><p id="off" hidden style="color:var(--soft);font-size:13px">✓ שמור במכשיר, עובד בלי אינטרנט</p></section>
   </div>
 </main>
 <style>
@@ -107,7 +113,7 @@ h2{font:700 19px/1.2 "Noto Serif Hebrew",serif;color:var(--rub);margin:0 0 6px}
 .fonts button{background:var(--card);border-radius:12px;padding:8px 6px 10px;text-align:center;font-size:13px;min-height:84px}.fonts button span{display:block;white-space:nowrap;direction:rtl;font-size:27px;line-height:1.7}.fonts button[aria-pressed=true]{background:var(--cover);color:#fff}
 #text{padding:8px 18px 40vh;max-width:760px;margin:auto}
 #flow.paged{overflow:hidden;touch-action:none}
-#flow.paged #text{height:100%;max-width:none;margin:0;padding:14px var(--p) calc(env(safe-area-inset-bottom) + 6px);column-width:var(--cw);column-gap:calc(2*var(--p));column-fill:auto;orphans:2;widows:2}
+#flow.paged #text{height:100%;max-width:none;margin:0;padding:14px var(--p) calc(min(34px,env(safe-area-inset-bottom)) + 6px);column-width:var(--cw);column-gap:calc(2*var(--p));column-fill:auto;orphans:2;widows:2}
 #flow.two::after{content:none}
 #fold{position:absolute;inset:0 50% 0 auto;width:1px;background:var(--line);pointer-events:none}
 #foot{height:26px;flex:none;display:flex;justify-content:center;align-items:center;gap:12px;color:var(--soft);font-size:13px;margin-bottom:env(safe-area-inset-bottom)}
@@ -125,13 +131,17 @@ h2{font:700 19px/1.2 "Noto Serif Hebrew",serif;color:var(--rub);margin:0 0 6px}
 .s.t{padding:.15em .4em}
 .off{display:block;width:100%;font:400 13px/1.3 "Noto Sans Hebrew",sans-serif;color:var(--soft);border-inline-start:3px solid var(--line);padding:7px 10px;margin:0 0 .7em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* a section never starts at the foot of a page: its title reserves room for the lines after it */
-.paged .lt{break-inside:avoid;padding-bottom:var(--need,0px);margin-bottom:calc(.45em - var(--need,0px));pointer-events:none}
+.paged .lt{break-inside:avoid;padding-top:.3em;margin-top:.8em;padding-bottom:var(--need,0px);margin-bottom:calc(.45em - var(--need,0px));pointer-events:none}
 .paged .s{orphans:3;widows:2}
-/* open phone: the buttons share the row of the clock (which sits at the right), and the text gets the rest */
-#read.wide #bar,#read.wide.full #bar{display:flex;touch-action:none;box-sizing:border-box;height:max(48px,env(safe-area-inset-top));margin-top:calc(-1*env(safe-area-inset-top));padding:min(14px,calc(env(safe-area-inset-top)*.2)) max(4px,min(142px,calc(env(safe-area-inset-top)*9))) 0 12px;border:0}
-#read.wide.full #bar{visibility:hidden}
-#read.wide #foot,#read.wide.full #foot{display:flex;height:2px;margin:0;order:0}#read.wide #foot bdi{display:none}#read.wide #foot i{width:100%;height:2px;border-radius:0}
-#read.wide #bar{order:-2}#read.wide #foot{order:-1}
+/* open phone: the title shares the clock's row, where iOS keeps taps for itself; the buttons go down the side, under the clock */
+#cap{display:none}#read.wide{padding-top:0}
+#read.wide #cap{display:flex;order:-2;flex:none;align-items:center;justify-content:center;gap:12px;height:max(40px,env(safe-area-inset-top));padding:min(22px,calc(env(safe-area-inset-top)*.3)) 142px 0;font-weight:600;white-space:nowrap;overflow:hidden}
+#cap small{font-weight:400;font-size:13px;color:var(--soft)}
+#read.wide #foot,#read.wide.full #foot{display:flex;height:2px;margin:0;order:-1}#read.wide #foot bdi{display:none}#read.wide #foot i{width:100%;height:2px;border-radius:0}
+#read.wide #box{margin-right:46px}
+#read.wide #bar,#read.wide.full #bar{display:flex;position:absolute;z-index:2;top:calc(max(40px,env(safe-area-inset-top)) + 8px);right:env(safe-area-inset-right);width:50px;height:auto;flex-direction:column;gap:8px;padding:0;border:0;touch-action:none}
+#read.wide #where{flex:none;order:-1;font-size:0;width:46px}#read.wide #where::after{content:"☰";font-size:23px}
+#read.turning #box{opacity:0}#box{transition:opacity .12s}
 /* closed phone: the text owns the whole screen and the menu floats over it */
 #read.slim #bar{position:absolute;z-index:2;top:env(safe-area-inset-top);inset-inline:env(safe-area-inset-right) env(safe-area-inset-left);background:var(--bg);transition:transform .2s}
 #read.slim.full #bar{display:flex;transform:translateY(calc(-101% - env(safe-area-inset-top)));visibility:hidden;transition:transform .2s,visibility 0s .2s}
@@ -151,6 +161,7 @@ h2{font:700 19px/1.2 "Noto Serif Hebrew",serif;color:var(--rub);margin:0 0 6px}
 .warn{background:var(--now);color:var(--nowink);border-radius:10px;padding:8px 12px;font:400 14px/1.4 "Noto Sans Hebrew",sans-serif;margin:0 0 12px}
 </style>
 <main id="read" class="view" hidden>
+  <div id="cap"><span id="capt"></span><small id="capn" dir="ltr"></small></div>
   <div id="bar"><button id="back" aria-label="Home"><svg width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5l8 8-8 8"/></svg></button>
     <button id="where"></button>
     <button id="mark" aria-label="Bookmark"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-5-6 5z"/></svg></button>
@@ -172,6 +183,7 @@ h2{font:700 19px/1.2 "Noto Serif Hebrew",serif;color:var(--rub);margin:0 0 6px}
 select{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:0;border-radius:10px;min-height:44px;padding:0 10px;max-width:210px}
 @media(min-width:640px){#sheet:not(.en){padding-left:20px}#sheet.en{padding-right:20px;width:min(calc(380px + env(safe-area-inset-left)),64%)!important}#sheet{inset-inline:0 auto;top:0;max-height:none;width:min(calc(380px + env(safe-area-inset-right)),64%);border-radius:0;padding-top:calc(env(safe-area-inset-top) + 8px)}}
 </style>
+<div id="probeV" style="position:absolute;visibility:hidden;width:0;height:100vh;height:100lvh"></div>
 <div id="probeL" style="position:absolute;visibility:hidden;height:0;width:env(safe-area-inset-left)"></div>
 <div id="probe" style="position:absolute;visibility:hidden;height:0;width:env(safe-area-inset-right)"></div>
 <div id="shade" hidden></div><div id="sheet" role="dialog" aria-modal="true" hidden></div>
@@ -189,6 +201,7 @@ try { Object.assign(st, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch 
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
 const CITY = [['Brooklyn / New York', 40.70, -73.95, 'America/New_York'], ['Monroe (Kiryas Joel)', 41.34, -74.17, 'America/New_York'], ['Monsey', 41.11, -74.07, 'America/New_York'], ['Lakewood', 40.09, -74.21, 'America/New_York'], ['Montreal', 45.52, -73.60, 'America/Toronto'], ['Toronto', 43.72, -79.43, 'America/Toronto'], ['Miami', 25.79, -80.13, 'America/New_York'], ['Cleveland', 41.50, -81.54, 'America/New_York'], ['Chicago', 42.00, -87.70, 'America/Chicago'], ['Los Angeles', 34.06, -118.36, 'America/Los_Angeles'], ['London', 51.57, -0.08, 'Europe/London'], ['Manchester', 53.51, -2.26, 'Europe/London'], ['Antwerp', 51.21, 4.42, 'Europe/Brussels'], ['Vienna', 48.21, 16.38, 'Europe/Vienna'], ['Jerusalem', 31.78, 35.22, 'Asia/Jerusalem', 1], ['Bnei Brak', 32.08, 34.83, 'Asia/Jerusalem', 1], ['Tzfas / Meron', 32.97, 35.50, 'Asia/Jerusalem', 1], ['Melbourne', -37.87, 145.00, 'Australia/Melbourne']];
 const HELP = { shacharit: 'שחרית', mincha: 'מנחה', maariv: 'מעריב' };
+const eng = (n, w) => new Date((n - 719163) * 864e5).toLocaleDateString('en-US', { timeZone: 'UTC', weekday: w, month: 'long', day: 'numeric', year: 'numeric' });
 const DOW = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת קודש'];
 const Q = new URLSearchParams(location.search).get('now');
 const now = () => Q ? Date.parse(Q) : Date.now();
@@ -211,7 +224,8 @@ function home() {
   C = clock();
   const h = Day.heb(C.heb), night = C.t >= C.z.set || C.t < C.z.alot;
   $('hdate').textContent = Day.gem(h.d) + ' ' + Day.name(h) + ' ' + Day.gem(h.y % 1000);
-  $('hsub').textContent = (night ? 'ליל ' : 'יום ') + DOW[C.heb % 7] + ' · נוסח ספרד';
+  $('hsub').textContent = (night ? 'ליל ' : 'יום ') + DOW[C.heb % 7] + ' · ' + Day.parsha(C.heb, C.il);
+  $('hen').textContent = eng(C.n, 'long') + (C.t >= C.z.set ? ' (night)' : '');
   $('svc').innerHTML = Object.entries(HELP).map(([k, t]) => `<button class="${k === C.svc ? 'on' : ''}" ${go(k)}>${t}<small>${{ shacharit: 'עד ' + hm(C.z.tefila), mincha: `<bdi dir="ltr">${hm(C.z.minchaG)}–${hm(C.z.set)}</bdi>`, maariv: 'מ־' + hm(C.z.tzet) }[k]}</small></button>`).join('');
   const L = st.last, fresh = L && C.t - L.at < 3 * H && L.at <= C.t;
   $('quick').innerHTML = (fresh ? link('המשך', esc(L.label), 'data-last="1"') : '') + [['ברכת המזון', 'Birchat HaMazon', 'Birchat HaMazon/Birchat HaMazon'], ['קריאת שמע שעל המיטה', 'Bedtime Shema'], ['תפילת הדרך', 'Blessings', "Blessings/Traveler's Prayer"], ['ברכה אחרונה', 'Blessings', "Blessings/Me'ein Shalosh"], ['סדר ברכות', 'Blessings', "Birchat HaMazon/Blessing on Foods"]].slice(0, fresh ? 5 : 4).map(([t, b, i]) => link(t, '', go(b === 'Blessings' && i.startsWith('Birchat') ? 'Birchat HaMazon' : b, i))).join('');
@@ -371,7 +385,9 @@ $('tehgo').dataset.t = 'view';
 
 // ---- search
 let timer;
-$('q').oninput = () => { clearTimeout(timer); timer = setTimeout(find, 220); };
+const clear = () => { clearTimeout(timer); $('q').value = ''; $('qx').hidden = true; $('q').blur(); toc(); };
+$('qx').onclick = clear;
+$('q').oninput = () => { $('qx').hidden = !$('q').value; clearTimeout(timer); timer = setTimeout(find, 220); };
 function find() {
   const q = bare($('q').value).trim(); if (q.length < 2) return toc();
   const A = [], B = [];
@@ -412,6 +428,21 @@ function shem(root) {
     t.data = t.data.slice(0, at - 1) + '\ue000\u00a0'; y.className = 'yh'; y.textContent = 'יאהדונהי'; t.after(y); t = rest;
   }
 }
+let rest = [], job, touching = false;
+// puts in the sections up to l; returns their titles
+function fill(l) {
+  let k = 0; while (k < rest.length && rest[k][0] <= l) k++; if (!k) return [];
+  const d = document.createElement('div'); d.innerHTML = rest.splice(0, k).map(x => x[1]).join(''); shem(d); indent(d);
+  const T = [...d.querySelectorAll(':scope > .lt')]; $('text').append(...d.childNodes); return T;
+}
+// enough to start with: up to the place asked for, and a few pages after it
+function first() { let n = 0, l = place.l; for (const [k, h] of rest) { if (k > place.l) { l = k; if ((n += h.length) > 14000) break; } } fill(l); }
+function grow() { if (!rest.length) return; const T = fill(rest[Math.min(rest.length, 7) - 1][0]); if (paged) { reserve($('box').clientHeight, T); count(); } }
+// the rest follows while the first page is already being read
+function more(wait = 90) {
+  clearTimeout(job); if (!rest.length) return;
+  job = setTimeout(() => { if ($('read').hidden) return; if (touching) return more(200); grow(); status(); more(); }, wait);
+}
 function draw(b) {
   C = clock();
   // only daily prayers are matched to today; Shabbos and Yom Tov sections always show everything
@@ -419,7 +450,7 @@ function draw(b) {
   const base = HELP[b] ? b : 'none', v0 = Day.vars(dayOf(base), base, C.il), holy = HELP[b] && !v0.weekday;
   const smart = daily && !st.all && !holy, L = leaves(b, v0), VS = {};
   const vars = r => { const s = r.v === 'musaf' ? 'musaf' : r.g === 'Rosh Chodesh' && !HELP[b] ? 'shacharit' : base; return VS[s] ||= Day.vars(dayOf(s), s, C.il); };
-  let out = '', n = 0;
+  let n = 0; const S = [];
   const offRow = (html, words) => `<button class="off" data-x="${n}">לא היום: ${esc(words.slice(0, 60))}</button><div data-y="${n++}" hidden>${html}</div>`;
   let sub;
   L.forEach((r, li) => {
@@ -456,51 +487,49 @@ function draw(b) {
     });
     flush(); if (r.id === 'T/66') body += men(li, r.s.length - 1);
     const title = `<div class="lt" data-l="${li}" data-i="0"><span>${esc(r.t)}</span></div>`;
-    if (!body) { r.on = false; return; }
+    if (!body) { r.on = false; return; } let out = '';
     if (r.u !== undefined) body += doneBtn(r, li);
     if (leafOn) out += title + body;
     else out += offRow(title + body, r.t);
-    r.on = leafOn;
+    r.on = leafOn; S.push([li, out]);
   });
   const h = Day.heb(dayOf(base));
   const warn = holy ? `<div class="warn">${v0.shabbat ? 'שבת' : 'יום טוב'}: זהו נוסח של חול, וכל ההוספות מוצגות.</div>` : '';
-  $('text').innerHTML = warn + out;
-  shem($('text'));
+  clearTimeout(job); $('text').innerHTML = warn; rest = S;
   book = { b, L, title: HELP[b] ? `${HELP[b]}, ${Day.gem(h.d)} ${Day.name(h)}` : gname(b), day: dayOf(base) };
 }
 
 // ---- pages, scrolling, and keeping the place when the phone folds
 const flow = $('flow'); let paged = false, page = 0, pages = 1, place = { l: 0, i: 0, r: 0 }, W = 0;
-const short = () => { if (!navigator.standalone) return 0; const a = screen.width, b = screen.height, g = (innerHeight > innerWidth ? Math.max(a, b) : Math.min(a, b)) - innerHeight; return g > 15 && g < 130 ? g : 0; };
-const stretch = g => { document.documentElement.style.height = g ? `calc(100% + ${g}px)` : ''; $('read').style.bottom = g ? -g + 'px' : ''; };
+// iOS can report the page shorter than the screen. 100lvh is the real height; the body takes it, or text would be cut there.
+const tall = () => { if (!('standalone' in navigator)) return 0; const g = $('probeV').offsetHeight - innerHeight; return g > 3 && g < 180 ? g : 0; };
+const stretch = () => { const g = navigator.standalone || (!$('read').hidden && !paged) ? tall() : 0, r = document.documentElement.style; r.setProperty('--H', g ? innerHeight + g + 'px' : '100%'); };
 addEventListener('scroll', () => { if (scrollY || scrollX) scrollTo(0, 0); });
-// Ksav Ashuris: paragraphs of three lines or more get the second line set in
-function indent() {
-  const S = [...flow.querySelectorAll('.s')]; S.forEach(e => e.classList.remove('in')); if (st.font !== 'stam') return;
-  const lh = st.fs * 1.1 * 1.56, long = S.filter(e => !e.matches('.i,.n,.h') && [...e.getClientRects()].reduce((a, r) => a + r.height, 0) > lh * 2.6);
-  long.forEach(e => e.classList.add('in'));
+// Ksav Ashuris: paragraphs of three lines or more get the second line set in. Judged by length, since measuring means a second layout.
+function indent(root) {
+  if (st.font !== 'stam') return; const p = parseFloat(flow.style.getPropertyValue('--cw')) || W, line = p / (st.fs * 1.1 * PER);
+  for (const e of root.querySelectorAll('.s')) { const n = e._n ??= bare(e.textContent).length; e.classList.toggle('in', n > line * 2.12 && !e.matches('.i,.n,.h')); }
 }
+const PER = .54;
 function lay() {
   let w = $('box').clientWidth; if (!w) return;
   const narrow = w < 640, slim = narrow || innerHeight < 575, right = $('probe').offsetWidth >= 38, left = !right && $('probeL').offsetWidth >= 38, rail = slim && (right || left);
   $('read').classList.toggle('slim', slim); $('read').classList.toggle('wide', !slim); $('read').classList.toggle('rail', rail); $('read').classList.toggle('left', rail && left);
   w = $('box').clientWidth; const wide = w >= 640;
   paged = st.layout === 'pages' || (st.layout === 'auto' && wide);
-  // from the Home Screen, iOS can report the page shorter than the screen; scrolling text runs on to the real edge
-  const gap = short(); stretch(!slim && !paged ? gap : 0);
+  stretch();
   const h = $('box').clientHeight;
   const two = paged && wide, p = two ? 26 : narrow ? 13 : 18; W = w;
   document.documentElement.style.setProperty('--fs', st.fs + 'px');
   flow.className = (paged ? 'paged' : '') + ' ' + st.font;
   flow.style.setProperty('--ph', h + 'px'); flow.style.setProperty('--p', p + 'px'); flow.style.setProperty('--cw', (two ? w / 2 - 2 * p : w - 2 * p) + 'px');
   $('fold').hidden = !two;
-  indent(); reserve(h); count(); restore();
+  indent($('text')); reserve(h); count(); restore();
 }
 // how much of its page each title needs: the whole section if short, else a good part of a page
-function reserve(h) {
-  const T = [...$('text').querySelectorAll(':scope > .lt')];
+function reserve(h, T = [...$('text').querySelectorAll(':scope > .lt')]) {
   T.forEach(t => t.style.removeProperty('--need')); if (!paged) return;
-  const need = T.map(t => { let sum = 0, e = t.nextElementSibling; while (e && !e.classList.contains('lt') && sum < h * .45) { for (const q of e.getClientRects()) sum += q.height; sum += st.fs * .5; e = e.nextElementSibling; } return Math.min(sum, h * .45); });
+  const need = T.map(t => { let sum = 0, e = t.nextElementSibling; while (e && !e.classList.contains('lt') && sum < h * .24) { for (const q of e.getClientRects()) sum += q.height; sum += st.fs * .5; e = e.nextElementSibling; } return Math.min(sum, h * .24); });
   T.forEach((t, i) => t.style.setProperty('--need', Math.round(need[i]) + 'px'));
 }
 // the floating menu covers the top line while it is showing
@@ -518,7 +547,7 @@ function restore() {
 }
 let anim;
 function turn(p, still) {
-  anim?.cancel();
+  anim?.cancel(); while (p >= pages - 1 && rest.length) grow();
   const q = Math.max(0, Math.min(pages - 1, p)); if (!still && q === page && p !== page) return; page = q;
   const from = flow.scrollLeft; flow.scrollLeft = -page * W;
   if (!still) { hide(true); note(); if (!matchMedia('(prefers-reduced-motion:reduce)').matches) anim = $('text').animate([{ opacity: .25, transform: `translateX(${flow.scrollLeft < from ? -22 : 22}px)` }, { opacity: 1, transform: 'none' }], { duration: 150, easing: 'ease-out' }); }
@@ -540,6 +569,7 @@ function note() {
 function status() {
   const leaf = book.L[place.l]; $('where').textContent = leaf ? leaf.t : book.title;
   const f = paged ? (pages < 2 ? 1 : page / (pages - 1)) : flow.scrollTop / Math.max(1, flow.scrollHeight - flow.clientHeight);
+  $('capt').textContent = $('where').textContent; $('capn').textContent = paged ? `${page + 1}${rest.length ? '' : ' / ' + pages}` : Math.round(f * 100) + '%';
   $('pn').textContent = paged ? `${page + 1} / ${pages}` : Math.round(f * 100) + '%'; $('pb').style.width = f * 100 + '%';
   $('mark').classList.toggle('on', !!leaf && (isT(book.b) ? te.rib.some(x => x.u === leaf.u) : st.marks.some(m => m.b === book.b && m.id === leaf.id)));
 }
@@ -548,25 +578,31 @@ function open(b, id, i = 0, r = 0) {
   draw(b); $('home').hidden = $('teh').hidden = true; $('read').hidden = false; $('read').classList.remove('full'); $('q').blur();
   const l = Math.max(0, book.L.findIndex(x => x.id === id)); place = { l: id ? l : 0, i: +i || 0, r };
   if (isT(b)) { track = next; next = 'free'; run = { u: book.L[place.l].u, i: place.i, t: Date.now() }; if (track === 'main') { te.main = { u: run.u, i: place.i, r }; tsave(); } }
-  flow.scrollTop = 0; flow.scrollLeft = 0; page = 0; lay();
+  flow.scrollTop = 0; flow.scrollLeft = 0; page = 0; first(); lay(); more();
   if (!id) { flow.scrollTop = lastY = 0; if (paged) turn(0, true); status(); }
-  document.fonts?.ready.then(() => { indent(); reserve($('box').clientHeight); count(); restore(); }); awake();
+  settle(); awake();
   held = 0; if (paged && $('read').classList.contains('slim')) setTimeout(() => hide(true), 2200);
 }
-const close = () => { const T = isT(book.b); stretch(0); $('read').hidden = true; $(T ? 'teh' : 'home').hidden = false; if (T) teh(); lock?.release?.().catch(() => {}); lock = null; home(); };
+// if the letters were still loading, lay the page out once more when they arrive
+function settle() { if (!document.fonts || document.fonts.status === 'loaded') return; const keep = { ...place }; document.fonts.ready.then(() => { if ($('read').hidden) return; if (place.l === keep.l) place = keep; lay(); }); }
+const close = () => { const T = isT(book.b); clearTimeout(job); $('read').hidden = true; stretch(); $(T ? 'teh' : 'home').hidden = false; if (T) teh(); lock?.release?.().catch(() => {}); lock = null; home(); };
 let lock = null; const awake = async () => { try { lock = await navigator.wakeLock.request('screen'); } catch (e) {} };
 // scrolling on hides the menu; a clear scroll back, or a tap, brings it
 let lastY = 0, held = 0, sc;
 const hide = on => { const c = $('read').classList; if (c.contains('slim')) c.toggle('full', on); };
 flow.addEventListener('pointerdown', () => { held = 1; }, { passive: true });
 flow.addEventListener('scroll', () => { if (paged || $('read').hidden) return;
-  const y = flow.scrollTop; if (y > lastY) { if (held && y - lastY > 10) hide(true); if (y - lastY > 10) lastY = y; } else if (lastY - y > 140 || y < 30) { hide(false); lastY = y; } clearTimeout(sc); sc = setTimeout(note, 160); }, { passive: true });
-new ResizeObserver(() => { if (!$('read').hidden && $('box').clientWidth && ($('box').clientWidth !== W || paged)) lay(); }).observe($('box'));
+  const y = flow.scrollTop; if (rest.length && flow.scrollHeight - y < flow.clientHeight * 3) grow(); if (y > lastY) { if (held && y - lastY > 10) hide(true); if (y - lastY > 10) lastY = y; } else if (lastY - y > 140 || y < 30) { hide(false); lastY = y; } clearTimeout(sc); sc = setTimeout(note, 160); }, { passive: true });
+let wait, seen = ''; const shape = () => [innerWidth, innerHeight, $('probe').offsetWidth, $('probeL').offsetWidth, $('probeV').offsetHeight].join();
+const turned = () => { const s = shape(); if (s === seen) return; seen = s; clearTimeout(wait); $('read').classList.add('turning'); wait = setTimeout(() => { if (shape() !== seen) return turned(); stretch(); if (!$('read').hidden) lay(); $('read').classList.remove('turning'); }, 130); };
+new ResizeObserver(turned).observe(document.body); for (const e of ['resize', 'orientationchange']) addEventListener(e, () => { turned(); setTimeout(turned, 350); setTimeout(turned, 900); });
+seen = shape(); stretch(); document.fonts?.load(`20px ${{ stam: 'Stam', art: 'Hadas', serif: '"Noto Serif Hebrew"', sans: '"Noto Sans Hebrew"' }[st.font]}`, 'א').catch(() => {});
 document.addEventListener('visibilitychange', () => { if (document.hidden) return; if ($('read').hidden) { home(); if (!$('teh').hidden) teh(); } else awake(); });
 setInterval(() => { if (!$('home').hidden && !document.activeElement?.matches('#q')) home(); }, 6e4);
 
 // swipe like a Hebrew sefer: left-to-right turns forward
 let sx = 0, sy = 0, moved = false;
+flow.addEventListener('touchstart', () => { touching = true; }, { passive: true }); for (const e of ['touchend', 'touchcancel']) flow.addEventListener(e, e => { touching = e.touches.length > 0; }, { passive: true });
 flow.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; moved = false; }, { passive: true });
 flow.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; if (paged && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3 && e.touches.length === 0) { moved = true; turn(page + (dx > 0 ? 1 : -1)); } }, { passive: true });
 flow.addEventListener('click', e => {
@@ -581,6 +617,24 @@ flow.addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('sheet').hidden) return shut(); if ($('read').hidden || !$('sheet').hidden || !paged) return; if (['ArrowLeft', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); turn(page + 1); } if (['ArrowRight', 'PageUp'].includes(e.key)) { e.preventDefault(); turn(page - 1); } });
 
+// ---- the two calendars side by side: a Hebrew month, with the English date under each day
+let calN = 0, calFirst = 0;
+function calendar(first, sel) {
+  const il = C.il, h = Day.heb(first), L = Day.len(h.y, h.m), last = first + L - 1, m = n => new Date((n - 719163) * 864e5).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short' }), f = Day.fromRd(first), e = Day.fromRd(last);
+  calFirst = first; calN = sel;
+  let g = ['א', 'ב', 'ג', 'ד', 'ה', 'ו', 'ש'].map(x => `<i>${x}</i>`).join('') + (first % 7 ? `<span style="grid-column:span ${first % 7}"></span>` : '');
+  for (let n = first; n <= last; n++) {
+    const d = Day.heb(n), t = Day.fromRd(n);
+    g += `<button data-cal="${n}" class="${n === C.heb ? 'now ' : ''}${n === sel ? 'sel ' : ''}${Day.isYomTov(d, il) ? 'yt' : ''}">${Day.gem(d.d)}<small dir="ltr">${n === first || t.d === 1 ? m(n) + ' ' : ''}${t.d}</small></button>`;
+    if (n % 7 === 6 || n === last) g += (n % 7 < 6 ? `<span style="grid-column:span ${6 - n % 7}"></span>` : '') + `<p>${n % 7 === 6 ? Day.parsha(n, il) : ''}</p>`;
+  }
+  const s = Day.heb(sel), night = C.heb !== C.n && C.t >= C.z.set;
+  show('לוח', `<div id="cal"><div class="is"><b>${Day.gem(s.d)} ${Day.name(s)} ${Day.gem(s.y % 1000)}</b><br><span dir="ltr">${eng(sel, 'long')}</span></div>
+  <div class="nav"><button data-mo="${first - 1}" aria-label="Previous month">›</button><b>${Day.name(h)} ${Day.gem(h.y % 1000)}<small dir="ltr">${m(first)}${f.m !== e.m ? ' – ' + m(last) : ''} ${e.y}</small></b><button data-mo="${last + 1}" aria-label="Next month">‹</button></div>
+  <div class="m">${g}</div><p class="why">The Jewish day starts the evening before. ${night ? 'It is after sunset, so it is already ' : 'Tonight at sunset it becomes '}<bdi>${(x => Day.gem(x.d) + ' ' + Day.name(x))(Day.heb(night ? C.heb : C.n + 1))}</bdi>.</p></div>`);
+}
+const month = (n, sel = n) => calendar(n - Day.heb(n).d + 1, sel);
+$('dates').onclick = () => { C = clock(); month(C.heb); };
 // ---- sheets
 const shut = () => { $('sheet').hidden = $('shade').hidden = true; };
 const show = (title, html, cls = '') => { $('sheet').className = cls; $('sheet').innerHTML = `<div class="top"><h3>${title}</h3><button data-shut="1">${cls ? 'Done' : 'סגור'}</button></div>${html}`; $('sheet').hidden = $('shade').hidden = false; $('sheet').scrollTop = 0; };
@@ -607,14 +661,16 @@ function settings() {
   $('cty').onchange = e => { st.city = +e.target.value; save(); redo(); };
 }
 const look = () => { document.documentElement.style.colorScheme = st.look === 'auto' ? '' : st.look; };
-function redo() { look(); if ($('read').hidden) return home(); const p = { ...place }, id = book.L[p.l]?.id; draw(book.b); place = { ...p, l: Math.max(0, book.L.findIndex(r => r.id === id)) }; lay(); const keep = { ...place }; document.fonts?.ready.then(() => { if ($('read').hidden) return; place = keep; indent(); reserve($('box').clientHeight); count(); restore(); }); }
+function redo() { look(); if ($('read').hidden) return home(); const p = { ...place }, id = book.L[p.l]?.id; draw(book.b); place = { ...p, l: Math.max(0, book.L.findIndex(r => r.id === id)) }; first(); lay(); more(); settle(); }
 $('set1').onclick = $('set2').onclick = settings; $('back').onclick = close; $('where').onclick = jump;
 $('mark').onclick = () => { if (isT(book.b)) return ribbons(); const r = book.L[place.l], i = st.marks.findIndex(m => m.b === book.b && m.id === r.id); if (i >= 0) st.marks.splice(i, 1); else st.marks.push({ b: book.b, id: r.id, i: place.i, label: gname(book.b) + ' · ' + r.t }); save(); status(); };
 document.addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) return; const d = t.dataset;
   if (d.t) tap(d, t);
   else if (d.shut) shut();
-  else if (d.j) { shut(); place = { l: +d.j, i: 0, r: 0 }; const x = el(place)?.closest('[data-y]'); if (x?.hidden) reveal(x.dataset.y); hide(true); restore(); status(); }
+  else if (d.cal) { const y = $('sheet').scrollTop; month(+d.cal); $('sheet').scrollTop = y; }
+  else if (d.mo) month(+d.mo, calN);
+  else if (d.j) { shut(); place = { l: +d.j, i: 0, r: 0 }; if (rest.length) { const T = fill(place.l + 2); if (paged) { reserve($('box').clientHeight, T); count(); } more(); } const x = el(place)?.closest('[data-y]'); if (x?.hidden) reveal(x.dataset.y); hide(true); restore(); status(); }
   else if (d.k) { st[d.k] = d.v === 'true' ? true : d.v === 'false' ? false : d.v; save(); redo(); settings(); }
   else if (d.fs) { st.fs = Math.max(16, Math.min(46, st.fs + +d.fs)); save(); redo(); settings(); }
   else if (d.last) open(st.last.b, st.last.id, st.last.i, st.last.r);
