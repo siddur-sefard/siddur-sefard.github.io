@@ -171,7 +171,7 @@ h2{font:700 19px/1.2 "Noto Serif Hebrew",serif;color:var(--rub);margin:0 0 6px}
 /* open and wider than tall: the middle of the text is the crease of the phone, so both sides give up the same width; the buttons stand under the clock */
 #read.book{padding-inline:0}#read.book #box{margin-right:0}#read.book #cap{padding-inline:var(--m)}#read.wide.book #foot,#read.wide.book.full #foot{margin-inline:var(--m)}
 #read.wide.book #bar,#read.wide.book.full #bar{right:0;width:var(--m);align-items:center}
-#read.wide.book.clock #bar,#read.wide.book.clock.full #bar{top:max(126px,19%);padding-right:calc(var(--m)*.33);gap:10px}
+#read.wide.book.clock #bar,#read.wide.book.clock.full #bar{top:max(218px,32%);padding-right:calc(var(--m)*.33);gap:10px}
 /* the crease of an open book: a soft shadow that both pages sink into, in place of a line */
 #read.book #fold{z-index:6;inset:0 calc(50% - 58px) 0 auto;width:116px;background:linear-gradient(to left,transparent,light-dark(#3a15230a,#00000030) 26%,light-dark(#3a15231f,#0000006b) 42%,light-dark(#3a152347,#000000b8) 50%,light-dark(#3a15231f,#0000006b) 58%,light-dark(#3a15230a,#00000030) 74%,transparent)}
 /* the buttons sit together in one soft capsule under the clock */
@@ -191,7 +191,7 @@ h2{font:700 19px/1.2 "Noto Serif Hebrew",serif;color:var(--rub);margin:0 0 6px}
 #read.slim #foot bdi{display:none}#read.slim #foot i{width:100%;border-radius:0;background:none}
 #read.slim #flow:not(.paged) #text{padding-inline:13px}#read.slim #flow:not(.paged) #text{padding-top:52px}
 /* side strip beside the text (under the clock), where the phone lets the page use it */
-#read.rail #bar,#read.rail.full #bar{display:flex;visibility:visible;transform:none;flex-direction:column;justify-content:flex-start;gap:4px;top:34%;height:auto;border:0;padding:0;background:none;inset-inline:0 auto;width:env(safe-area-inset-right);padding-right:calc(env(safe-area-inset-right)*.37)}
+#read.rail #bar,#read.rail.full #bar{display:flex;visibility:visible;transform:none;flex-direction:column;justify-content:flex-start;gap:4px;top:max(34%,212px);height:auto;border:0;padding:0;background:none;inset-inline:0 auto;width:env(safe-area-inset-right);padding-right:calc(env(safe-area-inset-right)*.37)}
 #read.rail.left #bar,#read.rail.left.full #bar{inset-inline:auto 0;width:env(safe-area-inset-left);padding:0}
 #read.rail #where{flex:none;order:-1;font-size:0;width:46px}#read.rail #where::after{content:"☰";font-size:23px}
 #read.rail.slim #flow:not(.paged) #text{padding-top:8px}
