@@ -120,6 +120,41 @@ Hebrew letters||אותיות|אותיות
 לעילוי נשמת|For a neshamah|לעילוי נשמת
 יש נוהגים, לחולה|Some say this for a choleh|טייל זאגן עס פאר א חולה
 פתח את הפסוקים|Open the pesukim|עפענען
+תפילות|Tefillos|תפילות
+לפני, אחרי, ועוד|Before, after and more|פאר, נאך, און נאך
+שמות בקי״ט|Names in 119|נעמען אין קי״ט
+לפי אותיות השם|By the letters of a name|לויט די אותיות
+עם אמירת תהילים|With Tehillim|ביים זאגן תהלים
+בקשות|Requests|בקשות
+לעילוי נשמה|For a neshamah|לעילוי נשמה
+לפני תהילים|Before Tehillim|פאר תהלים
+אחרי תהילים|After Tehillim|נאך תהלים
+אחרי ספר שלם|After a whole sefer|נאך א גאנצן ספר
+לחולה|For a choleh|פאר א חולה
+לפרנסה|For parnassah|פאר פרנסה
+על הקבר|At the kever|ביים קבר
+משניות לעילוי נשמה|Mishnayos for a neshamah|משניות לעילוי נשמה
+לכו נרננה|Lechu neranena|לכו נרננה
+יהי רצון, לכו נרננה|Yehi ratzon, Lechu neranena|יהי רצון, לכו נרננה
+מי יתן מציון, יהי רצון|Mi yiten mitzion, Yehi ratzon|מי יתן מציון, יהי רצון
+פרקים, אותיות השם, תפילה|Kapitlech, letters of the name, tefillah|קאפיטלעך, אותיות השם, תפילה
+פרקים ותפילה|Kapitlech and tefillah|קאפיטלעך און תפילה
+שבעה פרקים, אותיות השם, אל מלא רחמים|Seven kapitlech, letters of the name, Kel Molei|זיבן קאפיטלעך, אותיות השם, אל מלא רחמים
+אותיות השם, כלים כ״ד, מקואות ז׳|Letters of the name, Keilim 24, Mikvaos 7|אותיות השם, כלים כ״ד, מקואות ז׳
+חמשה פרקים|5 kapitlech|פינף קאפיטלעך
+ל״ו פרקים|36 kapitlech|ל״ו קאפיטלעך
+איש|Man|מאן
+אשה|Woman|פרוי
+אפשר גם בלי שם.|You can leave the name out.|מען קען אויך אן א נאמען.
+פתח|Open|עפענען
+ספר {0}|Sefer {0}|ספר {0}
+ראשון|Rishon|ראשון
+שני|Sheini|שני
+שלישי|Shlishi|שלישי
+חמישי|Chamishi|חמישי
+יהי רצון לפני תהילים|Yehi ratzon before Tehillim|יהי רצון פאר תהלים
+סיום ספר {0}: מי יתן מציון, יהי רצון|End of Sefer {0}: Yehi ratzon|סוף ספר {0}: מי יתן מציון, יהי רצון
+אחרי תהילים: מי יתן מציון, יהי רצון|After Tehillim: Yehi ratzon|נאך תהלים: מי יתן מציון, יהי רצון
 שמות שמורים|Saved names|געסעיווטע נעמען
 Start over||אנהייבן פון פריש|להתחיל מחדש
 Clear today's marks||אויסמעקן היינט|למחוק את הסימונים של היום

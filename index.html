@@ -82,7 +82,7 @@ h2{font:700 19px/1.2 "Noto Serif Hebrew",serif;color:var(--rub);margin:0 0 6px}
 <style>
 #tehgo{display:flex;align-items:center;gap:14px;width:100%;margin-top:10px;background:var(--card);border-radius:14px;padding:12px 18px;min-height:64px}
 #tehgo b{font:700 23px/1.1 "Noto Serif Hebrew",serif}#tehgo span{flex:1;font-size:14px;line-height:1.35;color:var(--soft)}#tehgo strong{font-size:22px;color:var(--rub);line-height:1}#tehgo small{display:block;font-size:13px;color:var(--soft);font-weight:400;margin-top:3px}#tehgo div{text-align:center}
-#nmb{display:flex;width:100%;align-items:center;gap:14px;min-height:60px;padding:10px 18px;margin:0 0 22px;border-radius:14px;background:var(--card)}#nmb b{font:700 20px/1.2 "Noto Serif Hebrew",serif;color:var(--rub);flex:none}#nmb span{font-size:14px;line-height:1.35;color:var(--soft)}#nmb:active{opacity:.45}
+.two{display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;gap:10px;margin:0 0 22px}.two button{min-height:64px;border-radius:14px;background:var(--card);padding:8px 14px;text-align:start}.two b{display:block;font:700 18px/1.25 "Noto Serif Hebrew",serif;color:var(--rub)}.two span{font-size:13px;line-height:1.3;color:var(--soft)}.two button:active{opacity:.45}.off.pr{border-color:var(--rub);font-size:14px;min-height:36px}
 .nmi input{padding-inline:20px!important;font-size:22px!important}.pad{margin:8px 0;font-size:14px;color:var(--soft)}.pad summary{min-height:40px;line-height:40px}.pad div{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px}.pad button{height:42px;border-radius:8px;background:var(--card);color:var(--ink);text-align:center;font-size:19px}
 .ov{flex:none;font:400 14px/1.2 "Noto Sans Hebrew",system-ui,sans-serif;color:var(--soft);min-height:40px;margin-block:-10px}.ck{flex:none;width:28px;height:28px;border:2px solid var(--line);border-radius:8px;display:grid;place-items:center;font-style:normal;font-weight:700}[aria-pressed=true]>.ck{background:var(--cover);border-color:var(--cover);color:#fff}
 .chips{display:flex;flex-wrap:wrap;gap:8px 16px;margin:14px 0 10px}.chips span{display:flex;gap:4px}.chips i{font:700 20px/36px "Noto Serif Hebrew",serif;width:34px;border-radius:8px;background:var(--now);color:var(--nowink);text-align:center}.chips p{margin:0;color:var(--rub)}
@@ -219,7 +219,7 @@ h2{font:700 19px/1.2 "Noto Serif Hebrew",serif;color:var(--rub);margin:0 0 6px}
 #sheet h3{margin:0;font:700 20px/1.2 "Noto Serif Hebrew",serif}
 #sheet .prs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:4px 0 6px}#sheet .prs button{min-height:46px;padding:4px 12px;border-radius:9px;background:var(--card);text-align:start;font-size:17px}#sheet .prs .cur{background:var(--cover);color:#fff;font-weight:700}
 #sheet .sub{color:var(--rub);font-weight:700;font-size:14px;padding:14px 0 2px}
-#sheet .cur{color:var(--rub);font-weight:700}
+#sheet .cur{color:var(--rub);font-weight:700}#sheet .five{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:0 0 10px;margin-top:-4px;border-bottom:1px solid var(--line)}#sheet.en .five{grid-template-columns:repeat(5,auto)}#sheet.en .five button{font-size:12.5px!important}#sheet .five button{min-height:44px;border-radius:9px;background:var(--card);font-size:14px;text-align:center;padding:0 2px}#sheet .five~.sub{padding-top:14px}#sheet .item:has(+.five){border:0}.mt{display:block;font:400 .55em/1.4 "Noto Sans Hebrew",sans-serif;color:var(--soft)}
 .set{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:54px;border-bottom:1px solid var(--line)}
 .seg{display:flex;background:var(--card);border-radius:10px;padding:3px}.seg button{min-height:40px;padding:0 13px;border-radius:8px;text-align:center}
 .seg button[aria-pressed=true]{background:var(--cover);color:#fff}
@@ -311,7 +311,8 @@ $('zl').onclick = () => { C = clock(); const Z = zmanim(), nx = Z.find(z => C.z[
 const lab = m => { const r = D[m.id]; return r ? gname(m.b) + ' · ' + _(r.t) : m.label; };
 const NAMES = {"Upon Arising": "סדר השכמת הבוקר", "Weekday Shacharit": "שחרית לימות החול", "Additional Prayers": "תוספות אחרי שחרית", "Weekday Mincha": "מנחה לימות החול", "Weekday Maariv": "ערבית לימות החול", "Lag BaOmer Songs": "שירים לל\"ג בעומר", "Various Blessings": "ברכות ותפילות שונות", "Birchat HaMazon": "סדר ברכת המזון", "Blessings": "ברכות הנהנין", "Shabbat Eve Mincha": "מנחה לערב שבת", "Shabbat Eve Maariv": "ערבית של שבת", "Shabbat Evening Meal": "סעודת ליל שבת", "Shabbat Morning Services": "שחרית של שבת", "Shabbat Day Meal": "סעודת שבת", "Shabbat Mincha": "מנחה לשבת קודש", "Third Meal": "סעודה שלישית", "Motzaei Shabbat": "למוצאי שבת", "Rosh Chodesh": "לראש חודש", "Holidays": "לשלש רגלים", "Nissan": "ניסן", "Pesach Haggadah": "הגדה של פסח", "Sukkot": "סוכות", "Simchat Torah": "שמחת תורה", "Yotzerot": "יוצרות", "Chanukah": "חנוכה", "Purim": "פורים", "Fast Days": "תעניות ואבלות", "Torah Readings": "סדר הקריאות", "Various Prayers & Segulot": "תפילות וסגולות שונות", "Musaf": "מוסף של שבת"};
 const SHELF = [['ימי החול', ['Upon Arising', 'Additional Prayers', 'Bedtime Shema', 'Kiddush Levanah', 'Torah Readings', 'Priestly Blessing']], ['ברכות', ['Mealtime Blessings', 'Birchat HaMazon', 'Blessings', 'Various Blessings']], ['שבת', ['Eruv Tavshilin', 'Shabbat Candle Lighting', 'Shabbat Eve Mincha', 'Kabbalat Shabbat', 'Shabbat Eve Maariv', 'Shabbat Evening Meal', 'Shabbat Morning Services', 'Musaf', 'Shabbat Day Meal', 'Shabbat Mincha', 'Third Meal', 'Motzaei Shabbat']], ['ראש חודש ומועדים', ['Rosh Chodesh', 'Holidays', 'Nissan', 'Pesach Haggadah', 'Lag BaOmer Songs', 'Shavuot', 'Sukkot', 'Shaking Lulav', 'Simchat Torah', 'Chanukah', 'Purim', 'Yotzerot', 'Fast Days']], ['תפילות וסגולות', ['Various Prayers & Segulot']]];
-const gname = g => isN(g) ? _('פרק {0}', G(119)) + ': ' + g.slice(2) : _(isT(g) ? 'תהילים' : HELP[g] || NAMES[g] || (order.find(r => r.g === g) || { t: '' }).t);
+const isP = b => b.startsWith('P:'); // tefillos that go with Tehillim, put together on the spot
+const gname = g => isP(g) ? pTitle(g) : isN(g) ? _('פרק {0}', G(119)) + ': ' + g.slice(2) : _(isT(g) ? 'תהילים' : HELP[g] || NAMES[g] || (order.find(r => r.g === g) || { t: '' }).t);
 function toc() { $('toc').innerHTML = SHELF.map((s, i) => link(_(s[0]), '', `data-shelf="${i}"`)).join(''); }
 
 // ---- Tehillim: where I'm up to, what I've said, and four ribbons
@@ -387,7 +388,7 @@ function teh() {
     <button id="tgo" data-t="go">${g.over ? _('סיימת את של היום ✓') : _('המשך: {0}', pname(g.u))}<small>${g.over ? _('אפשר להמשיך מ{0}', pname(te.main.u)) : P ? _('תהילים של {0} · נשארו {1} מתוך {2}', P.t, g.left.length, P.L.length) : pasuk(g)}</small></button></header>
   <div class="ribs">${te.rib.map((x, k) => `<button class="rib ${x.u === undefined ? 'no' : ''}" style="--c:${INK[k]}" data-t="rib" data-n="${k}">${x.u === undefined ? '<b>＋</b>' : `<b>${G(PART[x.u][0])}</b>`}${esc(rib(x))}</button>`).join('')}</div>
   <div class="wrap"><section>
-    <button id="nmb" data-t="name"><b>${_('שמות בפרק קי״ט')}</b><span>${_('הפסוקים לפי אותיות השם')}</span></button>
+    <div class="two">${PRY ? `<button data-t="pr"><b>${_('תפילות')}</b><span>${_('לפני, אחרי, ועוד')}</span></button>` : ''}<button id="nmb" data-t="name"><b>${_('שמות בקי״ט')}</b><span>${_('לפי אותיות השם')}</span></button></div>
     ${P ? `<h2>${_('תהילים של {0}', P.t)}</h2><div class="meter"><i style="width:${doneP / P.L.length * 100}%"></i></div><p style="margin:0 0 18px;color:var(--soft);font-size:14px">${_('{0} מתוך {1}', doneP, P.L.length)}</p>` : ''}
     <div class="nums"><div><b>${num(sum(d, d))}</b>${_('היום')}</div><div><b>${num(sum(w0, d))}</b>${_('השבוע')}<small>${_('שבוע שעבר {0}', num(sum(w0 - 7, w0 - 1)))}</small></div><div><b>${num(sum(m0, d))}</b>${_(Day.name(h))}<small>${_(Day.name(Day.heb(m0 - 1)))} ${num(sum(lm, m0 - 1))}</small></div></div>
     <div class="week">${seven}</div></section>
@@ -418,9 +419,69 @@ function nameSheet() {
   ${old.length ? `<p style="font-weight:700;margin:16px 0 0">${_('שמות שמורים')}</p>` + old.map((x, i) => `<div style="display:flex">${link(esc(x), '', `data-t="nuse" data-n="${i}"`)}<button data-t="ndel" data-n="${i}" aria-label="Remove" style="width:44px;text-align:center;color:var(--soft);font-size:22px;border-bottom:1px solid var(--line)">×</button></div>`).join('') : ''}`);
   $('nmt').oninput = e => { nm.t = e.target.value; $('chips').innerHTML = chips(); };
 }
+// ---- tefillos that go with Tehillim: before, after, for a choleh, parnassah, at a kever, mishnayos for a neshamah
+let PRY = null, ask = { k: '', o: '' };
+const ENDS = [41, 72, 89, 106, 150].map(uOf), ORD = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי'], ORN = ['רִאשׁוֹן', 'שֵׁנִי', 'שְׁלִישִׁי', 'רְבִיעִי', 'חֲמִישִׁי'], CHM = ['בְּרֵאשִׁית', 'שְׁמוֹת', 'וַיִּקְרָא', 'בַּמִּדְבָּר', 'דְּבָרִים'];
+const FULL = [20, 6, 9, 13, 16, 17, 18, 22, 23, 28, 30, 31, 32, 33, 37, 38, 39, 41, 49, 55, 56, 69, 86, 88, 89, 90, 91, 102, 103, 104, 107, 116, 118, 142, 143, 148], SHORT = [20, 30, 121, 130, 142], KEVER = [33, 16, 17, 72, 91, 104, 130];
+const PT = { before: 'לפני תהילים', after: 'אחרי תהילים', sefer: 'אחרי ספר שלם', choleh: 'לחולה', parnasa: 'לפרנסה', kever: 'על הקבר', mish: 'משניות לעילוי נשמה' };
+const pTitle = b => { const [k, o, n] = b.slice(2).split('/'); return _(PT[k]) + (k === 'sefer' ? ': ' + _('ספר {0}', _(ORD[o])) : n ? ': ' + n : ''); };
+const pRow = (t, L, x = {}) => ({ g: 'P', t, h: t, w: null, s: L.map(s => typeof s === 'string' ? [['p', s]] : s), ...x });
+const pTeh = c => PART.map((q, u) => u).filter(u => PART[u][0] === c).map(u => ({ ...TR[u], g: 'P' }));
+const pasukT = (c, k) => TR[uOf(c)].s[k - 1][0][1].replace(/<b class="v">.*?<\/b> /, '');
+const pHol = () => { const v = Day.vars(today(), 'none', clock().il); return v.shabbat || v.yomTov; }; // no requests on Shabbos and Yom Tov
+const w1 = s => s.replace(/^(\S+)/, '<b>$1</b>');
+const pBefore = () => { const L = pRow('לכו נרננה', [w1(pasukT(95, 1)) + ' ' + pasukT(95, 2) + ' ' + pasukT(95, 3)]); return pHol() ? [L] : [pRow('יהי רצון', [w1(PRY.pr.before)]), L]; };
+function pAfter(e = -1, name = '') {
+  let y = (e < 0 ? PRY.pr.some : PRY.pr.sefer.replace('{N}', ORN[e]).replace('{C}', CHM[e])) + PRY.pr[pHol() ? 'shab' : 'chol'];
+  if (name) y = y.replace(/<small>\(ולפב"פ\)<\/small>/, `<b>(וּלְ${esc(name)})</b>`);
+  return [pRow('מי יתן מציון', [w1(pasukT(14, 7)), pasukT(37, 39) + ' ' + pasukT(37, 40)]), pRow('יהי רצון', [w1(y)])];
+}
+const firstName = n => n.split(/ (?:בן|בת|בר|ב״ר) /)[0];
+function pBook(b) {
+  const [k, o, n = ''] = b.slice(2).split('/'), f = o === 'f', C2 = (id, i) => (D[id]?.s || []).slice(i).map(s => s.filter(q => typeof q === 'string' || q[0] !== 'n')).filter(s => s.some(q => typeof q !== 'string'));
+  const g = s => s.replace(/\[([^|\]]*)\|([^\]]*)\]/g, (_, m, w) => f ? w : m).replace('<<NAME>>', n ? `<b>${esc(n)}</b>` : '<small>(פב"פ)</small>');
+  const let119 = (x, t) => spell(x).map(r => ({ ...r, g: 'P', sub: t }));
+  const male = () => { const x = D['Shabbat Morning Services/Prayer for Deceased']; return x ? [pRow('אל מלא רחמים', [x.s[f ? 4 : 2].map(q => q[1]?.includes?.('(פב"פ)') && n ? ['p', `<b>${esc(n)}</b>`] : q)])] : []; };
+  let L = [];
+  if (k === 'before') L = pBefore();
+  else if (k === 'after') L = pAfter();
+  else if (k === 'sefer') L = pAfter(+o);
+  else if (k === 'choleh') {
+    L = [...(o === 'full' ? FULL : SHORT).flatMap(pTeh), ...(n ? let119(n, 'קי״ט') : []), ...let119('קרע שטן', 'קי״ט'), ...pAfter(-1, n)];
+    const x = D['Shabbat Morning Services/Prayer for Sick']; if (x) L.push(pRow('מי שברך לחולה', x.s.map(s => { if (pHol()) return s; const a = s.findIndex(q => /הַגּוּף \($/.test(q[1])), z = s.findIndex(q => /^ הַשְׁתָּא/.test(q[1])); return a < 0 || z < 0 ? s : [...s.slice(0, a), ['p', s[a][1].replace(/ \($/, ',')], ...s.slice(z)]; }), { fold: 'מי שברך לחולה' }));
+  }
+  else if (k === 'parnasa') { const x = D['Various Prayers & Segulot/Prayer for Livelihood']; L = [...[23, 104, 128, 145].flatMap(pTeh), ...(x ? [pRow('תפילה על הפרנסה', x.s.slice(1))] : [])]; }
+  else if (k === 'kever') {
+    const x = D['Blessings/Various Blessings of Praise'], i = x ? x.s.findIndex(s => s.some(q => /קברי ישראל שלשים יום/.test(bare(q[1])))) : -1;
+    if (i >= 0) L.push(pRow('ברכה על הקברים', [x.s[i], x.s[i + 1]]));
+    L.push(...KEVER.flatMap(pTeh), ...(n ? let119(firstName(n), firstName(n)) : []), ...let119('נשמה', 'נשמה'), pRow('תפילה', [w1(g(PRY.pr.ana))]), pRow('קדיש יתום', C2("Weekday Mincha/Mourner's Kaddish", 0), { fold: 'קדיש יתום, במנין' }), ...male());
+  }
+  else if (k === 'mish') {
+    const M = (c, h) => pRow(PRY.m[c].t, PRY.m[c].p.map((t, i) => [['p', `<b class="v">${letters(i + 1)}</b> ${t}`]]), { hh: h });
+    if (n) firstName(n).split(' ').forEach(w => [...w].forEach((c, j) => { const q = FIN[c] || c; if (PRY.m[q]) L.push(M(q, '<span class="wd">' + [...w].map((x, i) => i === j ? `<b>${x}</b>` : x).join('') + `</span><small class="mt">${PRY.m[q].t}</small>`)); }));
+    L.push(M('KL'), M('MK')); const r = D['Shabbat Mincha/Pirkei Avot']?.s.flat().find(q => /^רבי חנניא בן עקשיא/.test(bare(q[1] || '').trim()));
+    if (r) L.push(pRow('רבי חנניא בן עקשיא', [r[1]])); L.push(pRow('קדיש דרבנן', C2('Musaf/Kaddish DeRabbanan', 0), { fold: 'קדיש דרבנן, במנין' }), pRow('תפילה', [w1(g(PRY.pr.ana))]), ...male());
+  }
+  return L.map((r, i) => ({ ...r, id: 'P/' + i }));
+}
+const openP = v => { shut(); open('P:' + v); };
+function prSheet() {
+  const l = (k, s, a = `data-t="po" data-v="${k}"`) => link(_(PT[k]), s, a), sub = t => `<div class="sub">${_(t)}</div>`;
+  show(_('תפילות'), sub('עם אמירת תהילים') + l('before', _(pHol() ? 'לכו נרננה' : 'יהי רצון, לכו נרננה')) + l('after', _('מי יתן מציון, יהי רצון'))
+    + `<div class="item x"><span>${_(PT.sefer)}</span></div><div class="five">${ORD.map((t, i) => `<button data-t="po" data-v="sefer/${i}">${_(t)}</button>`).join('')}</div>`
+    + sub('בקשות') + l('choleh', _('פרקים, אותיות השם, תפילה'), 'data-t="pa" data-v="choleh"') + l('parnasa', _('פרקים ותפילה'))
+    + sub('לעילוי נשמה') + l('kever', _('שבעה פרקים, אותיות השם, אל מלא רחמים'), 'data-t="pa" data-v="kever"') + l('mish', _('אותיות השם, כלים כ״ד, מקואות ז׳'), 'data-t="pa" data-v="mish"'));
+}
+function askSheet(k) {
+  const o = k === 'choleh' ? [['short', 'חמשה פרקים'], ['full', 'ל״ו פרקים']] : [['m', 'איש'], ['f', 'אשה']]; ask = { k, o: o[0][0] };
+  show(_(PT[k]), `<div class="set" style="padding:8px 0"><div class="seg">${o.map(([v, t], i) => `<button data-t="pg" data-v="${v}" aria-pressed="${!i}">${_(t)}</button>`).join('')}</div></div>
+  <div class="find nmi" dir="rtl"><input id="pnm" autocomplete="off" autocorrect="off" spellcheck="false" lang="he" placeholder="יעקב בן שלמה"></div><p style="margin:6px 0 10px;color:var(--soft);font-size:14px">${_('אפשר גם בלי שם.')}</p>
+  <button class="big" data-t="pgo">${_('פתח')}</button>${(st.names || []).length ? `<p style="font-weight:700;margin:16px 0 0">${_('שמות שמורים')}</p>` + st.names.map((x, i) => link(esc(x), '', `data-t="pn" data-n="${i}"`, 'x')).join('') : ''}`);
+}
 const goName = x => { if (!spell(x).length) return; st.names = [x, ...(st.names || []).filter(y => y !== x)].slice(0, 12); save(); shut(); open('N:' + x); };
 let toast; const tell = t => { $('say').textContent = t; $('say').hidden = false; clearTimeout(toast); toast = setTimeout(() => { $('say').hidden = true; }, 1900); };
-const openT = (p, tr) => { next = tr; open('T:' + TR[p.u].ch, 'T/' + p.u, p.i || 0, p.r || 0); };
+let teAt = -1; // the kapitel where saying began: the yehi ratzon before Tehillim waits there, folded
+const openT = (p, tr) => { next = tr; teAt = p.i ? -1 : p.u; open('T:' + TR[p.u].ch, 'T/' + p.u, p.i || 0, p.r || 0); };
 // reading on past the end of a kapitel counts it, unless it went by faster than anyone could say it
 function teNote(u) {
   if (!run || u < run.u) run = { u, i: place.i, t: Date.now() };
@@ -456,6 +517,12 @@ function tap(d, b) {
   else if (d.t === 'view') { if (TR.length) { $('home').hidden = true; $('teh').hidden = false; $('teh').scrollTop = 0; teh(); } }
   else if (d.t === 'go') openT(goal(), 'main');
   else if (d.t === 'opts') opts();
+  else if (d.t === 'pr') prSheet();
+  else if (d.t === 'po') openP(d.v);
+  else if (d.t === 'pa') askSheet(d.v);
+  else if (d.t === 'pg') { ask.o = d.v; $('sheet').querySelectorAll('[data-t=pg]').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === d.v)); }
+  else if (d.t === 'pn') { $('pnm').value = st.names[n]; }
+  else if (d.t === 'pgo') { const x = heb119($('pnm').value).replace(/\//g, ''); if (x) { st.names = [x, ...(st.names || []).filter(y => y !== x)].slice(0, 12); save(); } openP(ask.k + '/' + ask.o + '/' + x); }
   else if (d.t === 'name') { nm = { t: '', n: false, k: false }; nameSheet(); }
   else if (d.t === 'nopt') { nm[d.n] = !nm[d.n]; const y = $('sheet').scrollTop; nameSheet(); $('sheet').scrollTop = y; }
   else if (d.t === 'nkey') { nm.t = d.v ? nm.t + d.v : nm.t.slice(0, -1); $('nmt').value = nm.t; $('chips').innerHTML = chips(); }
@@ -573,6 +640,7 @@ function fill(L, b) {
 }
 function leaves(b, v) {
   if (SHAB[b]) { let L = order.filter(r => r.g === b); const y = D['Holidays/Yom Tov Musaf Amidah']; if (b === 'Musaf' && v.cholHamoed && y) L = L.map(r => r.id === 'Musaf/Amidah' ? y : r); return fill(L, b); }
+  if (isP(b)) return pBook(b);
   if (isN(b)) return spell(b.slice(2));
   if (isT(b)) return TR; // the whole sefer; only the part near the place is on the page
   if (!HELP[b]) return order.filter(r => r.g === b).map(r => { if (r.k >= 0) r.s = aliyos(LEYN.parsha[r.k]); return r; });
@@ -610,7 +678,7 @@ function shem(root) {
 // Scrolling always starts at the first section; pages start near the place and fetch earlier ones when turned back.
 let S = [], upto = [], lo = 0, hi = 0, notice = '', job, touching = false;
 function put(a, b, front) {
-  const d = document.createElement('div'); let t = S.slice(a, b).map(x => x[1]).join(''); if (!isT(book.b) && !isN(book.b)) t = t.replace(/־/g, ' '); // no makaf, as in the printed siddur
+  const d = document.createElement('div'); let t = S.slice(a, b).map(x => x[1]).join(''); if (!isT(book.b) && !isN(book.b) && !isP(book.b)) t = t.replace(/־/g, ' '); // no makaf, as in the printed siddur
   d.innerHTML = (a === 0 ? notice : '') + t; shem(d); indent(d);
   const T = [...d.querySelectorAll(':scope > .lt')]; $('text')[front ? 'prepend' : 'append'](...d.childNodes); return T;
 }
@@ -650,7 +718,7 @@ function word1(h) {
 function draw(b) {
   C = clock();
   // only daily prayers are matched to today; Shabbos and Yom Tov sections always show everything
-  const daily = HELP[b] || SHAB[b] || ['Upon Arising', 'Bedtime Shema', 'Birchat HaMazon', 'Mealtime Blessings', 'Rosh Chodesh', 'Additional Prayers'].includes(b);
+  const daily = HELP[b] || SHAB[b] || isP(b) || ['Upon Arising', 'Bedtime Shema', 'Birchat HaMazon', 'Mealtime Blessings', 'Rosh Chodesh', 'Additional Prayers'].includes(b);
   const sb = SHAB[b], base = HELP[b] ? b : sb || 'none', bday = sb ? shabDay(b) : dayOf(base), v0 = Day.vars(bday, base, C.il), holy = HELP[b] && !v0.weekday;
   const smart = daily && !st.all && !holy && !(sb && v0.yomTov), L = leaves(b, v0), VS = {};
   const noT = smart && st.noT === dayOf(base) + b;
@@ -718,7 +786,12 @@ function draw(b) {
     const title = `<div class="lt${r.h === '' ? ' no' : ''}" data-l="${li}" data-i="0"><span>${r.hh || (r.h === '' ? '' : esc(_(r.h || r.t)))}</span></div>`;
     if (!body) { r.on = false; return; } let out = '';
     if (r.u !== undefined) body += doneBtn(r, li);
-    if (leafOn && r.fold && (HELP[b] || b === 'Blessings')) out += `<button class="off ex" data-x="${n}">＋ ${esc(_(r.fold))}</button><div data-y="${n++}" hidden>${title + body}</div>`;
+    if (isT(b) && PRY) { // one thin line where Tehillim begins, and one where a sefer or the day's portion ends
+      const line = (t, L) => `<button class="off ex pr" data-x="${n}">＋ ${esc(t)}</button><div data-y="${n++}" hidden>${L.flatMap(x => x.s).map(s => `<div class="s">${s.map(q => q[1]).join('')}</div>`).join('')}</div>`;
+      if (r.u === teAt) body = line(_('יהי רצון לפני תהילים'), pBefore()) + body;
+      const e = ENDS.indexOf(r.u), P = e < 0 && portion(); if (e >= 0) body += line(_('סיום ספר {0}: מי יתן מציון, יהי רצון', _(ORD[e])), pAfter(e)); else if (P && P.L.at(-1) === r.u) body += line(_('אחרי תהילים: מי יתן מציון, יהי רצון'), pAfter());
+    }
+    if (leafOn && r.fold && (HELP[b] || b === 'Blessings' || isP(b))) out += `<button class="off ex" data-x="${n}">＋ ${esc(_(r.fold))}</button><div data-y="${n++}" hidden>${title + body}</div>`;
     else if (leafOn) out += title + body;
     else if (/^il /.test(r.w) || r.id.endsWith('After Aliyah')) { r.on = false; return; } // only in Eretz Yisroel
     else out += offRow(title + body, r.t);
@@ -866,7 +939,7 @@ function note() {
   status();
 }
 function status() {
-  const leaf = book.L[place.l]; $('where').textContent = leaf ? isT(book.b) ? pname(leaf.u) : isN(book.b) ? leaf.sub + ' · ' + leaf.t : _(leaf.t) : book.title;
+  const leaf = book.L[place.l]; $('where').textContent = leaf && isP(book.b) ? _(leaf.t) : leaf ? isT(book.b) ? pname(leaf.u) : isN(book.b) ? leaf.sub + ' · ' + leaf.t : _(leaf.t) : book.title;
   // how far along: by the amount of text, so it doesn't depend on what is on the page yet
   const k = S.findIndex(x => x[0] === place.l), a = k > 0 ? upto[k - 1] : 0, end = hi >= S.length && (paged ? page >= pages - 1 : flow.scrollTop + flow.clientHeight * 1.2 >= flow.scrollHeight);
   let f = end ? 1 : k < 0 || !leaf ? 0 : (a + (upto[k] - a) * Math.min(1, (place.i + place.r) / Math.max(1, leaf.s.length))) / upto.at(-1);
@@ -876,9 +949,9 @@ function status() {
 }
 function reveal(k) { const y = flow.querySelector(`[data-y="${k}"]`), x = flow.querySelector(`[data-x="${k}"]`); if (y) { y.hidden = !y.hidden; count(); } }
 function open(b, id, i = 0, r = 0) {
-  draw(b); $('home').hidden = $('teh').hidden = true; $('read').hidden = false; $('read').classList.toggle('tt', isT(b) || isN(b)); $('back').setAttribute('aria-label', isT(b) || isN(b) ? 'Tehillim' : 'Home'); $('read').classList.remove('full'); clear();
+  draw(b); $('home').hidden = $('teh').hidden = true; $('read').hidden = false; $('read').classList.toggle('tt', isT(b) || isN(b) || isP(b)); $('back').setAttribute('aria-label', isT(b) || isN(b) || isP(b) ? 'Tehillim' : 'Home'); $('read').classList.remove('full'); clear();
   const l = Math.max(0, book.L.findIndex(x => x.id === id)); place = { l: id ? l : 0, i: +i || 0, r };
-  if (isT(b)) { track = next; next = 'free'; run = { u: book.L[place.l].u, i: place.i, t: Date.now() }; if (track === 'main') { te.main = { u: run.u, i: place.i, r }; tsave(); } }
+  if (isT(b)) { track = next; next = 'free'; run = { u: book.L[place.l].u, i: place.i, t: Date.now() }; if (track === 'main') { te.main = { u: run.u, i: place.i, r }; tsave(); } } else { track = 'free'; run = null; }
   flow.scrollTop = 0; flow.scrollLeft = 0; page = 0; lay();
   if (!id) { flow.scrollTop = lastY = 0; if (paged) turn(0, true); status(); }
   settle(); awake();
@@ -886,7 +959,7 @@ function open(b, id, i = 0, r = 0) {
 }
 // if the letters were still loading, lay the page out once more when they arrive
 function settle() { if (!document.fonts || document.fonts.status === 'loaded') return; const keep = { ...place }; document.fonts.ready.then(() => { if ($('read').hidden) return; if (place.l === keep.l) place = keep; lay(); }); }
-const close = () => { const T = isT(book.b) || isN(book.b); clearTimeout(job); $('read').hidden = true; $(T ? 'teh' : 'home').hidden = false; if (T) teh(); lock?.release?.().catch(() => {}); lock = null; home(); };
+const close = () => { const T = isT(book.b) || isN(book.b) || isP(book.b); clearTimeout(job); $('read').hidden = true; $(T ? 'teh' : 'home').hidden = false; if (T) teh(); lock?.release?.().catch(() => {}); lock = null; home(); };
 let lock = null; const awake = async () => { try { lock = await navigator.wakeLock.request('screen'); } catch (e) {} };
 // scrolling on hides the menu; a clear scroll back, or a tap, brings it
 let lastY = 0, held = 0, sc;
@@ -1009,7 +1082,7 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then
 navigator.storage?.persist?.().catch(() => {});
 const take = R => { for (const r of R) { D[r.id] = r; order.push(r); } };
 const get = f => fetch(f).then(r => { if (!r.ok) throw r.status; return r.json(); });
-Promise.all([get('data/daily.json'), get('data/leyn.json').catch(() => null)]).then(([R, Y]) => { LEYN = Y; take(R); toc(); if (!$('home').hidden) home(); $('svc').dataset.ready = 1; return get('data/tehillim.json'); }).then(P => { tload(P); tile(); return get('data/more.json'); }).then(R => { take(split(R)); document.body.dataset.ready = 1; })
+Promise.all([get('data/daily.json'), get('data/leyn.json').catch(() => null)]).then(([R, Y]) => { LEYN = Y; take(R); toc(); if (!$('home').hidden) home(); $('svc').dataset.ready = 1; return get('data/tehillim.json'); }).then(P => { tload(P); tile(); return get('data/more.json'); }).then(R => { take(split(R)); get('data/tefilos.json').then(x => { PRY = x; if (!$('teh').hidden) teh(); }).catch(() => {}); document.body.dataset.ready = 1; })
   .catch(() => { $('toc').innerHTML = `<p>${_('The text did not load. Check the connection, then open the siddur again.')}</p>`; });
 }
 </script></body></html>
