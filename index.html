@@ -123,6 +123,8 @@ h2{font:700 19px/1.2 "Noto Serif Hebrew",serif;color:var(--rub);margin:0 0 6px}
 .yh{font-size:.52em;line-height:0;position:relative;top:-.14em;margin-left:.25em;-webkit-text-stroke:.012em currentColor;font-weight:400}
 .stam .i,.stam .n,.stam .off,.stam .men,.stam .warn,.stam .done{-webkit-text-stroke:0;word-spacing:normal}
 #text .s:not(.i):not(.n):not(.h):not(.bl){text-align:justify;text-align-last:center}
+/* the short main brachos in big letters: centered lines, so no line is pulled apart */
+#text .s.cn:not(.i):not(.n):not(.h):not(.bl){text-align:center;text-wrap:balance}
 .s .w1{font-size:1.24em;line-height:1}
 .s.b1{font-size:1.1em}.s.b2{font-size:1.24em;line-height:1.5;margin-bottom:.45em}.s.sm{font-size:.84em}.nm{font:400 .52em/1 "Noto Sans Hebrew",sans-serif;color:var(--rub);-webkit-text-stroke:0}.b1 .nm{font-size:.56em}.b2 .nm{font-size:.5em}
 /* the short brachos: the ending on a line of its own, set in */
@@ -165,7 +167,7 @@ h2{font:700 19px/1.2 "Noto Serif Hebrew",serif;color:var(--rub);margin:0 0 6px}
 #read.wide #box{margin-right:46px}
 #read.wide #bar,#read.wide.full #bar{display:flex;position:absolute;z-index:2;top:calc(max(40px,env(safe-area-inset-top)) + 8px);right:env(safe-area-inset-right);width:50px;height:auto;flex-direction:column;gap:8px;padding:0;border:0;touch-action:none}
 #read.wide #where{flex:none;order:-1;font-size:0;width:46px}#read.wide #where::after{content:"☰";font-size:23px}
-#read.wide #text{max-width:1080px}
+#read.wide #flow:not(.paged) #text{max-width:1080px}
 /* open and wider than tall: the middle of the text is the crease of the phone, so both sides give up the same width; the buttons stand under the clock */
 #read.book{padding-inline:0}#read.book #box{margin-right:0}#read.book #cap{padding-inline:var(--m)}#read.wide.book #foot,#read.wide.book.full #foot{margin-inline:var(--m)}
 #read.wide.book #bar,#read.wide.book.full #bar{right:0;width:var(--m);align-items:center}
@@ -719,7 +721,7 @@ addEventListener('scroll', () => { if (scrollY || scrollX) scrollTo(0, 0); });
 // Ksav Ashuris: paragraphs of three lines or more get the second line set in. Judged by length, since measuring means a second layout.
 function indent(root) {
   const p = parseFloat(flow.style.getPropertyValue('--cw')) || W, line = p / (st.fs * PER[st.font]);
-  for (const e of root.querySelectorAll('.s')) { const n = e._n ??= bare(e.textContent).length; e.classList.toggle('in', n * (e.matches('.b1') ? 1.1 : e.matches('.b2') ? 1.24 : e.matches('.sm') ? .84 : 1) > line * 2.12 && !e.matches('.i,.n,.h,.bl,.an')); }
+  for (const e of root.querySelectorAll('.s')) { const n = e._n ??= bare(e.textContent).length, cn = n < 150 && e.matches('.b2:not(.bl,.an)'); e.classList.toggle('cn', cn); e.classList.toggle('in', !cn && n * (e.matches('.b1') ? 1.1 : e.matches('.b2') ? 1.24 : e.matches('.sm') ? .84 : 1) > line * 2.12 && !e.matches('.i,.n,.h,.bl,.an')); }
 }
 const PER = { stam: .594, serif: .5, sans: .5, art: .5, haimish: .58 };
 let laid = '';
@@ -732,7 +734,7 @@ function lay() {
   const narrow = w < 640, slim = narrow || document.body.clientHeight < 575, right = $('probe').offsetWidth >= 38, left = !right && $('probeL').offsetWidth >= 38, rail = slim && (right || left);
   $('read').classList.toggle('slim', slim); $('read').classList.toggle('wide', !slim); $('read').classList.toggle('rail', rail); 
   // the crease runs down the middle of the open phone when it is wider than tall
-  const cl = $('read').classList, inset = Math.max($('probe').offsetWidth, $('probeL').offsetWidth), bk = !slim && w > document.body.clientHeight, m = Math.max(inset, 50), side = bk ? m - 20 : 0;
+  const cl = $('read').classList, inset = Math.max($('probe').offsetWidth, $('probeL').offsetWidth), bk = !slim && w > document.body.clientHeight, m = Math.max(inset, 50), bw = $('box').getBoundingClientRect().width, side = Math.max(bk ? m - 20 : 0, (bw - 1160) / 2); // a wide screen keeps the pages of a book in its middle
   leafOff(); cl.toggle('book', bk); cl.toggle('clock', bk && inset >= 38); cl.toggle('left', (rail || bk) && left); $('read').style.setProperty('--m', m + 'px');
   w = Math.floor($('box').getBoundingClientRect().width / 2) * 2 - 2 * side; const wide = !narrow && w >= 560;
   paged = st.layout === 'pages' || (st.layout === 'auto' && wide) || (bk && bent());

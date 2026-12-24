@@ -59,7 +59,7 @@ const Day = (() => {
     const winterMonth = [8, 9, 10, 11, 12, 13].includes(m);
     const beforePesach = m === 1 && d < 15;
     const purim = m === adar && d === 14, ayt = at(7, 1, 10);
-    const hallel = !shabbat && (rc || ch || !!cd) || yomTov && ![1, 2, 10].includes(d * (m === 7));
+    const hallel = rc || ch || !!cd || yomTov && ![1, 2, 10].includes(d * (m === 7));
     const noT = noTachanun(n, il);
     let ytWeek = false; for (let k = 1; k <= 5; k++) ytWeek = ytWeek || isYomTov(heb(n - dow + k), il);
     return {
@@ -77,14 +77,14 @@ const Day = (() => {
       mashivHaruach: at(7, 23, 30) || (at(7, 22) && (svc === 'musaf' || svc === 'mincha')) || winterMonth || beforePesach || (at(1, 15) && (night || svc === 'shacharit')),
       talUmatar: beforePesach || (il ? (m === 8 && d >= 7) || [9, 10, 11, 12, 13].includes(m)
         : (winterMonth && (g.m < 5 || (g.m === 12 && g.d >= decStart)))),
-      hallel, wholeHallel: hallel && (!!cd || at(7, 15, 23) || at(3, 6, 7) || at(1, 15, il ? 15 : 16)), halfHallel: hallel && !cd && (rc || at(1, 16, 22)),
+      hallel, wholeHallel: hallel && (!!cd || at(7, 15, 23) || at(3, 6, 7) || at(1, 15, il ? 15 : 16)), halfHallel: hallel && !cd && (rc || at(1, il ? 16 : 17, 22)),
       // El Erech Apayim, Lamenatzeach and Beis Yaakov are left out on fewer days than Tachanun
       elErech: !(shabbat || yomTov || rc || ch || cd || av9 || at(1, 14) || at(7, 9) || ([12, adar].includes(m) && (d === 14 || d === 15))),
       tachanunShacharit: !noT,
       tachanunMincha: !noT && dow !== 5 && !(noTachanun(n + 1, il) && !(heb(n + 1).m === 6 && heb(n + 1).d === 29) && !(heb(n + 1).m === 7 && heb(n + 1).d === 9)),
       monThu: dow === 1 || dow === 4,
       torahReading: svc === 'mincha' ? fast || shabbat : !night && (dow === 1 || dow === 4 || rc || ch || !!cd || purim || fast || shabbat || yomTov),
-      avinuMalkeinu: at(7, 9) ? undefined : !shabbat && !av9 && !(svc === 'mincha' && dow === 5) && ((ayt && !night) || fast),
+      avinuMalkeinu: at(7, 9) ? undefined : !shabbat && !av9 && !(svc === 'mincha' && (dow === 5 || (m === adar && d === 13))) && ((ayt && !night) || fast),
       ledavid: m === 6 || at(7, 1, 22) || (at(5, 30) ? undefined : false),
       birkatKohanimChazzan: av9 ? undefined : il ? undefined : svc === 'shacharit' || (svc === 'mincha' && fast),
       houseOfMourning: false, kohanim: il ? undefined : yomTov, false: false, true: true
