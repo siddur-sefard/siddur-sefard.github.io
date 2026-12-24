@@ -132,6 +132,21 @@ const Day = (() => {
     const rise = solve(90.833, -1), set = solve(90.833, 1), hr = (set - rise) / 12, m = 6e4, a = rise - 72 * m, mh = (set + 72 * m - a) / 12;
     return { alot: a, rise, shmaMga: a + 3 * mh, shma: rise + 3 * hr, tefila: rise + 4 * hr, noon: rise + 6 * hr, minchaG: rise + 6.5 * hr, minchaK: rise + 9.5 * hr, plag: rise + 10.75 * hr, set, tzet: solve(98.5, 1), rt: set + 72 * m, candles: set - 18 * m };
   }
+  // the molad, in UTC milliseconds (the molad is told in Yerushalayim time, 2:20:56.5 ahead of UTC)
+  const molad = (y, m) => { const k = Math.floor((235 * y - 234) / 19) + order(y).indexOf(m), p = k * 765433 + 5604; return (EPOCH - 719163) * 864e5 + p * 1e4 / 3 - 216e5 - 8456500; };
+  // Kiddush Levanah on the night that begins Hebrew day n: from 3 days after the molad, or from 7, until half the month (14 days 18:22).
+  // Not on Shabbos or Yom Tov night, not before Tisha B'Av or Yom Kippur is over (Rema 426:2, 602:1).
+  function levana(n, lat, lon, il) {
+    const D = 864e5, h0 = heb(n); if (h0.d > 17) return null;
+    const M = molad(h0.y, h0.m), t3 = M + 3 * D, t7 = M + 7 * D, end = M + 14 * D + 66120000, first = n - h0.d + 1;
+    const nights = []; for (let k = first + 1; k < first + 17; k++) {
+      const h = heb(k), dow = k % 7; if (dow === 6 || isYomTov(h, il) || h.m === 7 && h.d < 11 || h.m === 5 && (h.d < 10 || h.d === 10 && dow === 0)) continue;
+      const a = sun(k - 1, lat, lon).tzet, b = Math.min(sun(k, lat, lon).alot, end); nights.push({ n: k, a, b });
+    }
+    const from = t => { const x = nights.find(x => Math.max(x.a, t) < x.b); return x && { n: x.n, at: Math.max(x.a, t), mid: t > x.a }; }, last = nights.filter(x => x.a < x.b).pop(), me = nights.find(x => x.n === n);
+    if (!me || Math.max(me.a, t3) >= me.b) return null;
+    return { three: from(t3), seven: from(t7), last: last.n, until: last.b, half: last.b === end };
+  }
   const gem = n => { let s = ''; for (const [v, l] of [[400, 'ת'], [300, 'ש'], [200, 'ר'], [100, 'ק'], [90, 'צ'], [80, 'פ'], [70, 'ע'], [60, 'ס'], [50, 'נ'], [40, 'מ'], [30, 'ל'], [20, 'כ']]) while (n >= v) { s += l; n -= v; } if (n === 15) s += 'טו'; else if (n === 16) s += 'טז'; else { if (n >= 10) { s += 'י'; n -= 10; } if (n) s += 'אבגדהוזחט'[n - 1]; } return s.length > 1 ? s.slice(0, -1) + '״' + s.slice(-1) : s + '׳'; };
   const name = h => ['', 'ניסן', 'אייר', 'סיון', 'תמוז', 'אב', 'אלול', 'תשרי', 'חשון', 'כסלו', 'טבת', 'שבט', leap(h.y) ? 'אדר א׳' : 'אדר', 'אדר ב׳'][h.m];
   // the sedra of a Shabbos: the list runs from one Simchas Torah to the next, and the paired sedras are joined so it comes out right before Pesach, Tisha B'Av and Rosh Hashana
@@ -186,6 +201,6 @@ const Day = (() => {
     if (m === 11 && d === 15) return R('ט״ו בשבט', 'rc'); if (m === 2 && d === 14) return R('פסח שני', 'rc'); if (v.lagBaomer) return R('ל״ג בעומר', 'rc'); if (m === 5 && d === 15) return R('ט״ו באב', 'rc');
     return null;
   }
-  return { rd, fromRd, heb, vars, test, sun, gem, name, leap, len, parsha, leyn, sedra, special };
+  return { molad, levana, rd, fromRd, heb, vars, test, sun, gem, name, leap, len, parsha, leyn, sedra, special };
 })();
 if (typeof module !== 'undefined') module.exports = Day;

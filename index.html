@@ -61,6 +61,7 @@ h2{font:700 19px/1.2 "Noto Serif Hebrew",serif;color:var(--rub);margin:0 0 6px}
 .find input{width:100%;height:52px;border:1px solid var(--line);border-radius:26px;background:var(--card);color:var(--ink);font:inherit;font-size:17px;padding-inline:50px 52px;-webkit-appearance:none;appearance:none}.find>svg{position:absolute;inset-inline-start:16px;top:14px;color:var(--soft);pointer-events:none}
 #sr{grid-column:1/-1}.wrap.finding>section:not(#sr){display:none}#found{margin-top:8px}
 #zl{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;min-height:56px;padding:8px 18px;border-radius:14px;background:var(--card);margin-top:10px;font-size:17px}#zl b{color:var(--rub)}#zl i{flex:none;font-style:normal;color:var(--soft);font-size:14px}#zl bdi{font-variant-numeric:tabular-nums}#zl:active{opacity:.45}
+#kl{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;min-height:56px;padding:9px 18px;border-radius:14px;background:var(--card);margin-top:10px;font-size:17px}#kl[hidden]{display:none}#kl b{color:var(--rub)}#kl small{display:block;font-size:14px;line-height:1.45;color:var(--soft)}#kl i{font-style:normal;color:var(--soft)}#kl.lastn{background:var(--cover)}#kl.lastn *{color:#fff}#kl:active{opacity:.45}
 #today{margin-top:10px}#toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}#marks:not(:empty){margin-bottom:22px}
 [dir=ltr] .item:not(.x)::after{content:"›"}[dir=ltr] #cover .ico{margin:-6px -10px 0 0}#teh[dir=ltr] [data-t=home] svg{transform:scaleX(-1)}
 .langs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:4px 0 12px}.langs button{min-height:58px;border-radius:12px;background:var(--card);text-align:center;font:700 19px/1.2 "Noto Serif Hebrew",serif}.langs button[aria-pressed=true]{background:var(--cover);color:#fff}
@@ -74,7 +75,7 @@ h2{font:700 19px/1.2 "Noto Serif Hebrew",serif;color:var(--rub);margin:0 0 6px}
     <div class="stripes"></div></header>
   <div class="wrap">
     <section id="sr"><div class="find"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><input id="q" type="search" autocomplete="off"><button id="qx" aria-label="Clear" hidden>✕</button></div><div id="found" hidden></div></section>
-    <section><div class="svc" id="svc"></div><button id="zl"></button><div id="today" hidden></div><button id="tehgo"></button><div class="quick" id="quick"></div></section>
+    <section><div class="svc" id="svc"></div><button id="zl"></button><button id="kl" data-b="Kiddush Levanah" data-id="Kiddush Levanah" data-s="0" hidden></button><div id="today" hidden></div><button id="tehgo"></button><div class="quick" id="quick"></div></section>
     <section><div id="marks"></div><h2 id="allh"></h2><div id="toc"></div><p id="off" hidden style="color:var(--soft);font-size:13px"></p></section>
   </div>
 </main>
@@ -288,6 +289,15 @@ function home() {
   $('marks').innerHTML = st.marks.length ? `<h2>${_('סימניות')}</h2>` + st.marks.map((m, i) => `<div style="display:flex">${link(esc(lab(m)), '', `data-mk="${i}"`)}<button data-del="${i}" aria-label="Remove bookmark" style="width:44px;text-align:center;color:var(--soft);font-size:22px;border-bottom:1px solid var(--line)">×</button></div>`).join('') : '';
   const nx = zmanim().find(z => C.z[z[1]] > C.t);
   $('zl').innerHTML = `<span><b>${_(nx ? nx[0] : 'עלות השחר')}</b> <bdi>${hm(nx ? C.z[nx[1]] : Day.sun(C.n + 1, C.c[1], C.c[2]).alot)}</bdi>${nx ? '' : ' ' + _('מחר')}</span><i>${_('כל הזמנים')} ${st.lang === 'en' ? '›' : '‹'}</i>`;
+  // Kiddush Levanah, only on the nights it can be said, for those who begin after 3 days and those who wait 7
+  const kn = C.t < C.z.alot ? C.n : C.n + 1, K = C.t < C.z.alot || C.t >= C.z.noon ? Day.levana(kn, C.c[1], C.c[2], C.il) : null, on = K && C.t < K.until;
+  $('kl').hidden = !on;
+  if (on) {
+    const ap = t => `<bdi dir="ltr">${new Date(t).toLocaleTimeString('en-US', { timeZone: C.c[3], hour: 'numeric', minute: '2-digit' })}</bdi>`, nt = k => k === kn ? _('הלילה') : dayName(k, true);
+    const fr = (x, d) => x && (x.n > kn || x.n === kn && x.mid && x.at > C.t) ? _('{0} ימים: מ{1}', d, nt(x.n) + (x.mid ? ' ' + ap(x.at) : '')) : '';
+    const S = [fr(K.three, 3), fr(K.seven, 7), _('עד {0}', nt(K.last) + (K.half ? ' ' + ap(K.until) : ''))].filter(Boolean);
+    $('kl').classList.toggle('lastn', K.last === kn); $('kl').innerHTML = `<span><b>${_('קידוש לבנה')}</b><small>${S.join('<br>')}</small></span><i>${st.lang === 'en' ? '›' : '‹'}</i>`;
+  }
   tile();
 }
 function zmanim() {
@@ -551,6 +561,8 @@ function leaves(b, v) {
   if (b === 'maariv' && st.omEarly) { const o = L.findIndex(r => r.id.endsWith('Sefirat HaOmer')), [x] = L.splice(o, 1); L.splice(L.findIndex(r => r.id === 'Weekday Maariv/Aleinu'), 0, x); }
   const day = b !== 'maariv' && reading(b, v), at = day && L.findIndex(r => /Shacharit\/Torah Reading$|Torah Reading for Fast Day$/.test(r.id));
   if (day && at >= 0) L.splice(at + 1, 0, day);
+  // Kiddush Levanah at the very end of Maariv, after Sefirah, behind a button
+  if (b === 'maariv' && D['Kiddush Levanah'] && (st.all || C.t < Day.levana(dayOf(b), C.c[1], C.c[2], C.il)?.until)) L.push({ ...D['Kiddush Levanah'], id: 'Weekday Maariv/Kiddush Levanah', w: null, fold: 'קידוש לבנה' });
   if (b === 'shacharit') L.push(...['After/Psalms', 'Additional Prayers /Six Rememberances', 'Additional Prayers /Thirteen Principles', ...['Fear of God', 'Repentance', 'Manna'].map(x => 'Additional Prayers /Chapter of ' + x)].map(id => D[id]).filter(Boolean));
   if (b === 'shacharit' && v.weekday) {
     const put = (after, id) => { const i = L.findIndex(r => r.id === after); if (D[id] && i >= 0) L.splice(i + 1, 0, D[id]); };

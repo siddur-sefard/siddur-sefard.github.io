@@ -350,6 +350,9 @@ Melbourne||מעלבורן|מלבורן
 שיר למעלות|Shir Lamaalos
 סדר ספירת העומר|Sefiras Haomer|ספירה ציילן
 כל ימי הספירה|All the days of the omer|אלע טעג פון ספירה
+קידוש לבנה|Kiddush Levanah
+הלילה|tonight|היינט ביינאכט
+{0} ימים: מ{1}|After {0} days: from {1}|נאך {0} טעג: פון {1}
 סדר קידוש לבנה|Kiddush Levanah
 סדר קריאת שמע שעל המטה|Krias Shema al Hamitah|קריאת שמע ביים שלאפן גיין
 סדר סעודה וברכותיה|The meal and its brachos|וואשן און ברכות ביים עסן
