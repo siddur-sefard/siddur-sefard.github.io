@@ -169,6 +169,11 @@ h2{font:700 19px/1.2 "Noto Serif Hebrew",serif;color:var(--rub);margin:0 0 6px}
 #read.book{padding-inline:0}#read.book #box{margin-right:0}#read.book #cap{padding-inline:var(--m)}#read.wide.book #foot,#read.wide.book.full #foot{margin-inline:var(--m)}
 #read.wide.book #bar,#read.wide.book.full #bar{right:0;width:var(--m);align-items:center}
 #read.wide.book.clock #bar,#read.wide.book.clock.full #bar{top:max(126px,19%);padding-right:calc(var(--m)*.33);gap:10px}
+/* the crease of an open book: a soft shadow that both pages sink into, in place of a line */
+#read.book #fold{z-index:6;inset:0 calc(50% - 58px) 0 auto;width:116px;background:linear-gradient(to left,transparent,light-dark(#3a15230a,#00000030) 26%,light-dark(#3a15231f,#0000006b) 42%,light-dark(#3a152347,#000000b8) 50%,light-dark(#3a15231f,#0000006b) 58%,light-dark(#3a15230a,#00000030) 74%,transparent)}
+/* the buttons sit together in one soft capsule under the clock */
+#read.wide.book.clock #bar::before{content:"";position:absolute;z-index:-1;inset:-8px calc(var(--m)*.33 + (var(--m)*.67 - 40px)/2) -8px auto;width:40px;border-radius:20px;background:var(--bg,Canvas);box-shadow:0 1px 10px light-dark(#3a152326,#000a),inset 0 0 0 1px var(--line)}
+#read.wide.book.clock.left #bar::before{inset:-8px auto -8px calc(var(--m)*.33 + (var(--m)*.67 - 40px)/2)}
 #read.wide.book.clock.left #bar,#read.wide.book.clock.left.full #bar{right:auto;left:0;padding:0 0 0 calc(var(--m)*.33)}
 /* a page being turned */
 #leaf{position:absolute;inset:0;z-index:1;overflow:hidden;perspective:2600px;pointer-events:none}
