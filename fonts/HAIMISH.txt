@@ -1,0 +1,2 @@
+Haimish: the letters of Vilna Sofer (Sofer Books, soferbooks.com; letters from Culmus' Drugulin CLM by Maxim Iorsh, vowels and their placement from Frank Sofer / Taamey D by Ben Denckla and Taamey Frank CLM by Yoram Gnat), with a newly drawn curled lamed, as in the older siddurim.
+Licence: GNU GPL version 2 with the font exception, like the fonts it is made from. Free to use, share and change. The font files here can be opened and edited in any font editor.

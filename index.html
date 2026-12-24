@@ -13,6 +13,8 @@
 @font-face{font-family:"Stam";font-weight:400 700;src:url(fonts/siddur-stam.woff2) format("woff2");unicode-range:U+0020-0021,U+0028-0029,U+002C-002E,U+003A-003B,U+0307-0308,U+0590-05FF,U+200C-2010,U+25CC,U+E000,U+FB1D-FB4F}
 @font-face{font-family:"Hadas";font-weight:400;src:url(fonts/hadassah-400.woff2) format("woff2");unicode-range:U+0020-0021,U+0028-0029,U+002C-002E,U+003A-003B,U+0307-0308,U+0590-05FF,U+200C-2010,U+25CC,U+FB1D-FB4F}
 @font-face{font-family:"Hadas";font-weight:700;src:url(fonts/hadassah-700.woff2) format("woff2");unicode-range:U+0020-0021,U+0028-0029,U+002C-002E,U+003A-003B,U+0307-0308,U+0590-05FF,U+200C-2010,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Haimish";font-weight:400;src:url(fonts/haimish-400.woff2) format("woff2");unicode-range:U+0020-0021,U+0028-0029,U+002C-002E,U+003A-003B,U+0590-05FF,U+200C-2010,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:"Haimish";font-weight:700;src:url(fonts/haimish-700.woff2) format("woff2");unicode-range:U+0020-0021,U+0028-0029,U+002C-002E,U+003A-003B,U+0590-05FF,U+200C-2010,U+25CC,U+FB1D-FB4F}
 :root{color-scheme:light dark;--bg:light-dark(#fff,#150a0f);--ink:light-dark(#1a1014,#f4ecee);--soft:light-dark(#75636a,#a8949b);--line:light-dark(#e6dbdf,#3a2530);--cover:light-dark(#5e1030,#3d0b20);--rub:light-dark(#96204f,#ee9ab6);--now:light-dark(#d5f0f7,#0d3c49);--nowink:light-dark(#075469,#9be4f5);--card:light-dark(#faf4f6,#21121a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html,body{height:100%;overflow:hidden;overscroll-behavior:none;touch-action:pan-y}
@@ -127,6 +129,7 @@ h2{font:700 19px/1.2 "Noto Serif Hebrew",serif;color:var(--rub);margin:0 0 6px}
 .s.an{position:relative;text-align:start!important;text-align-last:auto!important;padding-inline-end:4.2em}.ab{position:absolute;inset-inline-end:0;font:400 .56em/2.9 "Noto Sans Hebrew",sans-serif;color:var(--soft);-webkit-text-stroke:0}
 .s>.i{display:inline-block;margin-inline:.1em .35em}.s>.i:not(:first-child){margin-inline-start:.4em}.off u{text-underline-offset:3px;color:var(--rub)}.off.nt,.off.ex{color:var(--soft)}
 #text .s.in::before{content:"";float:right;width:1.5em;height:2.7em;shape-outside:inset(1.75em 0 0 0)}
+#flow.haimish{font-family:Haimish,"Noto Serif Hebrew",serif;font-size:calc(var(--fs)*1.16);line-height:1.54;word-spacing:.08em}.haimish .i,.haimish .n,.haimish .off,.haimish .men,.haimish .warn,.haimish .done{word-spacing:normal}
 #flow.art{font-family:Hadas,"Noto Serif Hebrew",serif;font-size:calc(var(--fs)*1.08)}
 .fonts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:4px 0 14px;border-bottom:1px solid var(--line)}
 .fonts button{background:var(--card);border-radius:12px;padding:8px 6px 10px;text-align:center;font-size:13px;min-height:84px}.fonts button span{display:block;white-space:nowrap;direction:rtl;font-size:27px;line-height:1.7}.fonts button[aria-pressed=true]{background:var(--cover);color:#fff}
@@ -689,7 +692,7 @@ function indent(root) {
   const p = parseFloat(flow.style.getPropertyValue('--cw')) || W, line = p / (st.fs * PER[st.font]);
   for (const e of root.querySelectorAll('.s')) { const n = e._n ??= bare(e.textContent).length; e.classList.toggle('in', n * (e.matches('.b1') ? 1.1 : e.matches('.b2') ? 1.24 : e.matches('.sm') ? .84 : 1) > line * 2.12 && !e.matches('.i,.n,.h,.bl,.an')); }
 }
-const PER = { stam: .594, serif: .5, sans: .5, art: .5 };
+const PER = { stam: .594, serif: .5, sans: .5, art: .5, haimish: .58 };
 let laid = '';
 // partly folded, where the phone tells (still a preview in Safari 27.1): then it is always two pages, whatever the setting
 const BENT = matchMedia('(horizontal-viewport-segments: 2)'), bent = () => BENT.matches || navigator.devicePosture?.type === 'folded';
@@ -845,7 +848,7 @@ flow.addEventListener('scroll', () => { if (paged || $('read').hidden) return;
 let wait, seen = '';
 const turned = () => { clearTimeout(wait); seen = size() + innerWidth + innerHeight; wait = setTimeout(() => { if (size() + innerWidth + innerHeight !== seen) return turned(); if (!$('read').hidden && size() !== laid) lay(); }, 110); };
 { const o = new ResizeObserver(turned); o.observe(document.body); o.observe($('box')); } for (const e of ['resize', 'orientationchange']) addEventListener(e, () => { turned(); setTimeout(turned, 500); });
-document.fonts?.load(`20px ${{ stam: 'Stam', art: 'Hadas', serif: '"Noto Serif Hebrew"', sans: '"Noto Sans Hebrew"' }[st.font]}`, 'א').catch(() => {});
+document.fonts?.load(`20px ${{ stam: 'Stam', art: 'Hadas', haimish: 'Haimish', serif: '"Noto Serif Hebrew"', sans: '"Noto Sans Hebrew"' }[st.font]}`, 'א').catch(() => {});
 document.addEventListener('visibilitychange', () => { if (document.hidden) return; if ($('read').hidden) { home(); if (!$('teh').hidden) teh(); } else awake(); });
 setInterval(() => { if (!$('home').hidden && !document.activeElement?.matches('#q')) home(); }, 6e4);
 
@@ -909,7 +912,7 @@ function jump() {
 const langs = () => LANGS.map(([v, t]) => `<button data-k="lang" data-v="${v}" aria-pressed="${lg() === v}">${t}</button>`).join('');
 const seg = (k, o) => `<div class="seg">${o.map(([v, t]) => `<button data-k="${k}" data-v="${v}" aria-pressed="${String(st[k]) === String(v)}">${_(t)}</button>`).join('')}</div>`;
 function settings() {
-  show(_('Settings'), `<div class="langs">${langs()}</div><div class="fonts">${[['stam', 'Ksav Ashuris', 'Stam'], ['art', 'ArtScroll style', 'Hadas'], ['serif', 'Siddur font', "'Noto Serif Hebrew'"], ['sans', 'Plain', "'Noto Sans Hebrew'"]].map(([v, t, f]) => `<button data-k="font" data-v="${v}" aria-pressed="${st.font === v}"><span style="font-family:${f}">בָּרוּךְ אַתָּה</span>${_(t)}</button>`).join('')}</div><div class="set"><span>${_('Text size')}</span><div class="seg"><button data-fs="-2" aria-label="Smaller">−</button><button disabled style="min-width:44px">${st.fs}</button><button data-fs="2" aria-label="Larger">+</button></div></div>
+  show(_('Settings'), `<div class="langs">${langs()}</div><div class="fonts">${[['stam', 'Ksav Ashuris', 'Stam'], ['haimish', 'Haimish', 'Haimish'], ['art', 'ArtScroll style', 'Hadas'], ['serif', 'Siddur font', "'Noto Serif Hebrew'"], ['sans', 'Plain', "'Noto Sans Hebrew'"]].map(([v, t, f]) => `<button data-k="font" data-v="${v}" aria-pressed="${st.font === v}"><span style="font-family:${f}">שָׁלוֹם רָב</span>${_(t)}</button>`).join('')}</div><div class="set"><span>${_('Text size')}</span><div class="seg"><button data-fs="-2" aria-label="Smaller">−</button><button disabled style="min-width:44px">${st.fs}</button><button data-fs="2" aria-label="Larger">+</button></div></div>
   <div class="set"><span>${_('Layout')}</span>${seg('layout', [['auto', 'Auto'], ['pages', 'Pages'], ['scroll', 'Scroll']])}</div>
   <div class="set"><span>${_('Colors')}</span>${seg('look', [['auto', 'Auto'], ['light', 'Day'], ['dark', 'Night']])}</div>
   <div class="set"><span>${_('Show')}</span>${seg('all', [['false', 'Today only'], ['true', 'Everything']])}</div>
@@ -917,7 +920,7 @@ function settings() {
   <div class="set"><label for="cty">${_('City')}</label><select id="cty">${CITY.map((c, i) => `<option value="${i}" ${i === st.city ? 'selected' : ''}>${_(c[0])}</option>`).join('')}</select></div>
   <p style="color:var(--soft);font-size:14px">${_('Auto layout: two pages when the phone is open, one column when it is closed. In pages, swipe or tap the edge to turn.')}</p>
   <p style="color:var(--soft);font-size:14px">${_('Additions and zmanim are calculated, and minhagim differ. Check a printed siddur or luach when in doubt.')}</p>
-  <details style="color:var(--soft);font-size:13px;margin-top:14px"><summary style="min-height:44px;line-height:44px">${_('Sources and credits')}</summary><p dir="ltr" style="text-align:left">Text: Siddur Sefard, Torat Emet (public domain) and the Metsudah siddur, 1981 (CC BY), through <a href="https://www.sefaria.org" style="color:var(--rub)">Sefaria</a>. Day markings adapted from the <a href="https://github.com/Nt-f/amud" style="color:var(--rub)">Amud</a> project (GPL-3.0). Vowels unchanged; cantillation marks removed. Tehillim: Miqra according to the Masorah (CC BY-SA), through Sefaria, shown as it is read and without cantillation marks. Fonts: Siddur Stam, adapted from Sofer Stam Ashkenaz with letters by Yoram Gnat (GPL with font exception), Hadassah from Culmus and Sofer (GPL with font exception), Noto Hebrew (OFL).</p></details>`, 'en');
+  <details style="color:var(--soft);font-size:13px;margin-top:14px"><summary style="min-height:44px;line-height:44px">${_('Sources and credits')}</summary><p dir="ltr" style="text-align:left">Text: Siddur Sefard, Torat Emet (public domain) and the Metsudah siddur, 1981 (CC BY), through <a href="https://www.sefaria.org" style="color:var(--rub)">Sefaria</a>. Day markings adapted from the <a href="https://github.com/Nt-f/amud" style="color:var(--rub)">Amud</a> project (GPL-3.0). Vowels unchanged; cantillation marks removed. Tehillim: Miqra according to the Masorah (CC BY-SA), through Sefaria, shown as it is read and without cantillation marks. Fonts: Siddur Stam, adapted from Sofer Stam Ashkenaz with letters by Yoram Gnat (GPL with font exception), Hadassah from Culmus and Sofer (GPL with font exception), Haimish, adapted from Vilna Sofer (Culmus and Sofer) with a new curled lamed (GPL with font exception), Noto Hebrew (OFL).</p></details>`, 'en');
   $('cty').onchange = e => { st.city = +e.target.value; save(); redo(); };
 }
 const look = () => { document.documentElement.style.colorScheme = st.look === 'auto' ? '' : st.look; };

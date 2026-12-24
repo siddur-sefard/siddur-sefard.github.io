@@ -149,6 +149,7 @@ That is not a Tehillim backup. Nothing was changed.||דאס איז נישט קי
 Settings||איינשטעלונגען|הגדרות
 Language||שפראך|שפה
 Ksav Ashuris||כתב אשורית|כתב אשורית
+Haimish||היימיש|היימיש
 ArtScroll style||ארטסקראל סטיל|סגנון ארטסקרול
 Siddur font|Siddur|סידור|סידור
 Plain||פשוט|פשוט
