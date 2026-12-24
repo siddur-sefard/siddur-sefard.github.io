@@ -80,7 +80,7 @@ h2{font:700 19px/1.2 "Noto Serif Hebrew",serif;color:var(--rub);margin:0 0 6px}
 #tehgo b{font:700 23px/1.1 "Noto Serif Hebrew",serif}#tehgo span{flex:1;font-size:14px;line-height:1.35;color:var(--soft)}#tehgo strong{font-size:22px;color:var(--rub);line-height:1}#tehgo small{display:block;font-size:13px;color:var(--soft);font-weight:400;margin-top:3px}#tehgo div{text-align:center}
 #nmb{display:flex;width:100%;align-items:center;gap:14px;min-height:60px;padding:10px 18px;margin:0 0 22px;border-radius:14px;background:var(--card)}#nmb b{font:700 20px/1.2 "Noto Serif Hebrew",serif;color:var(--rub);flex:none}#nmb span{font-size:14px;line-height:1.35;color:var(--soft)}#nmb:active{opacity:.45}
 .nmi input{padding-inline:20px!important;font-size:22px!important}.pad{margin:8px 0;font-size:14px;color:var(--soft)}.pad summary{min-height:40px;line-height:40px}.pad div{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px}.pad button{height:42px;border-radius:8px;background:var(--card);color:var(--ink);text-align:center;font-size:19px}
-.ck{flex:none;width:28px;height:28px;border:2px solid var(--line);border-radius:8px;display:grid;place-items:center;font-style:normal;font-weight:700}[aria-pressed=true]>.ck{background:var(--cover);border-color:var(--cover);color:#fff}
+.ov{flex:none;font:400 14px/1.2 "Noto Sans Hebrew",system-ui,sans-serif;color:var(--soft);min-height:40px;margin-block:-10px}.ck{flex:none;width:28px;height:28px;border:2px solid var(--line);border-radius:8px;display:grid;place-items:center;font-style:normal;font-weight:700}[aria-pressed=true]>.ck{background:var(--cover);border-color:var(--cover);color:#fff}
 .chips{display:flex;flex-wrap:wrap;gap:8px 16px;margin:14px 0 10px}.chips span{display:flex;gap:4px}.chips i{font:700 20px/36px "Noto Serif Hebrew",serif;width:34px;border-radius:8px;background:var(--now);color:var(--nowink);text-align:center}.chips p{margin:0;color:var(--rub)}
 .wd{color:light-dark(#d3bfc7,#5b4450);font-size:1.35em}.wd b{color:var(--rub)}
 #teh{overflow-y:auto;padding:0}
@@ -369,9 +369,9 @@ function teh() {
     ${P ? `<h2>${_('תהילים של {0}', P.t)}</h2><div class="meter"><i style="width:${doneP / P.L.length * 100}%"></i></div><p style="margin:0 0 18px;color:var(--soft);font-size:14px">${_('{0} מתוך {1}', doneP, P.L.length)}</p>` : ''}
     <div class="nums"><div><b>${num(sum(d, d))}</b>${_('היום')}</div><div><b>${num(sum(w0, d))}</b>${_('השבוע')}<small>${_('שבוע שעבר {0}', num(sum(w0 - 7, w0 - 1)))}</small></div><div><b>${num(sum(m0, d))}</b>${_(Day.name(h))}<small>${_(Day.name(Day.heb(m0 - 1)))} ${num(sum(lm, m0 - 1))}</small></div></div>
     <div class="week">${seven}</div></section>
-  <section><h2>${_('הסבב הזה: {0} מתוך 150', `<bdi>${num(R.n)}</bdi>`)}</h2><div class="meter"><i style="width:${R.n / 1.5}%"></i></div>${R.full ? `<p style="margin:4px 0 0;font-weight:700">${R.full === 1 ? _('סיימת את כל התהילים פעם אחת') : _('סיימת את כל התהילים {0} פעמים', R.full)}</p>` : ''}${grid()}</section></div>`;
+  <section><h2 style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span>${_('הסבב הזה: {0} מתוך 150', `<bdi>${num(R.n)}</bdi>`)}</span><button data-t="over" class="ov">↺ ${_('Start over')}</button></h2><div class="meter"><i style="width:${R.n / 1.5}%"></i></div>${R.full ? `<p style="margin:4px 0 0;font-weight:700">${R.full === 1 ? _('סיימת את כל התהילים פעם אחת') : _('סיימת את כל התהילים {0} פעמים', R.full)}</p>` : ''}${grid()}</section></div>`;
 }
-const doneBtn = (r, l) => { const y = saidOn(r.u), last = r.u === book_last(r); return `<button class="done${y ? ' y' : ''}" data-t="done" data-u="${r.u}" data-l="${l}" data-i="${r.s.length}">${_(y ? '✓ נאמר' : 'סיימתי')}${last ? _(' · המשך') : ''}</button>`; };
+const doneBtn = (r, l) => { const y = saidOn(r.u); return `<button class="done${y ? ' y' : ''}" data-t="done" data-u="${r.u}" data-l="${l}" data-i="${r.s.length}">${_(y ? '✓ נאמר' : 'סיימתי')}</button>`; };
 // ---- a name in kapitel 119: each letter of it is a stanza of eight pesukim
 const ABC = 'אבגדהוזחטיכלמנסעפצקרשת', FIN = { 'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' };
 const heb119 = s => s.replace(/[\u0591-\u05bd\u05bf-\u05c7׳״'"]/g, '').replace(/ײ/g, 'יי').replace(/ױ/g, 'וי').replace(/װ/g, 'וו').replace(/[^א-ת]+/g, ' ').trim();
@@ -397,7 +397,6 @@ function nameSheet() {
   $('nmt').oninput = e => { nm.t = e.target.value; $('chips').innerHTML = chips(); };
 }
 const goName = x => { if (!spell(x).length) return; st.names = [x, ...(st.names || []).filter(y => y !== x)].slice(0, 12); save(); shut(); open('N:' + x); };
-const book_last = r => CH[r.ch][CH[r.ch].length - 1];
 let toast; const tell = t => { $('say').textContent = t; $('say').hidden = false; clearTimeout(toast); toast = setTimeout(() => { $('say').hidden = true; }, 1900); };
 const openT = (p, tr) => { next = tr; open('T:' + TR[p.u].ch, 'T/' + p.u, p.i || 0, p.r || 0); };
 // reading on past the end of a kapitel counts it, unless it went by faster than anyone could say it
@@ -415,6 +414,10 @@ function ribbons() {
   const p = here();
   show(pname(p.u) + ', ' + pasuk(p), `<button class="big" data-t="main">${_('כאן אני אוחז')}</button><p style="margin:0 0 6px;color:var(--soft);font-size:14px">${_('או שים סימניה כאן:')}</p>` + te.rib.map((x, k) => `<div class="rr"><span class="sw" style="--c:${INK[k]}"></span><button data-t="put" data-n="${k}">${esc(rib(x))}<small>${x.u === undefined ? _('פנויה') : _('עכשיו ב{0}', pname(x.u) + ', ' + pasuk(x))}</small></button>${x.u === undefined ? '' : `<button class="x" data-t="off" data-n="${k}" aria-label="Remove">×</button>`}</div>`).join(''));
 }
+function overSheet() {
+  const c = (v, t, s) => `<button class="item x" data-t="wipe" data-v="${v}"><span><b>${_(t)}</b><small>${_(s)}</small></span></button>`;
+  show(_('Start over'), c('day', "Clear today's marks", 'Only what was marked today') + c('round', 'Start a new round from 0', 'Your weekly and monthly counts stay') + c('all', 'Clear everything', 'All marks and counts go back to 0. Your ribbons stay.') + `<p style="color:var(--soft);font-size:14px">${_('To undo one kapitel, open it and tap "✓ Said" at its end.')}</p>`);
+}
 function opts() {
   const o = [['free', 'My own pace'], ['week', 'Weekly'], ['month', 'Monthly']];
   show(_('תהילים'), `<div class="set" style="flex-wrap:wrap;padding:8px 0"><span>${_('Finish the sefer')}</span><div class="seg">${o.map(([v, t]) => `<button data-t="plan" data-v="${v}" aria-pressed="${te.plan === v}">${_(t)}</button>`).join('')}</div></div>
@@ -422,7 +425,7 @@ function opts() {
   <p style="font-weight:700;margin:14px 0 0">${_('Ribbon names')}</p>${te.rib.map((x, k) => `<div class="rr"><span class="sw" style="--c:${INK[k]}"></span><input id="rn${k}" data-n="${k}" dir="auto" maxlength="18" value="${esc(rib(x))}" aria-label="Ribbon ${k + 1} name"></div>`).join('')}
   <p style="font-weight:700;margin:18px 0 4px">${_('Backup')}</p><p style="color:var(--soft);font-size:14px;margin:0">${_('Your count lives only on this phone. Copy it into a note now and then.')}</p>
   <button class="big" data-t="copy">${_('Copy backup')}</button><textarea id="paste" rows="2" style="width:100%" placeholder="${_('Paste a backup here to restore it')}" aria-label="Paste a backup"></textarea><button class="item x" data-t="load"><span>${_('Restore from the pasted backup')}</span></button>
-  <button class="item x" data-t="fresh"><span>${_('Start a new round from 0')}<small>${_('Your weekly and monthly counts stay')}</small></span></button>`, 'en');
+  <button class="item" data-t="over"><span>${_('Start over')}</span></button>`, 'en');
   $('sheet').querySelectorAll('.rr input').forEach(e => { e.onchange = () => { const old = te.rib[e.dataset.n], x = e.value.trim(); if (x === rib(old)) return; old.name = x || 'סימניה ' + 'אבגד'[e.dataset.n] + '׳'; tsave(); teh(); }; });
 }
 function tap(d, b) {
@@ -443,14 +446,19 @@ function tap(d, b) {
   else if (d.t === 'off') { te.rib[n] = { name: te.rib[n].name }; tsave(); ribbons(); status(); }
   else if (d.t === 'main') { te.main = here(); track = 'main'; tsave(); shut(); tell(_('אוחז ב{0}', pname(te.main.u))); }
   else if (d.t === 'done') {
-    const u = +d.u, r = TR[u], end = u === book_last(r), was = saidOn(u);
-    if (!end) { said(u, !was); if (!was && track === 'main') { te.main = { u: u + 1, i: 0, r: 0 }; tsave(); } run = { u: was ? u : u + 1, i: 0, t: Date.now() }; return; }
-    const before = round().full; said(u); const full = round().full > before, P = portion(), over = track === 'main' && P && P.L.every(x => saidOn(x)), nu = (u + 1) % 151;
-    if (track === 'main') { te.main = { u: nu, i: 0, r: 0 }; tsave(); }
-    if (full || over || u === 150) { close(); tell(_(full ? 'סיימת את כל התהילים!' : over ? 'סיימת את של היום ✓' : 'סוף ספר תהילים')); } else openT({ u: nu }, track);
+    const u = +d.u, was = saidOn(u), before = round().full; said(u, !was); run = { u: was ? u : u + 1, i: 0, t: Date.now() }; if (was) return;
+    if (track === 'main') { te.main = { u: (u + 1) % 151, i: 0, r: 0 }; tsave(); }
+    const P = portion(); if (round().full > before) tell(_('סיימת את כל התהילים!')); else if (P && P.L.includes(u) && P.L.every(x => saidOn(x))) tell(_('סיימת את של היום ✓'));
   }
   else if (d.t === 'plan') { te.plan = d.v; tsave(); teh(); opts(); }
-  else if (d.t === 'fresh') { if (d.sure) { const x = today(); te.from = { d: x, k: (te.log[x] || []).length, full: round().full }; tsave(); shut(); teh(); tell(_('סבב חדש')); } else { b.dataset.sure = 1; b.firstChild.firstChild.textContent = _('Tap again to start the new round'); } }
+  else if (d.t === 'over') overSheet();
+  else if (d.t === 'wipe') {
+    if (!d.sure) { b.dataset.sure = 1; b.querySelector('b').textContent = _('Tap again to confirm'); return; }
+    if (d.v === 'day') { delete te.log[today()]; if (te.from?.d === today()) te.from.k = 0; }
+    else if (d.v === 'round') { const x = today(); te.from = { d: x, k: (te.log[x] || []).length, full: round().full }; }
+    else { te.log = {}; te.from = null; te.main = { u: 0, i: 0, r: 0 }; }
+    tsave(); shut(); teh(); tell(_(d.v === 'round' ? 'סבב חדש' : 'נמחק ✓'));
+  }
   else if (d.t === 'copy') navigator.clipboard.writeText('TEHILLIM1:' + btoa(unescape(encodeURIComponent(JSON.stringify(te))))).then(() => { b.textContent = _('Copied ✓'); }, () => { b.textContent = _('Could not copy'); });
   else if (d.t === 'load') { try { const x = JSON.parse(decodeURIComponent(escape(atob($('paste').value.trim().replace(/^TEHILLIM1:/, ''))))); if (!x.log || !x.main || x.rib?.length !== 4 || !PART[x.main.u]) throw 0; Object.assign(te, x); tsave(); shut(); teh(); tell(_('שוחזר ✓')); } catch (e) { b.firstChild.textContent = _('That is not a Tehillim backup. Nothing was changed.'); } }
 }
@@ -516,7 +524,7 @@ function reading(b, v) {
 }
 function leaves(b, v) {
   if (isN(b)) return spell(b.slice(2));
-  if (isT(b)) return CH[+b.slice(2)].map(u => TR[u]);
+  if (isT(b)) return TR; // the whole sefer; only the part near the place is on the page
   if (!HELP[b]) return order.filter(r => r.g === b);
   let L = order.filter(r => r.g === 'Weekday ' + b[0].toUpperCase() + b.slice(1) || (b === 'shacharit' && r.g === 'Upon Arising'));
   // what is said after davening, in the order of the user's own siddur
@@ -557,7 +565,7 @@ function put(a, b, front) {
 function build() {
   clearTimeout(job); $('text').textContent = ''; if (!S.length) { $('text').innerHTML = notice; lo = hi = 0; return; }
   let a = S.findIndex(x => x[0] >= place.l); if (a < 0) a = S.length - 1;
-  lo = paged ? Math.max(0, a - 1) : 0; hi = a + 1; for (let n = 0; hi < S.length && n < 14000; hi++) n += S[hi][1].length;
+  lo = paged ? Math.max(0, a - 1) : isT(book.b) ? CH[TR[a].ch][0] : 0; hi = a + 1; for (let n = 0; hi < S.length && n < 14000; hi++) n += S[hi][1].length;
   put(lo, hi);
 }
 function grow() { if (hi >= S.length) return; const T = put(hi, hi = Math.min(S.length, hi + 7)); if (paged) { reserve(T); count(); } }
@@ -567,9 +575,12 @@ function back() {
   put(lo, b, true); reserve(); count(); if (!t) return 0;
   const r = t.getClientRects()[0], f = flow.getBoundingClientRect(), P = pageOf(r); return r.top - f.top < 60 && f.right - r.right - (P * W + flow.scrollLeft) < W / 4 ? P - 1 : P;
 }
+// scrolling: the kapitlach before this portion are one tap above it
+const upBtn = () => { $('up')?.remove(); if (!paged && lo > 0) $('text').insertAdjacentHTML('afterbegin', `<button id="up" class="off nt" data-up="1">↑ ${pname(lo - 1)}</button>`); };
+function above() { const H = flow.scrollHeight, y = flow.scrollTop, b = lo; $('up')?.remove(); lo = CH[TR[b - 1].ch][0]; put(lo, b, true); upBtn(); flow.scrollTop = lastY = y + flow.scrollHeight - H - 60; }
 // the rest follows while the first page is already being read
 function more(wait = 90) {
-  clearTimeout(job); if (hi >= S.length) return;
+  clearTimeout(job); if (hi >= S.length || (isT(book.b) && hi > place.l + 12)) return;
   job = setTimeout(() => { if ($('read').hidden) return; if (touching) return more(200); grow(); status(); more(); }, wait);
 }
 // sizes, as printed: B the short brachos and Shema, b the main tefillos, sm what is only for some
@@ -701,7 +712,7 @@ function lay() {
   flow.style.width = w + 'px'; flow.style.right = side + ($('box').getBoundingClientRect().width - 2 * side - w) / 2 + 'px'; flow.style.setProperty('--cc', two ? 2 : 1);
   flow.style.setProperty('--ph', h + 'px'); flow.style.setProperty('--p', p + 'px'); flow.style.setProperty('--cw', (two ? w / 2 - 2 * p : w - 2 * p) + 'px');
   $('fold').hidden = !two;
-  build(); reserve(); count(); restore(); laid = size(); more();
+  build(); upBtn(); reserve(); count(); restore(); laid = size(); more();
 }
 // how much of its page each title needs: the whole section if short, else a good part of a page
 function reserve(T = [...$('text').querySelectorAll(':scope > .lt')]) {
@@ -806,7 +817,8 @@ function status() {
   const leaf = book.L[place.l]; $('where').textContent = leaf ? isT(book.b) ? pname(leaf.u) : isN(book.b) ? leaf.sub + ' · ' + leaf.t : _(leaf.t) : book.title;
   // how far along: by the amount of text, so it doesn't depend on what is on the page yet
   const k = S.findIndex(x => x[0] === place.l), a = k > 0 ? upto[k - 1] : 0, end = hi >= S.length && (paged ? page >= pages - 1 : flow.scrollTop + flow.clientHeight * 1.2 >= flow.scrollHeight);
-  const f = end ? 1 : k < 0 || !leaf ? 0 : (a + (upto[k] - a) * Math.min(1, (place.i + place.r) / Math.max(1, leaf.s.length))) / upto.at(-1);
+  let f = end ? 1 : k < 0 || !leaf ? 0 : (a + (upto[k] - a) * Math.min(1, (place.i + place.r) / Math.max(1, leaf.s.length))) / upto.at(-1);
+  if (leaf && isT(book.b)) { const P = CH[leaf.ch], s = P[0] ? upto[P[0] - 1] : 0; f = end ? 1 : (a + (upto[k] - a) * Math.min(1, (place.i + place.r) / Math.max(1, leaf.s.length)) - s) / (upto[P.at(-1)] - s); } // of this day's portion
   $('capt').textContent = $('where').textContent; $('capn').textContent = $('pn').textContent = Math.round(f * 100) + '%'; $('pb').style.width = f * 100 + '%';
   $('mark').classList.toggle('on', !!leaf && (isT(book.b) ? te.rib.some(x => x.u === leaf.u) : st.marks.some(m => m.b === book.b && m.id === leaf.id)));
 }
@@ -850,7 +862,7 @@ for (const n of ['touchend', 'touchcancel']) pad.addEventListener(n, e => { touc
 pad.addEventListener('click', e => {
   if (moved) { moved = false; return; }
   if (e.target.closest('.done')) return;
-  if (e.target.closest('[data-nt],[data-om]')) return;
+  if (e.target.closest('[data-nt],[data-om],[data-up]')) return;
   const t = e.target.closest('[data-x]');
   if (t?.dataset.x) return reveal(t.dataset.x);
   const f = pad.getBoundingClientRect(), x = (e.clientX - f.left) / f.width;
@@ -915,6 +927,7 @@ $('mark').onclick = () => { if (isT(book.b)) return ribbons(); const r = book.L[
 document.addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) return; const d = t.dataset;
   if (d.t) tap(d, t);
+  else if (d.up) above();
   else if (d.om) { st.omEarly = !st.omEarly; save(); draw(book.b); place = { l: book.L.findIndex(r => r.id.endsWith('Sefirat HaOmer')), i: 0, r: 0 }; lay(); }
   else if (d.nt) { const k = book.day + book.b, l = book.L.findIndex(r => r.id.endsWith('/Tachanun')); st.noT = st.noT === k ? '' : k; save(); draw(book.b); place = { l, i: 0, r: 0 }; lay(); }
   else if (d.shut) shut();
