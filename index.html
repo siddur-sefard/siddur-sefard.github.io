@@ -65,6 +65,7 @@ h2{font:700 19px/1.2 "Noto Serif Hebrew",serif;color:var(--rub);margin:0 0 6px}
 [dir=ltr] .item:not(.x)::after{content:"›"}[dir=ltr] #cover .ico{margin:-6px -10px 0 0}#teh[dir=ltr] [data-t=home] svg{transform:scaleX(-1)}
 .langs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:4px 0 12px}.langs button{min-height:58px;border-radius:12px;background:var(--card);text-align:center;font:700 19px/1.2 "Noto Serif Hebrew",serif}.langs button[aria-pressed=true]{background:var(--cover);color:#fff}
 .lat .off,.lat .warn,.lat .lt,.lat .done{direction:ltr}.lat .off{text-align:left}
+@media(max-width:420px){#cover h1{font-size:30px}#cover p#hsub{font-size:17px}}
 @media(min-width:640px){.wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <main id="home" class="view">
@@ -208,6 +209,7 @@ h2{font:700 19px/1.2 "Noto Serif Hebrew",serif;color:var(--rub);margin:0 0 6px}
 #sheet .top{position:sticky;top:-8px;background:var(--bg);display:flex;justify-content:space-between;align-items:center;min-height:52px;z-index:1}
 #sheet .top button{min-height:44px;padding:0 6px;font-weight:700;color:var(--rub)}
 #sheet h3{margin:0;font:700 20px/1.2 "Noto Serif Hebrew",serif}
+#sheet .prs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:4px 0 6px}#sheet .prs button{min-height:46px;padding:4px 12px;border-radius:9px;background:var(--card);text-align:start;font-size:17px}#sheet .prs .cur{background:var(--cover);color:#fff;font-weight:700}
 #sheet .sub{color:var(--rub);font-weight:700;font-size:14px;padding:14px 0 2px}
 #sheet .cur{color:var(--rub);font-weight:700}
 .set{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:54px;border-bottom:1px solid var(--line)}
@@ -503,9 +505,19 @@ function find(raw) {
 // ---- the service, in the order it is said today
 // what is read from the Torah on this day; data/leyn.json holds every weekday reading
 let LEYN;
+// every weekday reading is a section of its own, so each parsha has its name on top and in the menu
+const NM = ['כהן', 'לוי', 'ישראל', 'רביעי'], aliyos = A => A.flatMap((t, j) => [[['i', _(NM[j])]], [['p', t]]]);
+const split = R => !LEYN ? R : R.flatMap(r => !/^Torah Readings\/.*Monday/.test(r.id) ? r : LEYN.parsha.map((A, k) => { const t = 'פרשת ' + Day.sedra(k); LX[t] ||= [PARSHA.en(t), t, t]; return { id: 'Torah Readings/P' + k, g: r.g, k, t, s: aliyos(A) }; }));
+// the parshiyos, two in a row under the name of each chumash, this week's on top
+function parshas(L, attr, cur = -1) {
+  const c = clock(), wk = Day.leyn(c.heb, c.il), nm = k => esc(_('פרשת ' + Day.sedra(k)).replace(/^(פרשת|Parshas) /, '')), btn = (r, l) => `<button class="${l === cur ? 'cur' : ''}" ${attr(r, l)}>${nm(r.k)}</button>`;
+  const w = L.findIndex(r => r.k === wk); let h = w < 0 ? '' : link(_('השבוע: {0}', esc(_(L[w].t))), '', attr(L[w], w));
+  [0, 12, 23, 33, 43, 54].forEach((a, i, Z) => { if (i < 5) h += `<div class="sub">${nm(a)}</div><div class="prs">${L.map((r, l) => r.k >= a && r.k < Z[i + 1] ? btn(r, l) : '').join('')}</div>`; });
+  return h + `<div class="sub">${_('תענית, ראש חודש וחול המועד')}</div>` + L.map((r, l) => r.k >= 0 ? '' : link(esc(_(r.t)), '', attr(r, l), l === cur ? 'cur' : '')).join('');
+}
 function reading(b, v) {
   if (!LEYN || !v.weekday || !v.torahReading) return null;
-  const n = dayOf(b), d = v.hDay, NM = ['כהן', 'לוי', 'ישראל', 'רביעי'], S = [], p = (t, c) => S.push([['i', _(c)]], [['p', t]]);
+  const n = dayOf(b), d = v.hDay, S = [], p = (t, c) => S.push([['i', _(c)]], [['p', t]]);
   const al = (a, k = 0) => a.forEach((t, j) => p(t, NM[j + k]));
   let t, ch = LEYN.chan[v.chanukahDay];
   if (b === 'mincha') { t = 'ויחל'; al(LEYN.fast); p(LEYN.haft, 'הפטרה (השלישי הוא המפטיר)'); }
@@ -528,7 +540,7 @@ function reading(b, v) {
 function leaves(b, v) {
   if (isN(b)) return spell(b.slice(2));
   if (isT(b)) return TR; // the whole sefer; only the part near the place is on the page
-  if (!HELP[b]) return order.filter(r => r.g === b);
+  if (!HELP[b]) return order.filter(r => r.g === b).map(r => { if (r.k >= 0) r.s = aliyos(LEYN.parsha[r.k]); return r; });
   let L = order.filter(r => r.g === 'Weekday ' + b[0].toUpperCase() + b.slice(1) || (b === 'shacharit' && r.g === 'Upon Arising'));
   // what is said after davening, in the order of the user's own siddur
   if (b === 'maariv' && st.omEarly) { const o = L.findIndex(r => r.id.endsWith('Sefirat HaOmer')), [x] = L.splice(o, 1); L.splice(L.findIndex(r => r.id === 'Weekday Maariv/Aleinu'), 0, x); }
@@ -900,6 +912,7 @@ $('shade').onclick = shut;
 function jump() {
   let h = `<div class="find" style="margin:2px 0 8px"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><input id="q2" type="search" autocomplete="off" placeholder="${_('חיפוש')}"></div><div id="found2" hidden></div><div id="list2">`, t = esc(book.title);
   if (isT(book.b)) { h += grid(); t = _('תהילים'); }
+  else if (book.L[0].k >= 0) h += parshas(book.L, (r, l) => `data-j="${l}"`, place.l);
   else {
     let sub = null;
     book.L.forEach((r, l) => { if ((r.sub || '') !== (sub || '')) { sub = r.sub; if (sub) h += `<div class="sub">${esc(_(sub))}</div>`; } if (r.on || st.all) h += link(esc(_(r.t)), '', `data-j="${l}"`, l === place.l ? 'cur' : ''); });
@@ -943,7 +956,7 @@ document.addEventListener('click', e => {
   else if (d.mk) { const m = st.marks[d.mk]; open(m.b, m.id, m.i); }
   else if (d.del) { st.marks.splice(+d.del, 1); save(); home(); }
   else if (d.shelf) { const s = SHELF[d.shelf]; show(_(s[0]), s[1].map(g => link(esc(gname(g)), '', `data-g="${esc(g)}"`)).join('')); }
-  else if (d.g) { const L = order.filter(r => r.g === d.g); if (L.length < 2) { shut(); open(d.g); } else show(esc(gname(d.g)), L.map(r => link(esc(_(r.t)), '', go(d.g, r.id))).join('')); }
+  else if (d.g) { const L = order.filter(r => r.g === d.g); if (L.length < 2) { shut(); open(d.g); } else show(esc(gname(d.g)), L[0].k >= 0 ? parshas(L, r => go(d.g, r.id)) : L.map(r => link(esc(_(r.t)), '', go(d.g, r.id))).join('')); }
   else if (d.b) { shut(); open(d.b, d.id, d.s); }
 });
 look(); home();
@@ -959,7 +972,7 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then
 navigator.storage?.persist?.().catch(() => {});
 const take = R => { for (const r of R) { D[r.id] = r; order.push(r); } };
 const get = f => fetch(f).then(r => { if (!r.ok) throw r.status; return r.json(); });
-Promise.all([get('data/daily.json'), get('data/leyn.json').catch(() => null)]).then(([R, Y]) => { LEYN = Y; take(R); toc(); if (!$('home').hidden) home(); $('svc').dataset.ready = 1; return get('data/tehillim.json'); }).then(P => { tload(P); tile(); return get('data/more.json'); }).then(R => { take(R); document.body.dataset.ready = 1; })
+Promise.all([get('data/daily.json'), get('data/leyn.json').catch(() => null)]).then(([R, Y]) => { LEYN = Y; take(R); toc(); if (!$('home').hidden) home(); $('svc').dataset.ready = 1; return get('data/tehillim.json'); }).then(P => { tload(P); tile(); return get('data/more.json'); }).then(R => { take(split(R)); document.body.dataset.ready = 1; })
   .catch(() => { $('toc').innerHTML = `<p>${_('The text did not load. Check the connection, then open the siddur again.')}</p>`; });
 }
 </script></body></html>
