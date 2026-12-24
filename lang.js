@@ -74,7 +74,7 @@ const _ = (k, ...a) => { const x = LX[k], l = LNG, s = x && (l === 'en' ? x[0] :
 ראש חודש וחנוכה|Rosh Chodesh and Chanukah
 יום {0} של חנוכה|Day {0} of Chanukah|טאג {0} פון חנוכה
 ויחל|Vayechal
-ברכת המזון|Bentching|בענטשן
+ברכת המזון|Bentching
 קריאת שמע שעל המיטה|Krias Shema al Hamitah|קריאת שמע שעל המיטה
 תפילת הדרך|Tefillas Haderech
 ברכה אחרונה|Bracha Acharonah

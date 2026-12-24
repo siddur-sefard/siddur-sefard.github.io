@@ -793,7 +793,7 @@ function draw(b) {
     }
     if (leafOn && r.fold && (HELP[b] || b === 'Blessings' || isP(b))) out += `<button class="off ex" data-x="${n}">＋ ${esc(_(r.fold))}</button><div data-y="${n++}" hidden>${title + body}</div>`;
     else if (leafOn) out += title + body;
-    else if (/^il /.test(r.w) || r.id.endsWith('After Aliyah')) { r.on = false; return; } // only in Eretz Yisroel
+    else if (/^il /.test(r.w) || /After Aliyah$|Kaddish before Musaf$/.test(r.id)) { r.on = false; return; } // only in Eretz Yisroel, or only when there is Musaf
     else out += offRow(title + body, r.t);
     r.on = leafOn; all.push([li, out]);
   });
@@ -1026,7 +1026,7 @@ function jump() {
   else {
     let sub = null;
     book.L.forEach((r, l) => { if ((r.sub || '') !== (sub || '')) { sub = r.sub; if (sub) h += `<div class="sub">${esc(_(sub))}</div>`; } if (r.on || st.all) h += link(esc(_(r.t)), '', `data-j="${l}"`, l === place.l ? 'cur' : ''); });
-    const off = book.L.map((r, l) => [r, l]).filter(x => !x[0].on);
+    const off = book.L.map((r, l) => [r, l]).filter(x => !x[0].on && !/Kaddish before Musaf$/.test(x[0].id));
     if (off.length && !st.all) h += `<div class="sub">${_('לא היום')}</div>` + off.map(([r, l]) => link(esc(_(r.t)), '', `data-j="${l}"`)).join('');
   }
   show(t, h + '</div>'); $('sheet').querySelector('.cur')?.scrollIntoView({ block: 'center' });
