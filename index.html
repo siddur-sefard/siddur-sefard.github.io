@@ -554,7 +554,25 @@ function reading(b, v) {
   else return null;
   return { id: `Weekday ${b === 'mincha' ? 'Mincha' : 'Shacharit'}/Reading`, g: 'Weekday', t: _('קריאת התורה: {0}', PARSHA(t)), s: S };
 }
+// the books of Shabbos: which tefillah each one belongs to, and the Shabbos they are matched to (today, or the coming one)
+const SHAB = { 'Shabbat Candle Lighting': 'none', 'Shabbat Eve Mincha': 'mincha', 'Kabbalat Shabbat': 'maariv', 'Shabbat Eve Maariv': 'maariv', 'Shabbat Evening Meal': 'maariv', 'Shabbat Morning Services': 'shacharit', 'Musaf': 'musaf', 'Shabbat Day Meal': 'shacharit', 'Shabbat Mincha': 'mincha' };
+const shabDay = b => { const n = C.t >= C.z.tzet ? C.n + 1 : C.n, s = n + 6 - n % 7; return b === 'Shabbat Eve Mincha' ? s - 1 : s; };
+const MON = { 1: 'נִיסָן', 2: 'אִיָּר', 3: 'סִיוָן', 4: 'תַּמּוּז', 5: 'מְנַחֵם אָב', 6: 'אֱלוּל', 8: 'מַרְחֶשְׁוָן', 9: 'כִּסְלֵו', 10: 'טֵבֵת', 11: 'שְׁבָט', 12: 'אֲדָר', 13: 'אֲדָר שֵׁנִי' }, YOM = ['רִאשׁוֹן', 'שֵׁנִי', 'שְׁלִישִׁי', 'רְבִיעִי', 'חֲמִישִׁי', 'שִׁשִּׁי', 'שַׁבַּת קֹדֶשׁ'];
+// month, days and molad in Birchas Hachodesh, and next week's parsha at Mincha
+function fill(L, b) {
+  const s = shabDay(b), has = k => L.some(r => r.s.some(x => x.some(p => typeof p !== 'string' && p[1].includes(k)))), put = f => L = L.map(r => ({ ...r, s: r.s.flatMap(f) }));
+  const swap = (k, t) => put(x => [x.map(p => typeof p === 'string' || !p[1].includes(k) ? p : [p[0], p[1].replace(k, t), ...p.slice(2)])]);
+  if (has('{MONTH}')) {
+    const D2 = []; let m; for (let k = 1; k < 32 && !m; k++) { const h = Day.heb(s + k); if (h.d === 30 || h.d === 1) D2.push(s + k); if (h.d === 1) m = h; }
+    const t = Day.molad(m.y, m.m) + 8456500, ch = Math.round(t / (1e4 / 3)), min = Math.floor(ch / 18), q = min % 1440, H = Math.floor(q / 60);
+    swap('{MONTH}', m.m === 12 && Day.leap(m.y) ? 'אֲדָר רִאשׁוֹן' : MON[m.m]); swap('{DAYS}', D2.map(n => YOM[n % 7]).join(' וּלְמָחֳרָתוֹ בְּיוֹם '));
+    swap('{MOLAD}', _('המולד: {0}, {1} ו-{2} חלקים', dayName(Math.floor(min / 1440) + 719163), `<bdi dir="ltr">${H % 12 || 12}:${String(q % 60).padStart(2, '0')} ${H < 12 ? 'AM' : 'PM'}</bdi>`, ch % 18));
+  }
+  if (has('{LEYN}')) { const i = LEYN ? Day.leyn(s + 1, C.il) : -1; put(x => typeof x[0] === 'string' || x[0][1] !== '{LEYN}' ? [x] : i < 0 ? [] : [[['h', PARSHA('פרשת ' + Day.sedra(i))]], ...aliyos(LEYN.parsha[i])]); }
+  return L;
+}
 function leaves(b, v) {
+  if (SHAB[b]) { let L = order.filter(r => r.g === b); const y = D['Holidays/Yom Tov Musaf Amidah']; if (b === 'Musaf' && v.cholHamoed && y) L = L.map(r => r.id === 'Musaf/Amidah' ? y : r); return fill(L, b); }
   if (isN(b)) return spell(b.slice(2));
   if (isT(b)) return TR; // the whole sefer; only the part near the place is on the page
   if (!HELP[b]) return order.filter(r => r.g === b).map(r => { if (r.k >= 0) r.s = aliyos(LEYN.parsha[r.k]); return r; });
@@ -632,11 +650,11 @@ function word1(h) {
 function draw(b) {
   C = clock();
   // only daily prayers are matched to today; Shabbos and Yom Tov sections always show everything
-  const daily = HELP[b] || ['Upon Arising', 'Bedtime Shema', 'Birchat HaMazon', 'Mealtime Blessings', 'Rosh Chodesh', 'Additional Prayers'].includes(b);
-  const base = HELP[b] ? b : 'none', v0 = Day.vars(dayOf(base), base, C.il), holy = HELP[b] && !v0.weekday;
-  const smart = daily && !st.all && !holy, L = leaves(b, v0), VS = {};
+  const daily = HELP[b] || SHAB[b] || ['Upon Arising', 'Bedtime Shema', 'Birchat HaMazon', 'Mealtime Blessings', 'Rosh Chodesh', 'Additional Prayers'].includes(b);
+  const sb = SHAB[b], base = HELP[b] ? b : sb || 'none', bday = sb ? shabDay(b) : dayOf(base), v0 = Day.vars(bday, base, C.il), holy = HELP[b] && !v0.weekday;
+  const smart = daily && !st.all && !holy && !(sb && v0.yomTov), L = leaves(b, v0), VS = {};
   const noT = smart && st.noT === dayOf(base) + b;
-  const vars = r => { const s = r.v === 'musaf' ? 'musaf' : r.g === 'Rosh Chodesh' && !HELP[b] ? 'shacharit' : base; return VS[s] ||= { ...Day.vars(dayOf(s), s, C.il), ...(noT ? { tachanunShacharit: false, tachanunMincha: false } : {}) }; };
+  const vars = r => { if (sb) return v0; const s = r.v === 'musaf' ? 'musaf' : r.g === 'Rosh Chodesh' && !HELP[b] ? 'shacharit' : base; return VS[s] ||= { ...Day.vars(dayOf(s), s, C.il), ...(noT ? { tachanunShacharit: false, tachanunMincha: false } : {}) }; };
   let n = 0; const all = [];
   const offRow = (html, words) => `<button class="off" data-x="${n}">${_('לא היום: {0}', esc(_(words).slice(0, 60)))}</button><div data-y="${n++}" hidden>${html}</div>`;
   let sub;
@@ -679,7 +697,7 @@ function draw(b) {
           hid += `<div class="${cls} dim">${P.filter(p => p[0] !== 'n' || st.notes).map(p => p[0] === solo || !p[1].trim() ? p[1] : `<span class="${p[0]}">${p[1]}</span>`).join('')}</div>`; return;
         }
         if (o && P.every(p => p[2])) return;
-        if (fold || P.every(p => p[3] || p[2] === 'false' || !p[1].trim())) return;
+        if (sb || fold || P.every(p => p[3] || p[2] === 'false' || !p[1].trim())) return;
         if (solo === 'i' || solo === 'n') { if (hid) hid += `<div class="${cls} dim">${P.map(p => p[1]).join('')}</div>`; return; }
         hid += `<div class="${cls} dim">${P.map(p => p[1]).join('')}</div>`; words = words || bare(P.filter(p => p[0] === 'p').map(p => p[1]).join(''));
         return;
@@ -706,10 +724,10 @@ function draw(b) {
     else out += offRow(title + body, r.t);
     r.on = leafOn; all.push([li, out]);
   });
-  const h = Day.heb(dayOf(base));
+  const h = Day.heb(bday);
   const warn = holy ? `<div class="warn">${_('{0}: זהו נוסח של חול, וכל ההוספות מוצגות.', _(v0.shabbat ? 'שבת' : 'יום טוב'))}</div>` : '';
   clearTimeout(job); notice = warn; S = all; let t = 0; upto = S.map(x => t += x[1].length);
-  book = { b, L, title: HELP[b] ? `${_(HELP[b])}, ${hebDate(h)}` : gname(b), day: dayOf(base) };
+  book = { b, L, title: HELP[b] ? `${_(HELP[b])}, ${hebDate(h)}` : gname(b), day: bday };
 }
 
 // ---- pages, scrolling, and keeping the place when the phone folds

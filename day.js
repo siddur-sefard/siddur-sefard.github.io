@@ -73,6 +73,7 @@ const Day = (() => {
       pesach: at(1, 15, il ? 21 : 22), erevPesach: at(1, 14), shavuot: at(3, 6, il ? 6 : 7),
       chanukah: !!cd, chanukahDay: cd, purim, shushanPurim: m === adar && d === 15, purimKatan: leap(y) && m === 12 && (d === 14 || d === 15),
       fastDay: fast, publicFast: fast && !av9, tishaBav: av9, tzomGedaliah: gedaliah, asaraBTevet: tevet, taanitEsther: esther, tzomTammuz: tammuz,
+      shabbatShuva: shabbat && at(7, 3, 9), shabbatMevarchim: shabbat && d > 22 && d < 30 && m !== 6, 
       omer: omerDay > 0, omerDay, lagBaomer: omerDay === 33,
       mashivHaruach: at(7, 23, 30) || (at(7, 22) && (svc === 'musaf' || svc === 'mincha')) || winterMonth || beforePesach || (at(1, 15) && (night || svc === 'shacharit')),
       talUmatar: beforePesach || (il ? (m === 8 && d >= 7) || [9, 10, 11, 12, 13].includes(m)
@@ -86,7 +87,7 @@ const Day = (() => {
       torahReading: svc === 'mincha' ? fast || shabbat : !night && (dow === 1 || dow === 4 || rc || ch || !!cd || purim || fast || shabbat || yomTov),
       avinuMalkeinu: at(7, 9) ? undefined : !shabbat && !av9 && !(svc === 'mincha' && (dow === 5 || (m === adar && d === 13))) && ((ayt && !night) || fast),
       ledavid: m === 6 || at(7, 1, 22) || (at(5, 30) ? undefined : false),
-      birkatKohanimChazzan: av9 ? undefined : il ? undefined : svc === 'shacharit' || (svc === 'mincha' && fast),
+      birkatKohanimChazzan: av9 ? undefined : il ? undefined : svc === 'shacharit' || svc === 'musaf' || (svc === 'mincha' && fast),
       houseOfMourning: false, kohanim: il ? undefined : yomTov, false: false, true: true
     };
   }
