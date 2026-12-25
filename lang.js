@@ -185,6 +185,7 @@ Settings||סעטטינגס|הגדרות
 Language||שפראך|שפה
 Ksav Ashuris||כתב אשורית|כתב אשורית
 Haimish||היימיש|היימיש
+Handwriting||האנטשריפט|כתב יד
 ArtScroll style||ארטסקראל|סגנון ארטסקרול
 Siddur font|Siddur|סידור|סידור
 Plain||פשוט|פשוט
