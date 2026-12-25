@@ -821,7 +821,7 @@ function indent(root) {
   const p = parseFloat(flow.style.getPropertyValue('--cw')) || W, line = p / (st.fs * PER[st.font]);
   for (const e of root.querySelectorAll('.s')) { const n = e._n ??= bare(e.textContent).length, cn = n < 150 && e.matches('.b2:not(.bl,.an)'); e.classList.toggle('cn', cn); e.classList.toggle('in', !cn && n * (e.matches('.b1') ? 1.1 : e.matches('.b2') ? 1.24 : e.matches('.sm') ? .84 : 1) > line * 2.12 && !e.matches('.i,.n,.h,.bl,.an')); }
 }
-const PER = { stam: .594, serif: .5, sans: .5, art: .5, haimish: .58, yad: .66 };
+const PER = { stam: .594, serif: .5, sans: .5, art: .5, haimish: .58, yad: .6 };
 let laid = '';
 // partly folded, where the phone tells (still a preview in Safari 27.1): then it is always two pages, whatever the setting
 const BENT = matchMedia('(horizontal-viewport-segments: 2)'), bent = () => BENT.matches || navigator.devicePosture?.type === 'folded';
