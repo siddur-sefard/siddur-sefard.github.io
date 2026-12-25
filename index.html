@@ -261,6 +261,7 @@ const hm = t => isNaN(t) ? '–' : new Date(t).toLocaleTimeString('en-US', { tim
 
 // ---- home
 const link = (label, sub, attr, cls = '') => `<button class="item ${cls}" ${attr}><span>${label}${sub ? `<small>${sub}</small>` : ''}</span></button>`;
+const GF = 'Third Meal/Gott Fun Avraham', VL = 'Third Meal/Motzaei Shabbat Prayers', moish = v => v.motzaeiShabbat && !v.yomTov && !v.tishaBav;
 const go = (b, id, s) => `data-b="${esc(b)}" data-id="${esc(id || '')}" data-s="${s || 0}"`;
 function home() {
   C = clock(); LNG = st.lang || 'he';
@@ -286,6 +287,7 @@ function home() {
   if (C.svc === 'shacharit') { if (v.hallel && v.weekday) B.push(['הלל', 'shacharit', 'Rosh Chodesh/Hallel']); if (v.weekday && v.monThu && !v.roshChodesh && !v.chanukah && !v.cholHamoed && !v.fastDay && !v.purim) B.push(['קריאת התורה', 'shacharit', 'Weekday Shacharit/Reading']); if (v.roshChodesh) B.push(['קריאה לראש חודש', 'Rosh Chodesh', 'Rosh Chodesh/Torah Reading']); if (v.chanukah) B.push(['קריאה לחנוכה', 'Chanukah', 'Chanukah/Torah Reading']); }
   if (v.asaraBTevet && C.svc === 'shacharit') B.push(['סליחות', 'Fast Days', "Fast Days/Selichot for Asara B'Tevet"]); if (v.taanitEsther && C.svc === 'shacharit') B.push(['סליחות', 'Fast Days', 'Fast Days/Selichot for Taanit Esther']); if (v.tzomTammuz && C.svc === 'shacharit') B.push(['סליחות', 'Fast Days', 'Fast Days/Selichot for 17 Tamuz']);
   if (Day.vars(C.t >= C.z.noon ? C.n + 1 : C.n, 'maariv', C.il).chanukah && C.t > C.z.noon) B.push(['הדלקת נרות חנוכה', 'Chanukah', 'Chanukah/Menorah Lighting']);
+  if (C.svc === 'maariv' && moish(v)) for (const [t, i] of [['גאט פון אברהם', GF], ['סדר הבדלה', 'Motzaei Shabbat /Havdala'], ['ויתן לך', VL]]) B.push([t, 'Motzaei Shabbat', i]);
   $('today').innerHTML = `<b>${_('{0} של {1}', _(HELP[C.svc]), hebDate(Day.heb(dayOf(C.svc))))}</b><ul>${T.map(t => `<li>${t}</li>`).join('')}</ul>${B.map(b => `<button ${go(b[1], b[2])}>${_(b[0])}</button>`).join('')}`;
   $('today').hidden = false;
   $('marks').innerHTML = st.marks.length ? `<h2>${_('סימניות')}</h2>` + st.marks.map((m, i) => `<div style="display:flex">${link(esc(lab(m)), '', `data-mk="${i}"`)}<button data-del="${i}" aria-label="Remove bookmark" style="width:44px;text-align:center;color:var(--soft);font-size:22px;border-bottom:1px solid var(--line)">×</button></div>`).join('') : '';
@@ -649,6 +651,8 @@ function leaves(b, v) {
   if (b === 'maariv' && st.omEarly) { const o = L.findIndex(r => r.id.endsWith('Sefirat HaOmer')), [x] = L.splice(o, 1); L.splice(L.findIndex(r => r.id === 'Weekday Maariv/Aleinu'), 0, x); }
   const day = b !== 'maariv' && reading(b, v), at = day && L.findIndex(r => /Shacharit\/Torah Reading$|Torah Reading for Fast Day$/.test(r.id));
   if (day && at >= 0) L.splice(at + 1, 0, day);
+  // Vayiten Lecha after Maariv of Motzei Shabbos, behind a button
+  if (b === 'maariv' && D[VL] && moish(v)) L.push({ ...D[VL], s: D[VL].s.slice(1), id: 'Weekday Maariv/Vayiten Lecha', w: null, fold: 'ויתן לך' });
   // Kiddush Levanah at the very end of Maariv, after Sefirah, behind a button
   if (b === 'maariv' && D['Kiddush Levanah'] && (st.all || C.t < Day.levana(dayOf(b), C.c[1], C.c[2], C.il)?.until)) L.push({ ...D['Kiddush Levanah'], id: 'Weekday Maariv/Kiddush Levanah', w: null, fold: 'קידוש לבנה' });
   if (b === 'shacharit') L.push(...['After/Psalms', 'Additional Prayers /Six Rememberances', 'Additional Prayers /Thirteen Principles', ...['Fear of God', 'Repentance', 'Manna'].map(x => 'Additional Prayers /Chapter of ' + x)].map(id => D[id]).filter(Boolean));

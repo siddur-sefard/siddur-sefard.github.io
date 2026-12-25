@@ -388,6 +388,8 @@ Melbourne||מעלבורן|מלבורן
 כל קריאת שמע|The full Kriyas Shema|די גאנצע קריאת שמע
 המולד: {0}, {1} ו-{2} חלקים|Molad: {0}, {1} and {2} chalakim|דער מולד: {0}, {1} און {2} חלקים
 ויתן לך|Vayiten Lecha|ויתן לך
+גאט פון אברהם|Got Fun Avrohom|גאט פון אברהם
+בלשון הקודש|In Lashon Hakodesh|אויף לשון הקודש
 קידוש לבנה|Kiddush Levanah
 קריאת שמע לתפילין דרבינו תם|Krias Shema for Rabbeinu Tam Tefillin
 הלילה|tonight|היינט ביינאכט
