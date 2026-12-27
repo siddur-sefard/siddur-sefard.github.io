@@ -200,6 +200,8 @@ Night||נאכט|לילה
 Show||ווייזן|הצג
 Today only||נאר היינט|רק של היום
 Everything||אלעס|הכל
+Only what is said today||נאר וואס מען זאגט היינט|רק מה שאומרים היום
+About this siddur||איבער דעם סידור|אודות הסידור
 Halacha notes||הלכות|הערות הלכה
 Hide||באהאלטן|הסתר
 City||שטאט|עיר
