@@ -47,6 +47,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--nowink);outline
 .wrap{max-width:1080px;margin:auto;padding:18px calc(env(safe-area-inset-right) + 20px) calc(env(safe-area-inset-bottom) + 40px) calc(env(safe-area-inset-left) + 20px);display:grid;gap:22px 40px;grid-template-columns:minmax(0,1fr)}
 .svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .svc button{background:var(--card);border-radius:14px;padding:18px 6px;text-align:center;font:700 23px/1.1 "Noto Serif Hebrew",serif}
+@media(max-width:380px){.svc button{padding-inline:2px;font-size:20px}}
 .svc button.on{background:var(--cover);color:#fff}
 .svc small{display:block;font:400 13px/1.3 "Noto Sans Hebrew",sans-serif;margin-top:6px;opacity:.8}
 .quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin-top:10px}
@@ -54,9 +55,11 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--nowink);outline
 .item::after{content:"‹";color:var(--soft);font-size:20px;line-height:1}.item small{display:block;color:var(--soft);font-size:13px}
 .item.x::after{content:none}
 h2{font:700 19px/1.2 "Noto Serif Hebrew",serif;color:var(--rub);margin:0 0 6px}
-#today{background:var(--now);color:var(--nowink);border-radius:14px;padding:12px 16px}
-#today ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px 18px}#today b{font-weight:700}
-#today button{text-decoration:underline;text-underline-offset:4px;min-height:36px;font-weight:600;margin-inline-end:18px}
+#today{position:relative;background:var(--card);border-radius:14px;padding:0;text-align:center}
+#today:before{content:"";position:absolute;top:-7px;inset-inline-start:calc(var(--at)*(100% + 10px) - 5px);width:16px;height:16px;margin-inline-start:-8px;background:var(--card);border-radius:4px 0 0;transform:rotate(45deg)}
+#today>b{display:block;position:relative;padding:11px 14px 9px;font:700 17px/1.3 "Noto Serif Hebrew",serif;color:var(--rub)}
+#today p{margin:0;padding:0 14px 9px;font-weight:700;line-height:1.4}#today ul{margin:0 10px;padding:0 0 8px;list-style:none;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border-top:1px solid var(--line);padding-top:8px}#today li{display:grid;place-content:center;min-height:42px;padding:0 5px;font-size:15.5px;line-height:1.3;text-wrap:balance}#today li+li{border-inline-start:1px solid var(--line)}
+#today div button:last-child:nth-child(odd){grid-column:1/-1}#today div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:2px 10px 10px}#today button{min-height:46px;border-radius:10px;background:var(--bg);text-align:center;font-weight:700;color:var(--rub)}
 #zman{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0 28px}
 #zman div{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding:7px 0;font-variant-numeric:tabular-nums}
 #zman .past{color:var(--soft)}#zman .next{font-weight:700;color:var(--rub)}
@@ -77,7 +80,7 @@ h2{font:700 19px/1.2 "Noto Serif Hebrew",serif;color:var(--rub);margin:0 0 6px}
     <div class="stripes"></div></header>
   <div class="wrap">
     <section id="sr"><div class="find"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><input id="q" type="search" autocomplete="off"><button id="qx" aria-label="Clear" hidden>✕</button></div><div id="found" hidden></div></section>
-    <section><div class="svc" id="svc"></div><button id="zl"></button><button id="kl" data-b="Kiddush Levanah" data-id="Kiddush Levanah" data-s="0" hidden></button><div id="today" hidden></div><button id="tehgo"></button><div class="quick" id="quick"></div></section>
+    <section><div class="svc" id="svc"></div><div id="today" hidden></div><button id="zl"></button><button id="kl" data-b="Kiddush Levanah" data-id="Kiddush Levanah" data-s="0" hidden></button><button id="tehgo"></button><div class="quick" id="quick"></div></section>
     <section><div id="marks"></div><h2 id="allh"></h2><div id="toc"></div><p id="off" hidden style="color:var(--soft);font-size:13px"></p></section>
   </div>
 </main>
@@ -119,9 +122,9 @@ h2{font:700 19px/1.2 "Noto Serif Hebrew",serif;color:var(--rub);margin:0 0 6px}
 #mark.on svg{fill:currentColor}#back .ar,.tt #back .hm{display:none}.tt #back .ar{display:inline}
 #box{flex:1;position:relative;overflow:hidden}
 #flow{position:absolute;inset:0 0 0 auto;width:100%;overflow-x:hidden;overflow-y:auto;font-family:"Noto Serif Hebrew",serif;font-size:var(--fs);line-height:1.62}
-#flow.sans{font-family:"Noto Sans Hebrew",sans-serif}
+#flow.sans,.pv.sans{font-family:"Noto Sans Hebrew",sans-serif}
 /* set like the printed siddur: even black letters, open words, second line set in, last line centered */
-#flow.stam{font-family:Stam,"Noto Serif Hebrew",serif;font-size:calc(var(--fs)*1.1);line-height:1.56;word-spacing:.14em;-webkit-text-stroke:.012em currentColor}
+#flow.stam,.pv.stam{font-family:Stam,"Noto Serif Hebrew",serif;font-size:calc(var(--fs)*1.1);line-height:1.56;word-spacing:.14em;-webkit-text-stroke:.012em currentColor}
 .yh{font-size:.52em;line-height:0;position:relative;top:-.14em;margin-left:.25em;-webkit-text-stroke:.012em currentColor;font-weight:400}
 .stam .i,.stam .n,.stam .off,.stam .men,.stam .warn,.stam .done{-webkit-text-stroke:0;word-spacing:normal}
 #text .s:not(.i):not(.n):not(.h):not(.bl){text-align:justify;text-align-last:center}
@@ -135,9 +138,9 @@ h2{font:700 19px/1.2 "Noto Serif Hebrew",serif;color:var(--rub);margin:0 0 6px}
 .s.an{position:relative;text-align:start!important;text-align-last:auto!important;padding-inline-end:4.2em}.ab{position:absolute;inset-inline-end:0;font:400 .56em/2.9 "Noto Sans Hebrew",sans-serif;color:var(--soft);-webkit-text-stroke:0}
 .s>.i{display:inline-block;margin-inline:.1em .35em}.s>.i:not(:first-child){margin-inline-start:.4em}.off u{text-underline-offset:3px;color:var(--rub)}.off.nt,.off.ex{color:var(--soft)}
 #text .s.in::before{content:"";float:right;width:1.5em;height:2.7em;shape-outside:inset(1.75em 0 0 0)}
-#flow.haimish{font-family:Haimish,"Noto Serif Hebrew",serif;font-size:calc(var(--fs)*1.16);line-height:1.54;word-spacing:.08em}.haimish .i,.haimish .n,.haimish .off,.haimish .men,.haimish .warn,.haimish .done{word-spacing:normal}
-#flow.yad{font-family:"Ksav Yad","Noto Serif Hebrew",serif;font-size:calc(var(--fs)*1.32);line-height:1.44;word-spacing:.05em}.yad .i,.yad .n,.yad .off,.yad .men,.yad .warn,.yad .done{word-spacing:normal}
-#flow.art{font-family:Hadas,"Noto Serif Hebrew",serif;font-size:calc(var(--fs)*1.08)}
+#flow.haimish,.pv.haimish{font-family:Haimish,"Noto Serif Hebrew",serif;font-size:calc(var(--fs)*1.16);line-height:1.54;word-spacing:.08em}.haimish .i,.haimish .n,.haimish .off,.haimish .men,.haimish .warn,.haimish .done{word-spacing:normal}
+#flow.yad,.pv.yad{font-family:"Ksav Yad","Noto Serif Hebrew",serif;font-size:calc(var(--fs)*1.32);line-height:1.44;word-spacing:.05em}.yad .i,.yad .n,.yad .off,.yad .men,.yad .warn,.yad .done{word-spacing:normal}
+#flow.art,.pv.art{font-family:Hadas,"Noto Serif Hebrew",serif;font-size:calc(var(--fs)*1.08)}
 .fonts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:4px 0 14px;border-bottom:1px solid var(--line)}
 .fonts button{background:var(--card);border-radius:12px;padding:8px 6px 10px;text-align:center;font-size:13px;min-height:84px}.fonts button span{display:block;white-space:nowrap;direction:rtl;font-size:27px;line-height:1.7}.fonts button[aria-pressed=true]{background:var(--cover);color:#fff}
 #text{padding:8px 18px 40vh;max-width:760px;margin:auto}
@@ -229,6 +232,7 @@ h2{font:700 19px/1.2 "Noto Serif Hebrew",serif;color:var(--rub);margin:0 0 6px}
 .gp{background:var(--card);border-radius:16px;padding:2px 16px;margin:0 0 14px}.gp .set:last-child{border:0}.gp .seg{background:light-dark(#efe5e9,#321d28);padding:3px;border-radius:11px}.gp .seg button{min-height:38px;padding:0 9px;white-space:nowrap;color:var(--soft)}.gp .seg button[aria-pressed=true]{background:var(--bg);color:var(--rub);font-weight:700;box-shadow:0 1px 3px #0002}
 .gp.lg{padding:0;background:none}.gp.lg .seg button{flex:1;min-height:44px;font:400 17px/1 "Noto Sans Hebrew",sans-serif}.gp.lg .seg button[aria-pressed=true]{font-weight:700}
 .gp .fonts{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:12px 0;margin-inline:-6px}.gp .fonts button{background:none;border:2px solid transparent;min-height:76px;padding:4px 2px 8px;color:var(--soft);font-size:12.5px}.gp .fonts button span{color:var(--ink);font-size:25px;line-height:1.75}.gp .fonts button[aria-pressed=true]{background:var(--bg);border-color:var(--rub);color:var(--rub);font-weight:700}.gp .fonts button[aria-pressed=true] span{font-weight:400}
+.pv{--fs:22px;height:172px;overflow:hidden;margin:12px -6px 0;padding:10px 14px 0;border-radius:12px;background:var(--bg);font-family:"Noto Serif Hebrew",serif;font-size:var(--fs);line-height:1.62;direction:rtl;text-align:justify;text-align-last:center;-webkit-mask:linear-gradient(#000 80%,#0000);mask:linear-gradient(#000 80%,#0000)}.pv p{margin:0}.pv p:first-child{color:var(--rub);font-weight:700;font-size:1.12em;line-height:1.5}
 .siz{display:flex;align-items:center;gap:6px;min-height:58px}.siz button{flex:none;width:44px;min-height:44px;text-align:center;font:700 17px/1 "Noto Serif Hebrew",serif}.siz button:last-child{font-size:30px}.siz input{flex:1;min-width:0;height:44px;margin:0;accent-color:var(--rub)}
 .sw{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;min-height:54px;border-bottom:1px solid var(--line);text-align:start}.sw:last-child{border:0}.sw i{flex:none;width:50px;height:30px;border-radius:15px;background:light-dark(#d5c8cd,#4a3440);position:relative;transition:background .15s}.sw i:after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:inset-inline-start .15s}.sw[aria-checked=true] i{background:light-dark(#96204f,#c04a79)}.sw[aria-checked=true] i:after{inset-inline-start:23px}
 select{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:0;border-radius:10px;min-height:44px;padding:0 10px;max-width:210px}
@@ -285,19 +289,19 @@ function home() {
   const L = st.last, fresh = L && C.t - L.at < 3 * H && L.at <= C.t;
   $('quick').innerHTML = (fresh ? link(_('המשך'), esc(lab(L)), 'data-last="1"') : '') + [['ברכת המזון', 'Birchat HaMazon', 'Birchat HaMazon/Birchat HaMazon'], ['קריאת שמע שעל המיטה', 'Bedtime Shema'], ['תפילת הדרך', 'Blessings', "Blessings/Traveler's Prayer"], ['ברכה אחרונה', 'Blessings', "Blessings/Me'ein Shalosh"], ['סדר ברכות', 'Blessings', "Birchat HaMazon/Blessing on Foods"]].slice(0, fresh ? 5 : 4).map(([t, b, i]) => link(_(t), '', go(b === 'Blessings' && i.startsWith('Birchat') ? 'Birchat HaMazon' : b, i))).join('');
   // what is special today
-  const v = Day.vars(dayOf(C.svc), C.svc, C.il), T = [], B = [];
+  const v = Day.vars(dayOf(C.svc), C.svc, C.il), T = [], B = [], W = [];
   const say = (k, t) => v[k] && T.push(_(t));
   say('shabbat', 'שבת קודש'); say('yomTov', 'יום טוב'); say('roshChodesh', 'ראש חודש: יעלה ויבוא'); say('cholHamoed', 'חול המועד: יעלה ויבוא');
   if (v.chanukah) T.push(_('חנוכה, יום {0}: על הנסים', G(v.chanukahDay))); say('purim', 'פורים: על הנסים');
   say('asaraBTevet', 'עשרה בטבת'); say('tzomGedaliah', 'צום גדליה'); say('taanitEsther', 'תענית אסתר'); say('tzomTammuz', 'שבעה עשר בתמוז'); say('tishaBav', 'תשעה באב'); if (v.fastDay && C.svc === 'mincha') T.push(_('עננו'));
   say('aseretYemeiTeshuva', 'עשרת ימי תשובה: המלך הקדוש'); if (v.omerDay && C.svc === 'maariv') T.push(_('ספירת העומר: {0}', v.omerDay));
-  if (v.weekday) { T.push(_(v.mashivHaruach ? 'משיב הרוח' : 'מוריד הטל'), _(v.talUmatar ? 'ותן טל ומטר' : 'ותן ברכה')); if (C.svc === 'shacharit') T.push(_(v.tachanunShacharit ? 'אומרים תחנון' : 'אין תחנון')); if (C.svc === 'mincha') T.push(_(v.tachanunMincha ? 'אומרים תחנון' : 'אין תחנון')); }
+  if (v.weekday) { W.push(_(v.mashivHaruach ? 'משיב הרוח' : 'מוריד הטל'), _(v.talUmatar ? 'ותן טל ומטר' : 'ותן ברכה')); if (C.svc === 'shacharit') W.push(_(v.tachanunShacharit ? 'אומרים תחנון' : 'אין תחנון')); if (C.svc === 'mincha') W.push(_(v.tachanunMincha ? 'אומרים תחנון' : 'אין תחנון')); }
   if (C.svc === 'shacharit') { if (v.hallel && v.weekday) B.push(['הלל', 'shacharit', 'Rosh Chodesh/Hallel']); if (v.weekday && v.monThu && !v.roshChodesh && !v.chanukah && !v.cholHamoed && !v.fastDay && !v.purim) B.push(['קריאת התורה', 'shacharit', 'Weekday Shacharit/Reading']); if (v.roshChodesh) B.push(['קריאה לראש חודש', 'Rosh Chodesh', 'Rosh Chodesh/Torah Reading']); if (v.chanukah) B.push(['קריאה לחנוכה', 'Chanukah', 'Chanukah/Torah Reading']); }
   if (v.asaraBTevet && C.svc === 'shacharit') B.push(['סליחות', 'Fast Days', "Fast Days/Selichot for Asara B'Tevet"]); if (v.taanitEsther && C.svc === 'shacharit') B.push(['סליחות', 'Fast Days', 'Fast Days/Selichot for Taanit Esther']); if (v.tzomTammuz && C.svc === 'shacharit') B.push(['סליחות', 'Fast Days', 'Fast Days/Selichot for 17 Tamuz']);
   if (Day.vars(C.t >= C.z.noon ? C.n + 1 : C.n, 'maariv', C.il).chanukah && C.t > C.z.noon) B.push(['הדלקת נרות חנוכה', 'Chanukah', 'Chanukah/Menorah Lighting']);
   if (C.svc === 'maariv' && moish(v)) for (const [t, i] of [['גאט פון אברהם', GF], ['סדר הבדלה', 'Motzaei Shabbat /Havdala'], ['ויתן לך', VL]]) B.push([t, 'Motzaei Shabbat', i]);
-  $('today').innerHTML = `<b>${_('{0} של {1}', _(HELP[C.svc]), hebDate(Day.heb(dayOf(C.svc))))}</b><ul>${T.map(t => `<li>${t}</li>`).join('')}</ul>${B.map(b => `<button ${go(b[1], b[2])}>${_(b[0])}</button>`).join('')}`;
-  $('today').hidden = false;
+  $('today').innerHTML = `<b>${_('{0} של {1}', _(HELP[C.svc]), hebDate(Day.heb(dayOf(C.svc))))}</b>${T.length ? `<p>${T.join('<br>')}</p>` : ''}${W.length ? `<ul>${W.map(t => `<li>${t}</li>`).join('')}</ul>` : ''}${B.length ? '<div>' : ''}${B.map(b => `<button ${go(b[1], b[2])}>${_(b[0])}</button>`).join('')}${B.length ? '</div>' : ''}`;
+  $('today').style.setProperty('--at', (Object.keys(HELP).indexOf(C.svc) + .5) / 3); $('today').hidden = false;
   $('marks').innerHTML = st.marks.length ? `<h2>${_('סימניות')}</h2>` + st.marks.map((m, i) => `<div style="display:flex">${link(esc(lab(m)), '', `data-mk="${i}"`)}<button data-del="${i}" aria-label="Remove bookmark" style="width:44px;text-align:center;color:var(--soft);font-size:22px;border-bottom:1px solid var(--line)">×</button></div>`).join('') : '';
   const nx = zmanim().find(z => C.z[z[1]] > C.t);
   $('zl').innerHTML = `<span><b>${_(nx ? nx[0] : 'עלות השחר')}</b> <bdi>${hm(nx ? C.z[nx[1]] : Day.sun(C.n + 1, C.c[1], C.c[2]).alot)}</bdi>${nx ? '' : ' ' + _('מחר')}</span><i>${_('כל הזמנים')} ${st.lang === 'en' ? '›' : '‹'}</i>`;
@@ -1049,11 +1053,11 @@ const seg = (k, o) => `<div class="seg">${o.map(([v, t]) => `<button data-k="${k
 function settings() {
   const y = $('sheet').hidden ? 0 : $('sheet').scrollTop, sw = (k, on, v, n) => `<button class="sw" role="switch" data-k="${k}" data-v="${v}" aria-checked="${on}">${_(n)}<i></i></button>`;
   show(_('Settings'), `<div class="gp lg"><div class="seg">${langs()}</div></div>
-  <div class="gp"><div class="fonts">${[['stam', 'Ksav Ashuris', 'Stam'], ['haimish', 'Haimish', 'Haimish'], ['yad', 'Handwriting', "'Ksav Yad'"], ['art', 'ArtScroll style', 'Hadas'], ['serif', 'Siddur font', "'Noto Serif Hebrew'"], ['sans', 'Plain', "'Noto Sans Hebrew'"]].map(([v, t, f]) => `<button data-k="font" data-v="${v}" aria-pressed="${st.font === v}"><span style="font-family:${f}">שָׁלוֹם רָב</span>${_(t)}</button>`).join('')}</div><div class="siz"><button data-fs="-2" aria-label="Smaller">א</button><input id="fsr" type="range" min="16" max="46" step="2" value="${st.fs}" aria-label="${_('Text size')}"><button data-fs="2" aria-label="Larger">א</button></div></div>
+  <div class="gp"><div class="pv ${st.font}" id="pv" style="--fs:${st.fs}px"><p>מה טובו</p><p><b>מַה</b> טֹּבוּ אֹהָלֶיךָ יַעֲקֹב, מִשְׁכְּנֹתֶיךָ יִשְׂרָאֵל: וַאֲנִי בְּרֹב חַסְדְּךָ אָבוֹא בֵיתֶךָ, אֶשְׁתַּחֲוֶה אֶל הֵיכַל קָדְשְׁךָ בְּיִרְאָתֶךָ:</p></div><div class="fonts">${[['stam', 'Ksav Ashuris', 'Stam'], ['haimish', 'Haimish', 'Haimish'], ['yad', 'Handwriting', "'Ksav Yad'"], ['art', 'ArtScroll style', 'Hadas'], ['serif', 'Siddur font', "'Noto Serif Hebrew'"], ['sans', 'Plain', "'Noto Sans Hebrew'"]].map(([v, t, f]) => `<button data-k="font" data-v="${v}" aria-pressed="${st.font === v}"><span style="font-family:${f}">שָׁלוֹם רָב</span>${_(t)}</button>`).join('')}</div><div class="siz"><button data-fs="-2" aria-label="Smaller">א</button><input id="fsr" type="range" min="16" max="46" step="2" value="${st.fs}" aria-label="${_('Text size')}"><button data-fs="2" aria-label="Larger">א</button></div></div>
   <div class="gp"><div class="set"><span>${_('Layout')}</span>${seg('layout', [['auto', 'Auto'], ['pages', 'Pages'], ['scroll', 'Scroll']])}</div><div class="set"><span>${_('Colors')}</span>${seg('look', [['auto', 'Auto'], ['light', 'Day'], ['dark', 'Night']])}</div></div>
   <div class="gp">${sw('all', !st.all, !st.all, 'Only what is said today')}${sw('notes', !!st.notes, !st.notes, 'Halacha notes')}<div class="set"><label for="cty">${_('City')}</label><select id="cty">${CITY.map((c, i) => `<option value="${i}" ${i === st.city ? 'selected' : ''}>${_(c[0])}</option>`).join('')}</select></div></div>
   <details style="color:var(--soft);font-size:14px;padding:0 4px"><summary style="min-height:44px;line-height:44px">${_('About this siddur')}</summary><p>${_('Auto layout: two pages when the phone is open, one column when it is closed. In pages, swipe or tap the edge to turn.')}</p><p>${_('Additions and zmanim are calculated, and minhagim differ. Check a printed siddur or luach when in doubt.')}</p><p dir="ltr" style="text-align:left">Text: Siddur Sefard, Torat Emet (public domain) and the Metsudah siddur, 1981 (CC BY), through <a href="https://www.sefaria.org" style="color:var(--rub)">Sefaria</a>. Day markings adapted from the <a href="https://github.com/Nt-f/amud" style="color:var(--rub)">Amud</a> project (GPL-3.0). Vowels unchanged; cantillation marks removed. Tehillim: Miqra according to the Masorah (CC BY-SA), through Sefaria, shown as it is read and without cantillation marks. Fonts: Siddur Stam, adapted from Sofer Stam Ashkenaz with letters by Yoram Gnat (GPL with font exception), Hadassah from Culmus and Sofer (GPL with font exception), Handwriting, drawn for this siddur, Haimish, adapted from Vilna Sofer (Culmus and Sofer) with a new curled lamed (GPL with font exception), Noto Hebrew (OFL).</p></details>`, 'en');
-  $('sheet').scrollTop = y; $('fsr').onchange = e => { st.fs = +e.target.value; save(); redo(); };
+  $('sheet').scrollTop = y; $('fsr').oninput = e => $('pv').style.setProperty('--fs', e.target.value + 'px'); $('fsr').onchange = e => { st.fs = +e.target.value; save(); redo(); };
   $('cty').onchange = e => { st.city = +e.target.value; save(); redo(); };
 }
 const look = () => { document.documentElement.style.colorScheme = st.look === 'auto' ? '' : st.look; };
