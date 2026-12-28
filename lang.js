@@ -202,6 +202,27 @@ Today only||נאר היינט|רק של היום
 Everything||אלעס|הכל
 Only what is said today||נאר וואס מען זאגט היינט|רק מה שאומרים היום
 About this siddur||איבער דעם סידור|אודות הסידור
+Deeper tefillos||טיפערע תפילות|תפילות נוספות על דרך הסוד
+Kabbalah, kavanos and personal, in Shacharis||קבלה, כוונות און פערזענליך, ביי שחרית|קבלה, כוונות ותפילות אישיות, בשחרית
+כוונות|Kavanos
+תפלה לתשובה|Tefillah for teshuvah
+תפלה על הפרנסה|Tefillah for parnassah
+תפלה לקיבוץ ניצוצות הקדושה|Tefillah to gather the nitzotzos
+צלותא דאמוראי|Tefillos of the Amoraim
+תפלה על עצירת גשמים בארץ ישראל|Tefillah for rain in Eretz Yisroel
+תפלה לכוונת אמן|Tefillah for Kavanas Amen
+לשם יחוד לברכת התורה|L'shem Yichud for Birchas HaTorah
+אל אלהי הרוחות|Keil Elokei Haruchos
+והנני מכון, קודם עטיפת הטלית|V'hineni Mechaven, before the tallis
+לא יתיצב איש בפניכם|Lo Yisyatzev Ish Bifneichem
+הליכה לבית הכנסת|Walking to Shul
+כניסה לבית הכנסת|Entering Shul
+תפלות משערי ציון|Tefillos from Shaarei Tzion
+קודם נתינת הצדקה|Before giving tzedakah
+תפלות לטהרת המחשבה|Tefillos for pure thoughts
+מסירת מודעה נגד היצר|Mesiras Modaah
+כוונת המרכבה|Kavanas HaMerkava
+תפלה מבעל אור לשמים|Tefillah of the Ohr Lashamayim
 Halacha notes||הלכות|הערות הלכה
 Hide||באהאלטן|הסתר
 City||שטאט|עיר

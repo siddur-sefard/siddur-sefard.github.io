@@ -125,6 +125,9 @@ h2{font:700 19px/1.2 "Noto Serif Hebrew",serif;color:var(--rub);margin:0 0 6px}
 #flow.sans,.pv.sans{font-family:"Noto Sans Hebrew",sans-serif}
 /* set like the printed siddur: even black letters, open words, second line set in, last line centered */
 #flow.stam,.pv.stam{font-family:Stam,"Noto Serif Hebrew",serif;font-size:calc(var(--fs)*1.1);line-height:1.56;word-spacing:.14em;-webkit-text-stroke:.012em currentColor}
+.mk,.mkm b{font-family:"Noto Serif Hebrew",serif;font-weight:700;white-space:nowrap;letter-spacing:0;color:var(--ink)}.mk{font-size:1.12em}.i .mk{font-size:1.25em}
+#text .s:has(.mkm)::before{display:none}.s:has(.mkm){padding-inline:0!important;margin-inline:0!important;text-indent:0!important;text-align:center;text-align-last:center}.mkm{display:block;container-type:inline-size;break-inside:avoid;text-indent:0;margin:.3em 0}.mkg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1em .4em;align-items:center;border:3px double var(--rub);border-radius:14px;padding:.9em .5em;font-size:min(20px,4.4cqw);line-height:1.5;text-align:center;text-align-last:center}
+.mkm i{display:block;font:400 .82em/1.35 "Noto Sans Hebrew",sans-serif;color:var(--soft)}.mkm b{display:block;font-size:1.05em;line-height:1.75}.mkm .r>b:only-of-type,.mkm .l>b:only-of-type,.mkm .m>b:only-of-type{font-size:1.15em}.mkm b.sh{font-size:1.75em!important;line-height:1.6}.two b.sh{font-size:1.45em!important}.mkm .w{grid-column:1/-1}#flow.paged .mkg{font-size:max(11px,min(20px,4.4cqw,(100dvh - 150px)/45))}.two{display:flex;justify-content:center;gap:1.1em}.up{display:flex;align-items:center}.up>*{writing-mode:vertical-rl;transform:rotate(180deg);line-height:1.3!important}
 .yh{font-size:.52em;line-height:0;position:relative;top:-.14em;margin-left:.25em;-webkit-text-stroke:.012em currentColor;font-weight:400}
 .stam .i,.stam .n,.stam .off,.stam .men,.stam .warn,.stam .done{-webkit-text-stroke:0;word-spacing:normal}
 #text .s:not(.i):not(.n):not(.h):not(.bl){text-align:justify;text-align-last:center}
@@ -222,7 +225,7 @@ h2{font:700 19px/1.2 "Noto Serif Hebrew",serif;color:var(--rub);margin:0 0 6px}
 #sheet{position:absolute;z-index:6;bottom:0;inset-inline:0;max-height:86%;overflow-y:auto;background:var(--bg);border-radius:18px 18px 0 0;padding:8px calc(env(safe-area-inset-right) + 20px) calc(env(safe-area-inset-bottom) + 20px) calc(env(safe-area-inset-left) + 20px)}
 #sheet .top{position:sticky;top:-8px;background:var(--bg);display:flex;justify-content:space-between;align-items:center;min-height:52px;z-index:1}
 #sheet .top button{min-height:44px;padding:0 6px;font-weight:700;color:var(--rub)}
-#sheet h3{margin:0;font:700 20px/1.2 "Noto Serif Hebrew",serif}
+#sheet h3{-webkit-user-select:none;user-select:none;touch-action:manipulation;padding:10px 0;margin:0;font:700 20px/1.2 "Noto Serif Hebrew",serif}
 #sheet .prs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:4px 0 6px}#sheet .prs button{min-height:46px;padding:4px 12px;border-radius:9px;background:var(--card);text-align:start;font-size:17px}#sheet .prs .cur{background:var(--cover);color:#fff;font-weight:700}
 #sheet .sub{color:var(--rub);font-weight:700;font-size:14px;padding:14px 0 2px}
 #sheet .cur{color:var(--rub);font-weight:700}#sheet .five{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:0 0 10px;margin-top:-4px;border-bottom:1px solid var(--line)}#sheet.en .five{grid-template-columns:repeat(5,auto)}#sheet.en .five button{font-size:12.5px!important}#sheet .five button{min-height:44px;border-radius:9px;background:var(--card);font-size:14px;text-align:center;padding:0 2px}#sheet .five~.sub{padding-top:14px}#sheet .item:has(+.five){border:0}.mt{display:block;font:400 .55em/1.4 "Noto Sans Hebrew",sans-serif;color:var(--soft)}
@@ -234,7 +237,7 @@ h2{font:700 19px/1.2 "Noto Serif Hebrew",serif;color:var(--rub);margin:0 0 6px}
 .gp .fonts{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:12px 0;margin-inline:-6px}.gp .fonts button{background:none;border:2px solid transparent;min-height:76px;padding:4px 2px 8px;color:var(--soft);font-size:12.5px}.gp .fonts button span{color:var(--ink);font-size:25px;line-height:1.75}.gp .fonts button[aria-pressed=true]{background:var(--bg);border-color:var(--rub);color:var(--rub);font-weight:700}.gp .fonts button[aria-pressed=true] span{font-weight:400}
 .pv{--fs:22px;height:172px;overflow:hidden;margin:12px -6px 0;padding:10px 14px 0;border-radius:12px;background:var(--bg);font-family:"Noto Serif Hebrew",serif;font-size:var(--fs);line-height:1.62;direction:rtl;text-align:justify;text-align-last:center;-webkit-mask:linear-gradient(#000 80%,#0000);mask:linear-gradient(#000 80%,#0000)}.pv p{margin:0}.pv p:first-child{color:var(--rub);font-weight:700;font-size:1.12em;line-height:1.5}
 .siz{display:flex;align-items:center;gap:6px;min-height:58px}.siz button{flex:none;width:44px;min-height:44px;text-align:center;font:700 17px/1 "Noto Serif Hebrew",serif}.siz button:last-child{font-size:30px}.siz input{flex:1;min-width:0;height:44px;margin:0;accent-color:var(--rub)}
-.sw{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;min-height:54px;border-bottom:1px solid var(--line);text-align:start}.sw:last-child{border:0}.sw i{flex:none;width:50px;height:30px;border-radius:15px;background:light-dark(#d5c8cd,#4a3440);position:relative;transition:background .15s}.sw i:after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:inset-inline-start .15s}.sw[aria-checked=true] i{background:light-dark(#96204f,#c04a79)}.sw[aria-checked=true] i:after{inset-inline-start:23px}
+.sw{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;min-height:54px;border-bottom:1px solid var(--line);text-align:start}.sw:last-child{border:0}.sw small{display:block;font-size:13px;line-height:1.35;color:var(--soft)}.sw:has(small){padding:9px 0}.sw i{flex:none;width:50px;height:30px;border-radius:15px;background:light-dark(#d5c8cd,#4a3440);position:relative;transition:background .15s}.sw i:after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:inset-inline-start .15s}.sw[aria-checked=true] i{background:light-dark(#96204f,#c04a79)}.sw[aria-checked=true] i:after{inset-inline-start:23px}
 select{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:0;border-radius:10px;min-height:44px;padding:0 10px;max-width:210px}
 @media(min-width:640px){#sheet:not(.en){padding-left:20px}#sheet.en{padding-right:20px;width:min(calc(380px + env(safe-area-inset-left)),64%)!important}#sheet{inset-inline:0 auto;top:0;max-height:none;width:min(calc(380px + env(safe-area-inset-right)),64%);border-radius:0;padding-top:0}#sheet .top{top:0;padding-top:calc(env(safe-area-inset-top) + 6px)}}
 </style>
@@ -592,9 +595,10 @@ function find(raw) {
   const hit = r => { const x = LX[r.t] || []; if (lat) { const e = x[0] || '', w = raw.trim().toLowerCase(); return e.toLowerCase().startsWith(w) ? 3 : e.toLowerCase().includes(w) ? 2 : s.length > 1 && (' ' + sound(e)).includes(' ' + s) ? 1 : 0; } return q.length > 1 && (bare(r.t).includes(q) || bare(x[1] || '').includes(q)) ? (bare(r.t).trim() === q ? 3 : 1) : 0; };
   for (const g of new Set(order.map(r => r.g))) { const n = HELP[{ 'Weekday Shacharit': 'shacharit', 'Weekday Mincha': 'mincha', 'Weekday Maariv': 'maariv' }[g]] || NAMES[g]; const w = n && hit({ t: n }); if (w) A.push([w + 1, link(esc(_(n)), '', HELP[{ 'Weekday Shacharit': 'shacharit', 'Weekday Mincha': 'mincha', 'Weekday Maariv': 'maariv' }[g]] ? go({ 'Weekday Shacharit': 'shacharit', 'Weekday Mincha': 'mincha', 'Weekday Maariv': 'maariv' }[g]) : `data-g="${esc(g)}"`)]); }
   for (const r of order) {
+    if (r.deep && !st.deep) continue;
     const b = { 'Weekday Shacharit': 'shacharit', 'Weekday Mincha': 'mincha', 'Weekday Maariv': 'maariv', After: 'shacharit' }[r.g] || r.g, w = hit(r);
     if (w) A.push([w, link(esc(_(r.t)), esc(gname(b)), go(b, r.id))]);
-    if (!lat && q.length > 1 && B.length < 30) { r.x ||= r.s.map(s => bare(s.map(p => typeof p === 'string' ? '' : p[1]).join(''))); const i = at(r); if (i >= 0) { const x = r.x[i], k = Math.max(0, x.indexOf(q)); B.push(link('…' + esc(x.slice(Math.max(0, k - 18), k + q.length + 30)) + '…', esc(gname(b) + ' · ' + _(r.t)), go(b, r.id, i))); } }
+    if (!lat && q.length > 1 && B.length < 30) { r.x ||= r.s.map(s => s.includes(st.deep ? 'x' : 'd') ? '' : bare(s.map(p => typeof p === 'string' ? '' : p[1]).join(''))); const i = at(r); if (i >= 0) { const x = r.x[i], k = Math.max(0, x.indexOf(q)); B.push(link('…' + esc(x.slice(Math.max(0, k - 18), k + q.length + 30)) + '…', esc(gname(b) + ' · ' + _(r.t)), go(b, r.id, i))); } }
   }
   if (!lat && q.length > 1) for (const r of TR) { if (B.length > 50) break; r.x ||= r.s.map(s => bare(s[0][1].replace(/^<b.*?<\/b> /, ''))); const i = at(r); if (i >= 0) { const x = r.x[i], k = Math.max(0, x.indexOf(q)); B.push(link('…' + esc(x.slice(Math.max(0, k - 18), k + q.length + 30)) + '…', _('תהילים') + ' · ' + pname(r.u), go('T:' + r.ch, r.id, i))); } }
   return top.concat(A.sort((a, b) => b[0] - a[0]).slice(0, 24).map(x => x[1]), B).join('') || `<p>${_('לא נמצא. נסה מילה אחרת.')}</p>`;
@@ -684,7 +688,7 @@ const men = (l, i) => { const k = MENORAH.indexOf('</svg>') + 6, id = 'm' + menN
 const SHEM = /(י[\u0591-\u05c7]*ה[\u0591-\u05c7]*ו(?![\u0591-\u05c7]*\u05b4)[\u0591-\u05c7]*)ה(?![\u0591-\u05bd\u05bf\u05c1-\u05c7א-ת])/;
 function shem(root) {
   if (st.font !== 'stam') return;
-  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), N = []; while (w.nextNode()) if (SHEM.test(w.currentNode.data) && !w.currentNode.parentElement.closest('.i,.n,.lt,.off,.men,.warn,button')) N.push(w.currentNode);
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), N = []; while (w.nextNode()) if (SHEM.test(w.currentNode.data) && !w.currentNode.parentElement.closest('.i,.n,.lt,.off,.men,.warn,.mk,.mkm,button')) N.push(w.currentNode);
   for (let t of N) for (let m; (m = SHEM.exec(t.data));) {
     const at = m.index + m[0].length, rest = t.splitText(at), y = document.createElement('span');
     t.data = t.data.slice(0, at - 1) + '\ue000\u00a0'; y.className = 'yh'; y.textContent = 'יאהדונהי'; t.after(y); t = rest;
@@ -736,7 +740,7 @@ function draw(b) {
   // only daily prayers are matched to today; Shabbos and Yom Tov sections always show everything
   const daily = HELP[b] || SHAB[b] || isP(b) || ['Upon Arising', 'Bedtime Shema', 'Birchat HaMazon', 'Mealtime Blessings', 'Rosh Chodesh', 'Additional Prayers'].includes(b);
   const sb = SHAB[b], base = HELP[b] ? b : sb || 'none', bday = sb ? shabDay(b) : dayOf(base), v0 = Day.vars(bday, base, C.il), holy = HELP[b] && !v0.weekday;
-  const smart = daily && !st.all && !holy && !(sb && v0.yomTov), L = leaves(b, v0), VS = {};
+  const smart = daily && !st.all && !holy && !(sb && v0.yomTov), L = leaves(b, v0).filter(r => st.deep || !r.deep), VS = {};
   const noT = smart && st.noT === dayOf(base) + b;
   const vars = r => { if (sb) return v0; const s = r.v === 'musaf' ? 'musaf' : r.g === 'Rosh Chodesh' && !HELP[b] ? 'shacharit' : base; return VS[s] ||= { ...Day.vars(dayOf(s), s, C.il), ...(noT ? { tachanunShacharit: false, tachanunMincha: false } : {}) }; };
   let n = 0; const all = [];
@@ -764,6 +768,7 @@ function draw(b) {
     const onO = new Set(r.s.filter(s => oOf(s) && s.some(p => typeof p !== 'string' && p[1].trim() && Day.test(p[2], v) !== false)).map(oOf));
     r.s.forEach((s, i) => {
       const K = s.filter(x => typeof x === 'string'), P = s.filter(x => typeof x !== 'string'), join = K.includes('J'), f = (K.find(x => x.startsWith('f:')) || '').slice(2);
+      if (K.includes(st.deep ? 'x' : 'd')) return; // the deeper tefillos, only for those who ask for them in the settings
       if (f !== fold) { fl(); fold = f; }
       const out0 = x => { if (fold) inner += x; else body += x; };
       const state = P.map(p => p[1].trim() ? Day.test(p[2], v) : null), real = state.filter(x => x !== null);
@@ -807,7 +812,7 @@ function draw(b) {
       if (r.u === teAt) body = line(_('יהי רצון לפני תהילים'), pBefore()) + body;
       const e = ENDS.indexOf(r.u), P = e < 0 && portion(); if (e >= 0) body += line(_('סיום ספר {0}: מי יתן מציון, יהי רצון', _(ORD[e])), pAfter(e)); else if (P && P.L.at(-1) === r.u) body += line(_('אחרי תהילים: מי יתן מציון, יהי רצון'), pAfter());
     }
-    if (leafOn && r.fold && (HELP[b] || b === 'Blessings' || isP(b))) out += `<button class="off ex" data-x="${n}">＋ ${esc(_(r.fold))}</button><div data-y="${n++}" hidden>${title + body}</div>`;
+    if (leafOn && r.fold && (HELP[b] || b === 'Blessings' || isP(b) || r.deep)) out += `<button class="off ex" data-x="${n}">＋ ${esc(_(r.fold))}</button><div data-y="${n++}" hidden>${title + body}</div>`;
     else if (leafOn) out += title + body;
     else if (/^il /.test(r.w) || /After Aliyah$|Kaddish before Musaf$/.test(r.id)) { r.on = false; return; } // only in Eretz Yisroel, or only when there is Musaf
     else out += offRow(title + body, r.t);
@@ -1050,19 +1055,26 @@ function jump() {
 }
 const langs = () => LANGS.map(([v, t]) => `<button data-k="lang" data-v="${v}" aria-pressed="${lg() === v}">${t}</button>`).join('');
 const seg = (k, o) => `<div class="seg">${o.map(([v, t]) => `<button data-k="${k}" data-v="${v}" aria-pressed="${String(st[k]) === String(v)}">${_(t)}</button>`).join('')}</div>`;
+// the deeper tefillos are not for everyone: five taps on the title of the settings bring out the switch, and it stays only while it is on
+let deepOn = false, taps = 0, tapT = 0;
+$('sheet').addEventListener('pointerdown', e => { // counted when the finger comes down, anywhere on the top line: a click can get lost on the iPhone
+  if (!$('fsr') || !e.target.closest('.top') || e.target.closest('button')) return;
+  taps = e.timeStamp - tapT < 2500 ? taps + 1 : 1; tapT = e.timeStamp;
+  if (taps === 5) { taps = 0; deepOn = true; settings(); $('sheet').querySelector('[data-k=deep]').scrollIntoView({ block: 'center' }); }
+});
 function settings() {
-  const y = $('sheet').hidden ? 0 : $('sheet').scrollTop, sw = (k, on, v, n) => `<button class="sw" role="switch" data-k="${k}" data-v="${v}" aria-checked="${on}">${_(n)}<i></i></button>`;
+  const y = $('sheet').hidden ? 0 : $('sheet').scrollTop, sw = (k, on, v, n, s) => `<button class="sw" role="switch" data-k="${k}" data-v="${v}" aria-checked="${on}"><span>${_(n)}${s ? `<small>${_(s)}</small>` : ''}</span><i></i></button>`;
   show(_('Settings'), `<div class="gp lg"><div class="seg">${langs()}</div></div>
   <div class="gp"><div class="pv ${st.font}" id="pv" style="--fs:${st.fs}px"><p>מה טובו</p><p><b>מַה</b> טֹּבוּ אֹהָלֶיךָ יַעֲקֹב, מִשְׁכְּנֹתֶיךָ יִשְׂרָאֵל: וַאֲנִי בְּרֹב חַסְדְּךָ אָבוֹא בֵיתֶךָ, אֶשְׁתַּחֲוֶה אֶל הֵיכַל קָדְשְׁךָ בְּיִרְאָתֶךָ:</p></div><div class="fonts">${[['stam', 'Ksav Ashuris', 'Stam'], ['haimish', 'Haimish', 'Haimish'], ['yad', 'Handwriting', "'Ksav Yad'"], ['art', 'ArtScroll style', 'Hadas'], ['serif', 'Siddur font', "'Noto Serif Hebrew'"], ['sans', 'Plain', "'Noto Sans Hebrew'"]].map(([v, t, f]) => `<button data-k="font" data-v="${v}" aria-pressed="${st.font === v}"><span style="font-family:${f}">שָׁלוֹם רָב</span>${_(t)}</button>`).join('')}</div><div class="siz"><button data-fs="-2" aria-label="Smaller">א</button><input id="fsr" type="range" min="16" max="46" step="2" value="${st.fs}" aria-label="${_('Text size')}"><button data-fs="2" aria-label="Larger">א</button></div></div>
   <div class="gp"><div class="set"><span>${_('Layout')}</span>${seg('layout', [['auto', 'Auto'], ['pages', 'Pages'], ['scroll', 'Scroll']])}</div><div class="set"><span>${_('Colors')}</span>${seg('look', [['auto', 'Auto'], ['light', 'Day'], ['dark', 'Night']])}</div></div>
-  <div class="gp">${sw('all', !st.all, !st.all, 'Only what is said today')}${sw('notes', !!st.notes, !st.notes, 'Halacha notes')}<div class="set"><label for="cty">${_('City')}</label><select id="cty">${CITY.map((c, i) => `<option value="${i}" ${i === st.city ? 'selected' : ''}>${_(c[0])}</option>`).join('')}</select></div></div>
-  <details style="color:var(--soft);font-size:14px;padding:0 4px"><summary style="min-height:44px;line-height:44px">${_('About this siddur')}</summary><p>${_('Auto layout: two pages when the phone is open, one column when it is closed. In pages, swipe or tap the edge to turn.')}</p><p>${_('Additions and zmanim are calculated, and minhagim differ. Check a printed siddur or luach when in doubt.')}</p><p dir="ltr" style="text-align:left">Text: Siddur Sefard, Torat Emet (public domain) and the Metsudah siddur, 1981 (CC BY), through <a href="https://www.sefaria.org" style="color:var(--rub)">Sefaria</a>. Day markings adapted from the <a href="https://github.com/Nt-f/amud" style="color:var(--rub)">Amud</a> project (GPL-3.0). Vowels unchanged; cantillation marks removed. Tehillim: Miqra according to the Masorah (CC BY-SA), through Sefaria, shown as it is read and without cantillation marks. Fonts: Siddur Stam, adapted from Sofer Stam Ashkenaz with letters by Yoram Gnat (GPL with font exception), Hadassah from Culmus and Sofer (GPL with font exception), Handwriting, drawn for this siddur, Haimish, adapted from Vilna Sofer (Culmus and Sofer) with a new curled lamed (GPL with font exception), Noto Hebrew (OFL).</p></details>`, 'en');
-  $('sheet').scrollTop = y; $('fsr').oninput = e => $('pv').style.setProperty('--fs', e.target.value + 'px'); $('fsr').onchange = e => { st.fs = +e.target.value; save(); redo(); };
+  <div class="gp">${sw('all', !st.all, !st.all, 'Only what is said today')}${sw('notes', !!st.notes, !st.notes, 'Halacha notes')}${st.deep || deepOn ? sw('deep', !!st.deep, !st.deep, 'Deeper tefillos', 'Kabbalah, kavanos and personal, in Shacharis') : ''}<div class="set"><label for="cty">${_('City')}</label><select id="cty">${CITY.map((c, i) => `<option value="${i}" ${i === st.city ? 'selected' : ''}>${_(c[0])}</option>`).join('')}</select></div></div>
+  <details style="color:var(--soft);font-size:14px;padding:0 4px"><summary style="min-height:44px;line-height:44px">${_('About this siddur')} <bdi id="ver"></bdi></summary><p>${_('Auto layout: two pages when the phone is open, one column when it is closed. In pages, swipe or tap the edge to turn.')}</p><p>${_('Additions and zmanim are calculated, and minhagim differ. Check a printed siddur or luach when in doubt.')}</p><p dir="ltr" style="text-align:left">Text: Siddur Sefard, Torat Emet (public domain) and the Metsudah siddur, 1981 (CC BY), through <a href="https://www.sefaria.org" style="color:var(--rub)">Sefaria</a>. Day markings adapted from the <a href="https://github.com/Nt-f/amud" style="color:var(--rub)">Amud</a> project (GPL-3.0). Vowels unchanged; cantillation marks removed. Tehillim: Miqra according to the Masorah (CC BY-SA), through Sefaria, shown as it is read and without cantillation marks. Fonts: Siddur Stam, adapted from Sofer Stam Ashkenaz with letters by Yoram Gnat (GPL with font exception), Hadassah from Culmus and Sofer (GPL with font exception), Handwriting, drawn for this siddur, Haimish, adapted from Vilna Sofer (Culmus and Sofer) with a new curled lamed (GPL with font exception), Noto Hebrew (OFL).</p></details>`, 'en');
+  $('sheet').scrollTop = y; window.caches?.keys().then(k => { const v = k.filter(x => /^siddur-\d+$/.test(x)).map(x => +x.slice(7)); if (v.length && $('ver')) $('ver').textContent = '· ' + Math.max(...v); }).catch(() => {}); $('fsr').oninput = e => $('pv').style.setProperty('--fs', e.target.value + 'px'); $('fsr').onchange = e => { st.fs = +e.target.value; save(); redo(); };
   $('cty').onchange = e => { st.city = +e.target.value; save(); redo(); };
 }
 const look = () => { document.documentElement.style.colorScheme = st.look === 'auto' ? '' : st.look; };
 function redo() { look(); if ($('read').hidden) return home(); const p = { ...place }, id = book.L[p.l]?.id; draw(book.b); place = { ...p, l: Math.max(0, book.L.findIndex(r => r.id === id)) }; lay(); settle(); }
-$('set1').onclick = $('set2').onclick = settings; $('back').onclick = close; $('where').onclick = jump;
+$('set1').onclick = $('set2').onclick = () => { deepOn = false; settings(); }; $('back').onclick = close; $('where').onclick = jump;
 $('mark').onclick = () => { if (isT(book.b)) return ribbons(); const r = book.L[place.l], i = st.marks.findIndex(m => m.b === book.b && m.id === r.id); if (i >= 0) st.marks.splice(i, 1); else st.marks.push({ b: book.b, id: r.id, i: place.i, label: gname(book.b) + ' · ' + _(r.t) }); save(); status(); };
 document.addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) return; const d = t.dataset;
@@ -1074,13 +1086,13 @@ document.addEventListener('click', e => {
   else if (d.cal) { const y = $('sheet').scrollTop; month(+d.cal); $('sheet').scrollTop = y; }
   else if (d.mo) { const y = $('sheet').scrollTop; month(+d.mo, calN); $('sheet').scrollTop = y; }
   else if (d.j) { shut(); place = { l: +d.j, i: 0, r: 0 }; lay(); const x = el(place)?.closest('[data-y]'); if (x?.hidden) reveal(x.dataset.y); hide(true); restore(); status(); }
-  else if (d.k) { const first = !st.lang && d.k === 'lang'; st[d.k] = d.v === 'true' ? true : d.v === 'false' ? false : d.v; save(); if (d.k === 'lang') home(); redo(); if (first) shut(); else settings(); }
+  else if (d.k) { const first = !st.lang && d.k === 'lang'; st[d.k] = d.v === 'true' ? true : d.v === 'false' ? false : d.v; save(); if (d.k === 'deep') for (const r of order) delete r.x, delete r.y; if (d.k === 'lang') home(); redo(); if (first) shut(); else settings(); }
   else if (d.fs) { st.fs = Math.max(16, Math.min(46, st.fs + +d.fs)); save(); redo(); settings(); }
   else if (d.last) open(st.last.b, st.last.id, st.last.i, st.last.r);
   else if (d.mk) { const m = st.marks[d.mk]; open(m.b, m.id, m.i); }
   else if (d.del) { st.marks.splice(+d.del, 1); save(); home(); }
   else if (d.shelf) { const s = SHELF[d.shelf]; show(_(s[0]), s[1].map(g => link(esc(gname(g)), '', `data-g="${esc(g)}"`)).join('')); }
-  else if (d.g) { const L = order.filter(r => r.g === d.g); if (L.length < 2) { shut(); open(d.g); } else show(esc(gname(d.g)), L[0].k >= 0 ? parshas(L, r => go(d.g, r.id)) : L.map(r => link(esc(_(r.t)), '', go(d.g, r.id))).join('')); }
+  else if (d.g) { const L = order.filter(r => r.g === d.g && (st.deep || !r.deep)); if (L.length < 2) { shut(); open(d.g); } else show(esc(gname(d.g)), L[0].k >= 0 ? parshas(L, r => go(d.g, r.id)) : L.map(r => link(esc(_(r.t)), '', go(d.g, r.id))).join('')); }
   else if (d.b) { shut(); open(d.b, d.id, d.s); }
 });
 look(); home();
