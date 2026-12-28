@@ -97,6 +97,7 @@ h2{font:700 19px/1.2 "Noto Serif Hebrew",serif;color:var(--rub);margin:0 0 6px}
 #tcover .row{display:flex;align-items:center;gap:6px}#tcover h1{flex:1;font:700 32px/1.1 "Noto Serif Hebrew",serif;margin:0}#tcover button.ico{width:44px;height:44px;display:grid;place-items:center;flex:none}
 #tgo{display:block;width:100%;background:#fff;color:#143a54;border-radius:14px;padding:14px 18px;margin-top:12px;font:700 25px/1.2 "Noto Serif Hebrew",serif}
 #tgo small{display:block;font:400 14px/1.4 "Noto Sans Hebrew",sans-serif;color:#5d6b75;margin-top:2px}
+.seg.plan{margin:0 0 14px;padding:4px}.seg.plan button{flex:1;min-height:42px;padding:0 4px;font-size:15px;line-height:1.15}.seg.plan [aria-pressed=true]{font-weight:700}.grid.md{grid-template-columns:repeat(6,minmax(0,1fr));margin:0 0 22px}.grid.md button{height:auto;min-height:52px;line-height:1.15;padding:5px 0;font-weight:700}.grid.md small{display:block;white-space:nowrap;letter-spacing:-.02em;font:400 11px/1.3 "Noto Sans Hebrew",system-ui,sans-serif;opacity:.75}
 .ribs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:1080px;margin:-12px auto 0;padding:0 calc(env(safe-area-inset-right) + 20px) 0 calc(env(safe-area-inset-left) + 20px)}
 .rib{color:#fff;background:var(--c);min-height:92px;padding:12px 4px 26px;text-align:center;font-size:13px;line-height:1.3;clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 16px),0 100%);overflow-wrap:anywhere}
 .rib b{display:block;font:700 21px/1.2 "Noto Serif Hebrew",serif}.rib.no{background:var(--line);color:var(--soft)}
@@ -445,6 +446,13 @@ function grid() {
   const { S } = round();
   return `<div class="grid">${[...Array(150)].map((_, k) => { const u = uOf(k + 1), n = k === 118 ? S.has(u) + S.has(u + 1) : S.has(u) * 2; return `<button data-t="cap" data-c="${u}" class="${n === 2 ? 'y' : n ? 'half' : ''}${PART[te.main.u][0] === k + 1 ? ' me' : ''}" aria-label="${pname(u)}">${st.lang === 'en' ? k + 1 : letters(k + 1)}</button>`; }).join('')}</div>`;
 }
+// the days of the month: what each one says, today's marked, and the ones already finished this month filled in
+const span = L => { const a = PART[L[0]][0], b = PART[L.at(-1)][0]; return `<bdi>${G(a)}${a !== b ? '–' + G(b) : a === 119 && L.length === 1 ? (PART[L[0]][1] ? ' מ–ת' : ' א–ל') : ''}</bdi>`; };
+function mdays(d, h, m0) {
+  const S = new Set(); for (let k = m0; k <= d; k++) for (const u of te.log[k] || []) S.add(u);
+  const P = portion();
+  return `<div class="grid md">${CH.map((L, k) => `<button data-t="cap" data-c="${L[0]}" class="${L.every(u => S.has(u)) ? 'y' : ''}${k === h.d - 1 ? ' me' : ''}" aria-label="${_('{0} לחודש', G(k + 1))}">${st.lang === 'en' ? k + 1 : letters(k + 1)}<small>${span(L)}</small></button>`).join('')}</div>`;
+}
 function teh() {
   const d = today(), h = Day.heb(d), w0 = d - d % 7, m0 = d - h.d + 1, lm = m0 - Day.heb(m0 - 1).d, R = round(), g = goal(), P = g.P;
   const day = [...Array(7)].map((_, k) => sum(w0 + k, w0 + k)), top = Math.max(6, ...day);
@@ -454,8 +462,10 @@ function teh() {
     <button id="tgo" data-t="go">${g.over ? _('סיימת את של היום ✓') : _('המשך: {0}', pname(g.u))}<small>${g.over ? _('אפשר להמשיך מ{0}', pname(te.main.u)) : P ? _('תהילים של {0} · נשארו {1} מתוך {2}', P.t, g.left.length, P.L.length) : pasuk(g)}</small></button></header>
   <div class="ribs">${te.rib.map((x, k) => `<button class="rib ${x.u === undefined ? 'no' : ''}" style="--c:${INK[k]}" data-t="rib" data-n="${k}">${x.u === undefined ? '<b>＋</b>' : `<b>${G(PART[x.u][0])}</b>`}${esc(rib(x))}</button>`).join('')}</div>
   <div class="wrap"><section>
+    <div class="seg plan">${[['free', 'My own pace'], ['week', 'Days of the week'], ['month', 'Days of the month']].map(([v, t]) => `<button data-t="plan" data-v="${v}" aria-pressed="${te.plan === v}">${_(t)}</button>`).join('')}</div>
+    ${te.plan === 'month' ? mdays(d, h, m0) : ''}
     <div class="two">${PRY ? `<button data-t="pr"><b>${_('תפילות')}</b><span>${_('לפני, אחרי, ועוד')}</span></button>` : ''}<button id="nmb" data-t="name"><b>${_('שמות בקי״ט')}</b><span>${_('לפי אותיות השם')}</span></button></div>
-    ${P ? `<h2>${_('תהילים של {0}', P.t)}</h2><div class="meter"><i style="width:${doneP / P.L.length * 100}%"></i></div><p style="margin:0 0 18px;color:var(--soft);font-size:14px">${_('{0} מתוך {1}', doneP, P.L.length)}</p>` : ''}
+    ${P ? `<h2>${_('תהילים של {0}', P.t)}: ${span(P.L)}</h2><div class="meter"><i style="width:${doneP / P.L.length * 100}%"></i></div><p style="margin:0 0 18px;color:var(--soft);font-size:14px">${_('{0} מתוך {1}', doneP, P.L.length)}</p>` : ''}
     <div class="nums"><div><b>${num(sum(d, d))}</b>${_('היום')}</div><div><b>${num(sum(w0, d))}</b>${_('השבוע')}<small>${_('שבוע שעבר {0}', num(sum(w0 - 7, w0 - 1)))}</small></div><div><b>${num(sum(m0, d))}</b>${_(Day.name(h))}<small>${_(Day.name(Day.heb(m0 - 1)))} ${num(sum(lm, m0 - 1))}</small></div></div>
     <div class="week">${seven}</div></section>
   <section><h2 style="display:flex;justify-content:space-between;align-items:center;gap:10px"><span>${_('הסבב הזה: {0} מתוך 150', `<bdi>${num(R.n)}</bdi>`)}</span><button data-t="over" class="ov">↺ ${_('Start over')}</button></h2><div class="meter"><i style="width:${R.n / 1.5}%"></i></div>${R.full ? `<p style="margin:4px 0 0;font-weight:700">${R.full === 1 ? _('סיימת את כל התהילים פעם אחת') : _('סיימת את כל התהילים {0} פעמים', R.full)}</p>` : ''}${grid()}</section></div>`;
@@ -568,9 +578,9 @@ function overSheet() {
   show(_('Start over'), c('day', "Clear today's marks", 'Only what was marked today') + c('round', 'Start a new round from 0', 'Your weekly and monthly counts stay') + c('all', 'Clear everything', 'All marks and counts go back to 0. Your ribbons stay.') + `<p style="color:var(--soft);font-size:14px">${_('To undo one kapitel, open it and tap "✓ Said" at its end.')}</p>`);
 }
 function opts() {
-  const o = [['free', 'My own pace'], ['week', 'Weekly'], ['month', 'Monthly']];
+  const o = [['free', 'My own pace'], ['week', 'Days of the week'], ['month', 'Days of the month']];
   show(_('תהילים'), `<div class="set" style="flex-wrap:wrap;padding:8px 0"><span>${_('Finish the sefer')}</span><div class="seg">${o.map(([v, t]) => `<button data-t="plan" data-v="${v}" aria-pressed="${te.plan === v}">${_(t)}</button>`).join('')}</div></div>
-  <p style="color:var(--soft);font-size:14px">${_("Your own pace continues from where you stopped. Weekly and Monthly give you each day's portion. The day changes at sunset, and the week starts Sunday.")}</p>
+  <p style="color:var(--soft);font-size:14px">${_("Your own pace continues from where you stopped. Days of the week and Days of the month give you each day's portion. The day changes at sunset, and the week starts Sunday.")}</p>
   <p style="font-weight:700;margin:14px 0 0">${_('Ribbon names')}</p>${te.rib.map((x, k) => `<div class="rr"><span class="sw" style="--c:${INK[k]}"></span><input id="rn${k}" data-n="${k}" dir="auto" maxlength="18" value="${esc(rib(x))}" aria-label="Ribbon ${k + 1} name"></div>`).join('')}
   <p style="font-weight:700;margin:18px 0 4px">${_('Backup')}</p><p style="color:var(--soft);font-size:14px;margin:0">${_('Your count lives only on this phone. Copy it into a note now and then.')}</p>
   <button class="big" data-t="copy">${_('Copy backup')}</button><textarea id="paste" rows="2" style="width:100%" placeholder="${_('Paste a backup here to restore it')}" aria-label="Paste a backup"></textarea><button class="item x" data-t="load"><span>${_('Restore from the pasted backup')}</span></button>
@@ -605,7 +615,7 @@ function tap(d, b) {
     if (track === 'main') { te.main = { u: (u + 1) % 151, i: 0, r: 0 }; tsave(); }
     const P = portion(); if (round().full > before) tell(_('סיימת את כל התהילים!')); else if (P && P.L.includes(u) && P.L.every(x => saidOn(x))) tell(_('סיימת את של היום ✓'));
   }
-  else if (d.t === 'plan') { te.plan = d.v; tsave(); teh(); opts(); }
+  else if (d.t === 'plan') { const y = $('teh').scrollTop; te.plan = d.v; tsave(); teh(); $('teh').scrollTop = y; if (!$('sheet').hidden) opts(); }
   else if (d.t === 'over') overSheet();
   else if (d.t === 'wipe') {
     if (!d.sure) { b.dataset.sure = 1; b.querySelector('b').textContent = _('Tap again to confirm'); return; }
