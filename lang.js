@@ -93,7 +93,7 @@ const _ = (k, ...a) => { const x = LX[k], l = LNG, s = x && (l === 'en' ? x[0] :
 תהילים של {0} · נשארו {1} מתוך {2}|Tehillim for {0} · {1} of {2} left|תהלים פאר {0} · געבליבן {1} פון {2}
 תהילים של {0}|Tehillim for {0}|תהלים פאר {0}
 {0} מתוך {1}|{0} of {1}|{0} פון {1}
-{0} לחודש|the {0} of the month|{0} אין חודש
+{0} לחודש|day {0} of the month|{0} אין חודש
 הסבב הזה: {0} מתוך 150|This round: {0} of 150|געזאגט {0} פון 150
 סיימת את כל התהילים פעם אחת|You finished all of Tehillim once|איר האט געענדיגט גאנץ תהלים איינמאל
 סיימת את כל התהילים {0} פעמים|You finished all of Tehillim {0} times|איר האט געענדיגט גאנץ תהלים {0} מאל
@@ -166,9 +166,9 @@ To undo one kapitel, open it and tap "✓ Said" at its end.||נאר איין ק�
 נמחק ✓|Cleared ✓|אויסגעמעקט ✓
 Finish the sefer||ענדיגן גאנץ תהלים|סיום הספר
 My own pace||ווי איך וויל|בקצב שלי
-Weekly||יעדע וואך|כל שבוע
-Monthly||יעדע חודש|כל חודש
-Your own pace continues from where you stopped. Weekly and Monthly give you each day's portion. The day changes at sunset, and the week starts Sunday.||״ווי איך וויל״ גייט ווייטער פון וואו איר האלט. ״יעדע וואך״ און ״יעדע חודש״ געבן אייך וואס צו זאגן יעדן טאג. די שקיעה הייבט זיך אן א נייער טאג, און די וואך הייבט זיך אן זונטאג.|בקצב שלך ממשיכים מהמקום שעצרת. שבועי וחודשי נותנים לך את החלק של כל יום. היום מתחלף בשקיעה, והשבוע מתחיל ביום ראשון.
+Days of the week||טעג פון וואך|ימי השבוע
+Days of the month||טעג פון חודש|ימי החודש
+Your own pace continues from where you stopped. Days of the week and Days of the month give you each day's portion. The day changes at sunset, and the week starts Sunday.||״ווי איך וויל״ גייט ווייטער פון וואו איר האלט. ״טעג פון וואך״ און ״טעג פון חודש״ געבן אייך וואס צו זאגן יעדן טאג. די שקיעה הייבט זיך אן א נייער טאג, און די וואך הייבט זיך אן זונטאג.|בקצב שלך ממשיכים מהמקום שעצרת. ימי השבוע וימי החודש נותנים לך את החלק של כל יום. היום מתחלף בשקיעה, והשבוע מתחיל ביום ראשון.
 Ribbon names||נעמען פון די בוקמארקס|שמות הסימניות
 Backup||בעקאפ|גיבוי
 Your count lives only on this phone. Copy it into a note now and then.||דער חשבון איז נאר אויפן פאון. קאפיט עס פון צייט צו צייט אריין אין די נאוטס.|הספירה שמורה רק במכשיר הזה. כדאי להעתיק אותה מדי פעם לפתק.
