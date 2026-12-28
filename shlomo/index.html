@@ -80,7 +80,7 @@ h2{font:700 19px/1.2 "Noto Serif Hebrew",serif;color:var(--rub);margin:0 0 6px}
     <div id="cities"></div><div class="stripes"></div></header>
   <div class="wrap">
     <section id="sr"><div class="find"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><input id="q" type="search" autocomplete="off"><button id="qx" aria-label="Clear" hidden>✕</button></div><div id="found" hidden></div></section>
-    <section><div class="svc" id="svc"></div><div id="today" hidden></div><button id="zl"></button><button id="kl" data-b="Kiddush Levanah" data-id="Kiddush Levanah" data-s="0" hidden></button><button id="tehgo"></button><div class="quick" id="quick"></div></section>
+    <section><div class="svc" id="svc"></div><div id="today" hidden></div><button id="zl"></button><button id="kl" data-b="Kiddush Levanah" data-id="Kiddush Levanah" data-s="0" hidden></button><button id="tehgo"></button><button id="chm"></button><div class="quick" id="quick"></div></section>
     <section><div id="marks"></div><h2 id="allh"></h2><div id="toc"></div><p id="off" hidden style="color:var(--soft);font-size:13px"></p></section>
   </div>
 </main>
@@ -215,6 +215,8 @@ h2{font:700 19px/1.2 "Noto Serif Hebrew",serif;color:var(--rub);margin:0 0 6px}
 .men text{font-family:Stam;fill:var(--ink);text-anchor:middle;stroke:var(--fa);stroke-width:6;stroke-linejoin:round;paint-order:stroke}.men .w{direction:rtl;stroke:none}
 .dim{color:var(--soft)}
 .warn{background:var(--now);color:var(--nowink);border-radius:10px;padding:8px 12px;font:400 14px/1.4 "Noto Sans Hebrew",sans-serif;margin:0 0 12px}
+#chm{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;min-height:56px;padding:9px 18px;border-radius:14px;background:var(--card);margin-top:10px;text-align:start}#chm b{font:700 19px/1.3 "Noto Serif Hebrew",serif;color:var(--rub)}#chm small{display:block;font-size:14px;color:var(--soft)}#chm i{font-style:normal;color:var(--soft)}#chm:active{opacity:.45}
+.onk{display:block;font-size:.8em;line-height:1.5;color:var(--soft);margin:.15em 0 .3em}.cp{display:block;font-size:1.25em;margin-bottom:.15em}
 #eng{position:absolute;z-index:4;left:0;right:0;bottom:0;max-height:46%;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;background:var(--now);color:var(--ink);text-align:left;padding:14px calc(env(safe-area-inset-right) + 20px) calc(env(safe-area-inset-bottom) + 16px) calc(env(safe-area-inset-left) + 20px);border-radius:16px 16px 0 0;box-shadow:0 -4px 24px #0003;font:18px/1.5 Georgia,"Times New Roman",serif}#eng p{margin:0;max-width:640px}#read.book #eng{max-height:62%}
 .s.lit{background:var(--now);border-radius:6px}
 .ei{font-family:"Noto Sans Hebrew",system-ui,sans-serif;font-size:max(13px,.58em);line-height:1.35;display:inline-block;text-align:left}.s.i .ei,.s.h .ei,.s.n .ei{display:block;text-align:center;text-indent:0}.s.h .ei{font-size:max(14px,.7em)}.s.i,.s.n{text-align:center;text-align-last:center}
@@ -279,7 +281,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';'
 const bare = s => s.replace(/<rt>.*?<\/rt>/g, '').replace(/<[^>]*>/g, '').replace(/[\u0591-\u05bd\u05bf-\u05c7]/g, '').replace(/־/g, ' ').replace(/[^א-ת0-9 ]/g, '').replace(/ +/g, ' ');
 // ---- what is remembered on this phone
 const KEY = 'shlomo-siddur-1';
-const st = { lang: 'en', tz: '', eng: true, fs: 24, font: 'serif', layout: 'auto', look: 'auto', city: 0, all: false, notes: false, marks: [], last: null };
+const st = { trop: true, onk: false, ch: null, lang: 'en', tz: '', eng: true, fs: 24, font: 'serif', layout: 'auto', look: 'auto', city: 0, all: false, notes: false, marks: [], last: null };
 try { Object.assign(st, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {} LNG = st.lang || 'he';
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
 const CITY = [['Deal, NJ', 40.25, -74.00, 'America/New_York'], ['Dallas, TX', 32.91, -96.79, 'America/Chicago'], ['Brooklyn / New York', 40.70, -73.95, 'America/New_York'], ['Monroe (Kiryas Joel)', 41.34, -74.17, 'America/New_York'], ['Monsey', 41.11, -74.07, 'America/New_York'], ['Lakewood', 40.09, -74.21, 'America/New_York'], ['Montreal', 45.52, -73.60, 'America/Toronto'], ['Toronto', 43.72, -79.43, 'America/Toronto'], ['Miami', 25.79, -80.13, 'America/New_York'], ['Cleveland', 41.50, -81.54, 'America/New_York'], ['Chicago', 42.00, -87.70, 'America/Chicago'], ['Los Angeles', 34.06, -118.36, 'America/Los_Angeles'], ['London', 51.57, -0.08, 'Europe/London'], ['Manchester', 53.51, -2.26, 'Europe/London'], ['Antwerp', 51.21, 4.42, 'Europe/Brussels'], ['Vienna', 48.21, 16.38, 'Europe/Vienna'], ['Jerusalem', 31.78, 35.22, 'Asia/Jerusalem', 1], ['Bnei Brak', 32.08, 34.83, 'Asia/Jerusalem', 1], ['Tzfas / Meron', 32.97, 35.50, 'Asia/Jerusalem', 1], ['Melbourne', -37.87, 145.00, 'Australia/Melbourne']];
@@ -338,6 +340,7 @@ function home() { HERE(); cities();
   const nx = zmanim().find(z => C.z[z[1]] > C.t);
   $('zl').innerHTML = `<span><b>${_(nx ? nx[0] : 'עלות השחר')}</b> <bdi>${hm(nx ? C.z[nx[1]] : Day.sun(C.n + 1, C.c[1], C.c[2]).alot)}</bdi>${nx ? '' : ' ' + _('מחר')}</span><i>${_('כל הזמנים')} ${st.lang === 'en' ? '›' : '‹'}</i>`;
   // Kiddush Levanah, only on the nights it can be said, for those who begin after 3 days and those who wait 7
+  { const w = cWeek(), k = 'C:' + w, r = st.ch?.b === k ? st.ch : null; $('chm').dataset.b = k; $('chm').dataset.id = r ? r.id : ''; $('chm').dataset.s = r ? r.i : 0; $('chm').innerHTML = `<span><b>Parashat ${cName(w)}</b><small>${cUp(w)}</small></span><i>›</i>`; }
   const kn = C.t < C.z.alot ? C.n : C.n + 1, K = C.t < C.z.alot || C.t >= C.z.noon ? Day.levana(kn, C.c[1], C.c[2], C.il) : null, on = K && C.t < K.until && K.seven && K.seven.n <= kn;
   $('kl').hidden = !on;
   if (on) {
@@ -358,10 +361,27 @@ const lab = m => { const r = D[m.id]; return r ? gname(m.b) + ' · ' + _(r.t) : 
 const NAMES = {"Upon Arising": "Waking and morning blessings", "Weekday Shacharit": "Weekday Shaharit", "Weekday Mincha": "Weekday Minha", "Weekday Maariv": "Weekday Arvit", "The Midnight Rite": "Tikkun Hatzot", "Additions for Shacharit": "After Shaharit", "Counting of the Omer": "Counting the Omer", "Kiddush Levanah": "Birkat HaLevanah", "Bedtime Shema": "Bedtime Shema", "Torah Readings": "Weekly Torah reading", "Birchat HaMazon": "Birkat HaMazon", "Al Hamihya": "Me'en Shalosh (Al HaMihya)", "Blessings on Enjoyments": "Blessings on food and smells", "Assorted Blessings and Prayers": "Blessings for every occasion", "Selichot": "Selihot (Elul to Yom Kippur)", "Rosh Chodesh": "Rosh Hodesh", "Holidays": "Pesah, Shavuot, Sukkot, Rosh Hashanah night", "Chanukah": "Hanukkah", "Purim": "Purim", "Nissan": "Nisan", "Fast Days": "Fast days and mourning", "Shabbat Candle Lighting": "Candle lighting", "Song of Songs": "Shir HaShirim", "Kabbalat Shabbat": "Kabbalat Shabbat", "Shabbat Eve Maariv": "Arvit of Shabbat", "Shabbat Evening Meal": "Friday night meal", "Shabbat Morning Services": "Shaharit of Shabbat", "Musaf": "Musaf of Shabbat", "Shabbat Day Meal": "Shabbat day meal", "Shabbat Mincha": "Minha of Shabbat", "Third Meal": "Seudah Shelishit", "Motzaei Shabbat": "Motzei Shabbat and Havdalah", "Mishna Study for Shabbat": "Pirkei Avot and Mishnah for Shabbat"};
 const SHELF = [['Weekdays', ['Upon Arising', 'Weekday Shacharit', 'Weekday Mincha', 'Weekday Maariv', 'Bedtime Shema', 'Torah Readings', 'Counting of the Omer', 'Kiddush Levanah', 'Additions for Shacharit', 'The Midnight Rite']], ['Blessings', ['Birchat HaMazon', 'Al Hamihya', 'Blessings on Enjoyments', 'Assorted Blessings and Prayers']], ['Selihot and holidays', ['Selichot', 'Rosh Chodesh', 'Holidays', 'Chanukah', 'Purim', 'Nissan', 'Fast Days']], ['Shabbat', ['Shabbat Candle Lighting', 'Song of Songs', 'Kabbalat Shabbat', 'Shabbat Eve Maariv', 'Shabbat Evening Meal', 'Shabbat Morning Services', 'Musaf', 'Shabbat Day Meal', 'Shabbat Mincha', 'Third Meal', 'Motzaei Shabbat', 'Mishna Study for Shabbat']]];
 const isP = b => b.startsWith('P:'); // tefillos that go with Tehillim, put together on the spot
-const gname = g => isP(g) ? pTitle(g) : isN(g) ? _('פרק {0}', G(119)) + ': ' + g.slice(2) : _(isT(g) ? 'תהילים' : HELP[g] || NAMES[g] || (order.find(r => r.g === g) || { t: '' }).t);
-function toc() { $('toc').innerHTML = SHELF.map((s, i) => link(_(s[0]), '', `data-shelf="${i}"`)).join(''); }
+const gname = g => isC(g) ? 'Humash' : isP(g) ? pTitle(g) : isN(g) ? _('פרק {0}', G(119)) + ': ' + g.slice(2) : _(isT(g) ? 'תהילים' : HELP[g] || NAMES[g] || (order.find(r => r.g === g) || { t: '' }).t);
+function toc() { $('toc').innerHTML = link('Humash', '', 'data-chum="1"') + SHELF.map((s, i) => link(_(s[0]), '', `data-shelf="${i}"`)).join(''); }
 
 // ---- Tehillim: where I'm up to, what I've said, and four ribbons
+const isC = b => typeof b === 'string' && b.startsWith('C:');
+let PAR = null; const TOR = {}, BKN = ['Bereshit', 'Shemot', 'Vayikra', 'Bamidbar', 'Devarim'], ORDC = ['First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Seventh'], ORDH = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שביעי'];
+const cHeb = k => k.split('+').map(x => Day.sedra(+x)).join('־'), cName = k => k.split('+').map(x => (LX['S:' + Day.sedra(+x)] || [''])[0]).join('-');
+const cLoad = async b => { PAR ||= await get('data/parsha.json'); const n = PAR[b.slice(2)][0]; TOR[n] ||= await get(`data/torah-${n + 1}.json`); };
+const cReady = b => PAR && TOR[PAR[b.slice(2)]?.[0]];
+// the coming Shabbat's parasha; in a week of Yom Tov, the next one that is read
+const cWeek = () => { if (Day.leyn(C.heb, C.il) === 53) return '53'; for (let j = 0; j < 6; j++) { const p = Day.parsha(C.heb + 7 * j, C.il); if (/^פרשת /.test(p)) return p.slice(5).split('־').map(x => { for (let k = 0; k < 54; k++) if (Day.sedra(k) === x) return k; }).join('+'); } };
+const plainT = s => s.replace(/[\u0591-\u05af\u05bf\u05c4\u05c5]/g, '').replace(/׀/g, '').replace(/ +/g, ' '), oldF = s => s.replace(/\u05c7/g, '\u05b8').replace(/\u05ba/g, '\u05b9');
+function cBook(b) {
+  const k = b.slice(2), [n, A] = PAR[k], X = TOR[n], nice = ['serif', 'sans'].includes(st.font), tx = s => nice ? st.trop ? s : plainT(s) : oldF(plainT(s));
+  return A.map(([c1, v1, c2, v2], a) => { const s = [];
+    for (let c = c1; c <= c2; c++) for (let v = c === c1 ? v1 : 1; v <= (c === c2 ? v2 : X.h[c - 1].length); v++) s.push([`e:${BKN[n]} ${c}:${v}  ${X.e[c - 1][v - 1]}`, ['p', `<b class="v">${v === 1 || !s.length ? 'פרק ' + letters(c) + ' · ' : ''}${letters(v)}</b> ${tx(X.h[c - 1][v - 1])}${st.onk ? `<span class="onk">${nice ? X.o[c - 1][v - 1] : oldF(X.o[c - 1][v - 1])}</span>` : ''}`]]);
+    return { id: `C/${k}/${a}`, g: 'C', t: `${cName(k)}, ${ORDC[a].toLowerCase()} aliyah`, hh: `${a ? '' : `<span class="cp">פרשת ${cHeb(k).replace('־', ' ')}</span>`}${ORDH[a]}<small class="te">${a ? '' : cName(k) + ' · '}${ORDC[a]} aliyah</small>`, s, w: null, onk: !a }; });
+}
+const cGo = k => go('C:' + k, ...(st.ch?.b === 'C:' + k ? [st.ch.id, st.ch.i] : [])), cUp = k => st.ch?.b === 'C:' + k && (st.ch.i || !st.ch.id.endsWith('/0')) ? 'Up to the ' + ORDC[+st.ch.id.split('/')[2]].toLowerCase() + ' aliyah' : 'By aliyah, with English';
+function chumash() { const w = cWeek(), one = k => `<button class="${w.split('+').includes(String(k)) ? 'cur' : ''}" ${cGo(String(k))}>${cName(String(k))}</button>`;
+  show('Humash', link('This week: ' + cName(w), cUp(w), cGo(w)) + [0, 12, 23, 33, 43, 54].map((a, i, Z) => i > 4 ? '' : `<div class="sub">${BKN[i]}</div><div class="prs">${Array.from({ length: Z[i + 1] - a }, (_, j) => one(a + j)).join('')}</div>`).join('')); }
 const isT = b => typeof b === 'string' && b.startsWith('T:');
 const isN = b => typeof b === 'string' && b.startsWith('N:'); // a name said letter by letter in kapitel 119
 const TKEY = 'shlomo-tehillim-1', INK = ['#a3244b', '#1a7190', '#3b7446', '#8a5a0c'];
@@ -624,6 +644,7 @@ function find(raw) {
   if (!k0 && (lat ? raw.trim().length < 2 : q.length < 2)) return null;
   const hit = r => { const x = LX[r.t] || []; if (lat) { const e = x[0] || r.t, w = raw.trim().toLowerCase(); return e.toLowerCase().startsWith(w) ? 3 : e.toLowerCase().includes(w) ? 2 : s.length > 1 && (' ' + sound(e)).includes(' ' + s) ? 1 : 0; } return q.length > 1 && (bare(r.he || r.t).includes(q) || bare(x[1] || '').includes(q)) ? (bare(r.he || r.t).trim() === q ? 3 : 1) : 0; };
   for (const g of new Set(order.map(r => r.g))) { const n = HELP[{ 'Weekday Shacharit': 'shacharit', 'Weekday Mincha': 'mincha', 'Weekday Maariv': 'maariv' }[g]] || NAMES[g]; const w = n && hit({ t: n }); if (w) A.push([w + 1, link(esc(_(n)), '', HELP[{ 'Weekday Shacharit': 'shacharit', 'Weekday Mincha': 'mincha', 'Weekday Maariv': 'maariv' }[g]] ? go({ 'Weekday Shacharit': 'shacharit', 'Weekday Mincha': 'mincha', 'Weekday Maariv': 'maariv' }[g]) : `data-g="${esc(g)}"`)]); }
+  const hx = x => x.trim().toLowerCase().replace(/[ck]h/g, 'h').replace(/[^a-z ]/g, ''); if (lat) for (let k = 0; k < 54; k++) { const e = cName(String(k)); if (hx(e).startsWith(hx(raw)) || s.length > 1 && (' ' + sound(e)).startsWith(' ' + s)) A.push([3, link('Parashat ' + e, 'Humash', cGo(String(k)))]); }
   for (const r of order) {
     if (r.deep && !st.deep) continue;
     const b = { 'Weekday Shacharit': 'shacharit', 'Weekday Mincha': 'mincha', 'Weekday Maariv': 'maariv', After: 'shacharit' }[r.g] || r.g, w = hit(r);
@@ -689,6 +710,7 @@ function fill(L, b) {
 function leaves(b, v) {
   if (SHAB[b]) { let L = order.filter(r => r.g === b); const y = D['Holidays/Mussaf']; if (b === 'Musaf' && v.cholHamoed && y) L = L.map(r => r.id === 'Musaf/Amida' ? y : r); return fill(L, b); }
   if (isP(b)) return pBook(b);
+  if (isC(b)) return cBook(b);
   if (isN(b)) return spell(b.slice(2));
   if (isT(b)) return TR; // the whole sefer; only the part near the place is on the page
   if (!HELP[b]) return order.filter(r => r.g === b).map(r => { if (r.k >= 0) r.s = aliyos(LEYN.parsha[r.k]); return r; });
@@ -730,8 +752,8 @@ function shem(root) {
 // Scrolling always starts at the first section; pages start near the place and fetch earlier ones when turned back.
 let S = [], upto = [], lo = 0, hi = 0, notice = '', job, touching = false;
 function put(a, b, front) {
-  const d = document.createElement('div'); let t = S.slice(a, b).map(x => x[1]).join(''); if (!isT(book.b) && !isN(book.b) && !isP(book.b)) t = t.replace(/־/g, ' '); // no makaf, as in the printed siddur
-  d.innerHTML = (a === 0 ? notice : '') + t; shem(d); indent(d);
+  const d = document.createElement('div'); let t = S.slice(a, b).map(x => x[1]).join(''); if (!isT(book.b) && !isN(book.b) && !isP(book.b) && !isC(book.b)) t = t.replace(/־/g, ' '); // no makaf, as in the printed siddur
+  d.innerHTML = (a === 0 ? notice : '') + t; if (!isC(book.b)) shem(d); indent(d);
   const T = [...d.querySelectorAll(':scope > .lt')]; $('text')[front ? 'prepend' : 'append'](...d.childNodes); return T;
 }
 function build() {
@@ -1036,7 +1058,7 @@ function note() {
     if (paged) { const R = [...e.getClientRects()], k = R.findIndex(x => x.left < f.right - 40 && x.right > f.right - 60); if (R.length > 1 && k > 0) r = k / R.length + .001; }
     else { const x = e.getBoundingClientRect(); r = Math.max(0, Math.min(.98, (f.top + lead() - x.top) / x.height)); }
     place = { l: +e.dataset.l, i: +e.dataset.i, r };
-    const leaf = book.L[place.l]; if (isT(book.b)) teNote(leaf.u); else { st.last = { b: book.b, id: leaf.id, i: place.i, r, at: now(), label: gname(book.b) + ' · ' + _(leaf.t) }; save(); }
+    const leaf = book.L[place.l]; if (isT(book.b)) teNote(leaf.u); else { st.last = { b: book.b, id: leaf.id, i: place.i, r, at: now(), label: gname(book.b) + ' · ' + _(leaf.t) }; if (isC(book.b)) st.ch = { b: book.b, id: leaf.id, i: place.i }; save(); }
   }
   status();
 }
@@ -1051,6 +1073,7 @@ function status() { if (engOn() && paged && engAt !== page) engOff();
 }
 function reveal(k) { const y = flow.querySelector(`[data-y="${k}"]`), x = flow.querySelector(`[data-x="${k}"]`); if (y) { y.hidden = !y.hidden; count(); } }
 function open(b, id, i = 0, r = 0) {
+  if (isC(b) && !cReady(b)) return void cLoad(b).then(() => open(b, id, i, r), () => tell('Connect to the internet once, then try again'));
   draw(b); $('home').hidden = $('teh').hidden = true; $('read').hidden = false; $('read').classList.toggle('tt', isT(b) || isN(b) || isP(b)); $('back').setAttribute('aria-label', isT(b) || isN(b) || isP(b) ? 'Tehillim' : 'Home'); $('read').classList.remove('full'); clear();
   const l = Math.max(0, book.L.findIndex(x => x.id === id)); place = { l: id ? l : 0, i: +i || 0, r };
   if (isT(b)) { track = next; next = 'free'; run = { u: book.L[place.l].u, i: place.i, t: Date.now() }; if (track === 'main') { te.main = { u: run.u, i: place.i, r }; tsave(); } } else { track = 'free'; run = null; }
@@ -1116,7 +1139,7 @@ $('eng').addEventListener('click', engOff);
 pad.addEventListener('click', e => {
   if (moved) { moved = false; return; }
   if (e.target.closest('.done')) return;
-  if (e.target.closest('[data-nt],[data-om],[data-up]')) return;
+  if (e.target.closest('[data-nt],[data-om],[data-up],[data-onk]')) return;
   if (engOn()) { engOff(); return hide(true); }
   const t = e.target.closest('[data-x]');
   if (t?.dataset.x) return reveal(t.dataset.x);
@@ -1170,9 +1193,9 @@ function settings() {
   const y = $('sheet').hidden ? 0 : $('sheet').scrollTop, sw = (k, on, v, n, s) => `<button class="sw" role="switch" data-k="${k}" data-v="${v}" aria-checked="${on}"><span>${_(n)}${s ? `<small>${_(s)}</small>` : ''}</span><i></i></button>`;
   show(_('Settings'), `<div class="gp"><div class="pv ${st.font}" id="pv" style="--fs:${st.fs}px"><p>מה טובו</p><p><b>מַה</b> טֹּבוּ אֹהָלֶיךָ יַעֲקֹב, מִשְׁכְּנֹתֶיךָ יִשְׂרָאֵל: וַאֲנִי בְּרֹב חַסְדְּךָ אָבוֹא בֵיתֶךָ, אֶשְׁתַּחֲוֶה אֶל הֵיכַל קָדְשְׁךָ בְּיִרְאָתֶךָ:</p></div><div class="fonts">${[['stam', 'Ksav Ashuris', 'Stam'], ['haimish', 'Haimish', 'Haimish'], ['yad', 'Handwriting', "'Ksav Yad'"], ['art', 'ArtScroll style', 'Hadas'], ['serif', 'Siddur font', "'Noto Serif Hebrew'"], ['sans', 'Plain', "'Noto Sans Hebrew'"]].map(([v, t, f]) => `<button data-k="font" data-v="${v}" aria-pressed="${st.font === v}"><span style="font-family:${f}">שָׁלוֹם רָב</span>${_(t)}</button>`).join('')}</div><div class="siz"><button data-fs="-2" aria-label="Smaller">א</button><input id="fsr" type="range" min="16" max="46" step="2" value="${st.fs}" aria-label="${_('Text size')}"><button data-fs="2" aria-label="Larger">א</button></div></div>
   <div class="gp"><div class="set"><span>${_('Layout')}</span>${seg('layout', [['auto', 'Auto'], ['pages', 'Pages'], ['scroll', 'Scroll']])}</div><div class="set"><span>${_('Colors')}</span>${seg('look', [['auto', 'Auto'], ['light', 'Day'], ['dark', 'Night']])}</div><div class="set pps"><span>${_('Paper')}</span><div>${[['paper', 'white', 'White'], ['paper', 'linen', 'Linen'], ['paper', 'velvet', 'Velvet'], ['paper', 'old', 'Old sefer'], ['nite', 'black', 'Black'], ['nite', 'purple', 'Blue']].filter(o => (o[0] === 'nite') === night()).map(([k, v, n]) => `<button class="pp ${v}" data-k="${k}" data-v="${v}" aria-label="${_(n)}" title="${_(n)}" aria-pressed="${(st[k] || (k === 'nite' ? 'black' : 'white')) === v}"></button>`).join('')}</div></div></div>
-  <div class="gp">${sw('eng', st.eng, !st.eng, 'Tap for English', 'Tap any paragraph to see what it means')}${sw('all', !st.all, !st.all, 'Only what is said today')}${sw('notes', !!st.notes, !st.notes, 'Halacha notes')}<div class="set"><label for="cty">${_('City')}</label><select id="cty">${CITY.map((c, i) => `<option value="${i}" ${i === st.city ? 'selected' : ''}>${_(c[0])}</option>`).join('')}</select></div></div>
+  <div class="gp">${sw('eng', st.eng, !st.eng, 'Tap for English', 'Tap any paragraph to see what it means')}${sw('onk', !!st.onk, !st.onk, 'Onkelos in the Humash', 'The Targum under each pasuk')}${sw('trop', !!st.trop, !st.trop, 'Trop in the Humash', 'Shows in the Siddur and Plain fonts')}${sw('all', !st.all, !st.all, 'Only what is said today')}${sw('notes', !!st.notes, !st.notes, 'Halacha notes')}<div class="set"><label for="cty">${_('City')}</label><select id="cty">${CITY.map((c, i) => `<option value="${i}" ${i === st.city ? 'selected' : ''}>${_(c[0])}</option>`).join('')}</select></div></div>
   <button class="item" data-note="1" style="margin:0 0 6px;padding-inline:4px"><span>The note from Levy</span></button>
-  <details style="color:var(--soft);font-size:14px;padding:0 4px"><summary style="min-height:44px;line-height:44px">${_('About this siddur')} <bdi id="ver"></bdi></summary><p>${_('Auto layout: two pages when the phone is open, one column when it is closed. In pages, swipe or tap the edge to turn.')}</p><p>${_('Additions and zmanim are calculated, and minhagim differ. Check a printed siddur or luach when in doubt.')}</p><p>Text: Siddur Edot HaMizrach, Shaliehsaboo edition (CC0), and Selihot from Torat Emet (public domain), through <a href="https://www.sefaria.org" style="color:var(--rub)">Sefaria</a>. English: Sefaria community translation (CC0) and the <a href="https://github.com/Nt-f/amud" style="color:var(--rub)">Amud</a> project (GPL-3.0), which also marked the days; Selihot translated by Rabbi Francis Nataf (CC0); Tehillim, JPS 1917 (public domain). Cantillation marks were removed, and the Name is written with its ordinary vowels where the source points it with kabbalistic ones. Hebrew Tehillim: Miqra according to the Masorah (CC BY-SA), through Sefaria. Fonts: Siddur Stam, adapted from Sofer Stam Ashkenaz with letters by Yoram Gnat (GPL with font exception), Hadassah from Culmus and Sofer (GPL with font exception), Handwriting, drawn for this siddur, Haimish, adapted from Vilna Sofer (Culmus and Sofer) with a new curled lamed (GPL with font exception), Noto Hebrew, Pinyon Script and Cormorant Garamond (OFL).</p></details>`, 'en');
+  <details style="color:var(--soft);font-size:14px;padding:0 4px"><summary style="min-height:44px;line-height:44px">${_('About this siddur')} <bdi id="ver"></bdi></summary><p>${_('Auto layout: two pages when the phone is open, one column when it is closed. In pages, swipe or tap the edge to turn.')}</p><p>${_('Additions and zmanim are calculated, and minhagim differ. Check a printed siddur or luach when in doubt.')}</p><p>Text: Siddur Edot HaMizrach, Shaliehsaboo edition (CC0), and Selihot from Torat Emet (public domain), through <a href="https://www.sefaria.org" style="color:var(--rub)">Sefaria</a>. English: Sefaria community translation (CC0) and the <a href="https://github.com/Nt-f/amud" style="color:var(--rub)">Amud</a> project (GPL-3.0), which also marked the days; Selihot translated by Rabbi Francis Nataf (CC0); Tehillim, JPS 1917 (public domain). Cantillation marks were removed, and the Name is written with its ordinary vowels where the source points it with kabbalistic ones. Hebrew Tehillim and Humash: Miqra according to the Masorah (CC BY-SA), through Sefaria; read as it is said (qere). Humash in English: Metsudah Chumash, Metsudah Publications, 2009 (CC BY). Targum Onkelos, vocalized according to the Yemenite Taj (CC BY-SA). Aliyot: Hebcal (BSD). Fonts: Siddur Stam, adapted from Sofer Stam Ashkenaz with letters by Yoram Gnat (GPL with font exception), Hadassah from Culmus and Sofer (GPL with font exception), Handwriting, drawn for this siddur, Haimish, adapted from Vilna Sofer (Culmus and Sofer) with a new curled lamed (GPL with font exception), Noto Hebrew, Pinyon Script and Cormorant Garamond (OFL).</p></details>`, 'en');
   $('sheet').scrollTop = y; window.caches?.keys().then(k => { const v = k.filter(x => /^shlomo-\d+$/.test(x)).map(x => +x.slice(7)); if (v.length && $('ver')) $('ver').textContent = '· ' + Math.max(...v); }).catch(() => {}); $('fsr').oninput = e => $('pv').style.setProperty('--fs', e.target.value + 'px'); $('fsr').onchange = e => { st.fs = +e.target.value; save(); redo(); };
   $('cty').onchange = e => { st.city = +e.target.value; save(); redo(); };
 }
@@ -1184,6 +1207,8 @@ $('mark').onclick = () => { if (isT(book.b)) return ribbons(); const r = book.L[
 document.addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) return; const d = t.dataset;
   if (d.note) hello();
+  else if (d.chum) chumash();
+  else if (d.onk) { st.onk = !st.onk; save(); redo(); }
   else if (d.city) { st.city = +d.city; save(); home(); }
   else if (d.t) tap(d, t);
   else if (d.up) above();
@@ -1218,7 +1243,7 @@ if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then
 navigator.storage?.persist?.().catch(() => {});
 const take = R => { for (const r of R) { D[r.id] = r; order.push(r); } };
 const get = f => fetch(f).then(r => { if (!r.ok) throw r.status; return r.json(); });
-Promise.all([get('data/daily.json'), get('data/leyn.json').catch(() => null)]).then(([R, Y]) => { LEYN = Y; take(R); toc(); if (!$('home').hidden) home(); $('svc').dataset.ready = 1; return get('data/tehillim.json'); }).then(P => { tload(P); tile(); return get('data/more.json'); }).then(R => { take(split(R)); get('data/tehillim-en.json').then(x => { PSE = x; }).catch(() => {}); get('data/tefilos.json').then(x => { PRY = x; if (!$('teh').hidden) teh(); }).catch(() => {}); document.body.dataset.ready = 1; })
+Promise.all([get('data/daily.json'), get('data/leyn.json').catch(() => null)]).then(([R, Y]) => { LEYN = Y; take(R); toc(); if (!$('home').hidden) home(); $('svc').dataset.ready = 1; return get('data/tehillim.json'); }).then(P => { tload(P); tile(); return get('data/more.json'); }).then(R => { take(split(R)); cLoad('C:' + (cWeek() || '0')).catch(() => {}); get('data/tehillim-en.json').then(x => { PSE = x; }).catch(() => {}); get('data/tefilos.json').then(x => { PRY = x; if (!$('teh').hidden) teh(); }).catch(() => {}); document.body.dataset.ready = 1; })
   .catch(() => { $('toc').innerHTML = `<p>${_('The text did not load. Check the connection, then open the siddur again.')}</p>`; });
 }
 </script></body></html>
