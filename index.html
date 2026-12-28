@@ -190,7 +190,7 @@ h2{font:700 19px/1.2 "Noto Serif Hebrew",serif;color:var(--rub);margin:0 0 6px}
 /* a page being turned */
 #leaf{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
 #leaf .pn{position:absolute;top:0;bottom:0;overflow:hidden;background-color:var(--bg);transform-origin:0 0;will-change:transform}
-.paged{touch-action:none!important;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#leaf .cl{background:none}#leaf .gh{position:absolute;top:0;bottom:0}#leaf .sh{position:absolute;left:0;top:0;transform-origin:0 0}
+.paged{touch-action:none!important;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#leaf .cl{background:none}#leaf .cast{position:absolute;top:0;bottom:0;transform-origin:0 0;will-change:transform}#leaf .csh{position:absolute;inset:0}#leaf .gh{position:absolute;top:0;bottom:0}#leaf .sh{position:absolute;left:0;top:0;transform-origin:0 0}
 /* the paper: old, soft and hairy, with the worn sprinkled edge of a sefer */
 :root[data-paper=linen]{--tex:url(paper/linen.webp)}:root[data-paper=velvet]{--tex:url(paper/velvet.webp)}:root[data-paper=old]{--tex:url(paper/old.webp)}
 :root[data-paper=linen]{--bg:light-dark(#f9f4e8,#000)}:root[data-paper=velvet]{--bg:light-dark(#f1e7d3,#000)}:root[data-paper=old]{--bg:light-dark(#e7d6b4,#000)}
@@ -728,7 +728,7 @@ function above() { const H = flow.scrollHeight, y = flow.scrollTop, b = lo; $('u
 // the rest follows while the first page is already being read
 function more(wait = 90) {
   clearTimeout(job); if (hi >= S.length || (isT(book.b) && hi > place.l + 12)) return;
-  job = setTimeout(() => { if ($('read').hidden) return; if (touching) return more(200); grow(); status(); more(); }, wait);
+  job = setTimeout(() => { if ($('read').hidden) return; if (touching || leaf || performance.now() - calmAt < 1100) return more(350); grow(); status(); more(); }, wait);
 }
 // sizes, as printed: B the short brachos and Shema, b the main tefillos, sm what is only for some
 const SIZE = { B: 'b2', b: 'b1', sm: 'sm', bl: 'bl', an: 'an', kh: 'kh' };
@@ -865,7 +865,7 @@ function lay() {
   flow.style.width = w + 'px'; flow.style.right = side + ($('box').getBoundingClientRect().width - 2 * side - w) / 2 + 'px'; flow.style.setProperty('--cc', two ? 2 : 1);
   flow.style.setProperty('--ph', h + 'px'); flow.style.setProperty('--p', p + 'px'); flow.style.setProperty('--cw', (two ? w / 2 - 2 * p : w - 2 * p) + 'px');
   $('fold').hidden = !two;
-  build(); upBtn(); reserve(); count(); restore(); laid = size(); more();
+  build(); upBtn(); reserve(); count(); restore(); laid = size(); more(); warm();
 }
 // how much of its page each title needs: the whole section if short, else a good part of a page
 function reserve(T = [...$('text').querySelectorAll(':scope > .lt')]) {
@@ -890,8 +890,22 @@ function restore() {
   } else { const r = top.getBoundingClientRect(); flow.scrollTop += r.top - flow.getBoundingClientRect().top + r.height * place.r - lead(); lastY = flow.scrollTop; status(); }
 }
 const pageOf = r => Math.floor((flow.getBoundingClientRect().right - (r.left + r.right) / 2 - flow.scrollLeft) / W + 1e-6);
-let leaf = null; const leafOff = () => { if (leaf) { const x = leaf; leaf = null; x.el.remove(); } };
+let leaf = null, calmAt = -1e4; const leafOff = () => { if (leaf) { const x = leaf; leaf = null; calmAt = performance.now(); $('fold').style.visibility = ''; x.back?.(); x.el.remove(); } };
+// a first turn, one point wide and unseen, a moment after the page stands still: the phone draws the paper and the letters once, and the first real turn is as smooth as the tenth
+let warmT = 0, warmed = '';
+function warm() {
+  clearTimeout(warmT); const key = () => [laid, st.font, st.fs, document.documentElement.dataset.paper].join();
+  if (!paged || calm.matches || warmed === key()) return;
+  warmT = setTimeout(async () => {
+    if ($('read').hidden || !paged) return; if (touching || leaf || !$('sheet').hidden) return warm();
+    const m = getComputedStyle(document.documentElement).getPropertyValue('--tex').match(/url\("?([^")]+)/); if (m) { const i = new Image(); i.src = m[1]; await i.decode().catch(() => {}); if (touching || leaf || $('read').hidden) return warm(); }
+    const f = flip(page + 1); if (!f?.set) return f?.drop?.(); warmed = key(); let n = 0;
+    const step = () => { if (leaf !== f) return; f.set(1 + n % 2 * .2); if (++n < 6) return requestAnimationFrame(step); f.drop(); }; requestAnimationFrame(step);
+  }, 420);
+}
 const calm = matchMedia('(prefers-reduced-motion:reduce)');
+// one page on or back, counted from the page the reader sees, even while another is still falling back
+const step1 = d => { if (leaf?.back) leafOff(); turn(page + d); };
 function turn(p, still) {
   if (!still) { const f = flip(p); if (f) f.end(true); return; }
   leafOff(); toPage(p); status();
@@ -924,9 +938,11 @@ function flip(p) {
   else { back = pane('all', back1 ? to : from, bx); const g = back.firstChild; g.style.transform = 'scaleX(-1)'; g.style.opacity = .07; } // the bare back of the page, with the print just showing through
   if (two) el.append(pane(far, from)); else if (back1) el.append(pane('all', from));
   const band = (host, css, wd) => { const s = E('sh', `width:${wd}px;height:${3 * H}px;background:linear-gradient(to right,${css})`); host.append(s); return s; };
-  const open = E('pn cl', `left:${px}px;width:${w}px`), over = E('pn cl', 'left:0;right:0');
-  const c1 = band(open, `rgba(${ink},${dark ? .75 : .42}),rgba(${ink},${dark ? .4 : .16}) 32%,transparent`, 90), c2 = band(over, `rgba(${ink},${dark ? .7 : .34}),transparent`, 46);
-  el.append(front, open, over, back);
+  const open = E('pn cl', `left:${px}px;width:${w}px`), hold0 = E('cast', `left:${bx}px;width:${w}px`), sh2 = E('csh', `box-shadow:0 0 34px 4px rgba(${ink},${dark ? .8 : .42}),0 0 7px rgba(${ink},${dark ? .6 : .25})`); hold0.append(sh2);
+  const c1 = band(open, `rgba(${ink},${dark ? .75 : .42}),rgba(${ink},${dark ? .4 : .16}) 32%,transparent`, 90);
+  const crease = () => { const c = $('fold').cloneNode(false); c.removeAttribute('style'); c.style.zIndex = 'auto'; return c; };
+  el.append(front, open); if (two) el.append(crease()); el.append(hold0, back);
+  let cr = null; if (two) { cr = E('gh', `width:${bw}px;left:${-bx}px;opacity:0`); cr.append(crease()); back.append(cr); } // the page takes on the crease only as it comes to lie down
   const roll = band(back, `rgba(${ink},${dark ? .6 : .34}),rgba(${ink},.05) 14%,rgba(255,255,255,${dark ? .1 : .5}) 30%,rgba(255,255,255,${dark ? .03 : .12}) 44%,rgba(${ink},${dark ? .3 : .13}) 66%,transparent`, 120), lip = band(back, `rgba(${ink},.22),rgba(${ink},.05) 30%,transparent`, 14);
   const put = (e, M) => { e.style.transform = `matrix(${[M.a, M.b, M.c, M.d, M.e, M.f].map(v => +v.toFixed(5)).join()})`; };
   const poly = (e, P, x0) => { e.style.clipPath = e.style.webkitClipPath = P.length > 2 ? `polygon(${P.map(q => `${(q[0] - x0).toFixed(2)}px ${q[1].toFixed(2)}px`).join()})` : 'polygon(0 0,0 0,0 0)'; };
@@ -940,21 +956,23 @@ function flip(p) {
     U = u = Math.max(0, Math.min(2 * w, u)); v = Math.max(-H * .96, Math.min(H * .96, v));
     for (let k = 0; k < 3; k++) for (const cy of [0, H]) { const r = Math.hypot(w, y0 - cy), dx = u - w, dy = y0 + v - cy, d = Math.hypot(dx, dy); if (d > r) { u = w + dx * r / d; v = cy + dy * r / d - y0; } } // paper does not stretch: the bound side stays bound
     V = v; const A = [edge, y0], Q = [edge + sg * u, y0 + v], L = Math.hypot(Q[0] - A[0], Q[1] - A[1]);
-    if (L < .6) { front.style.clipPath = front.style.webkitClipPath = 'none'; back.style.visibility = open.style.visibility = over.style.visibility = 'hidden'; return; }
-    back.style.visibility = open.style.visibility = over.style.visibility = '';
+    if (L < .6) { front.style.clipPath = front.style.webkitClipPath = 'none'; back.style.visibility = open.style.visibility = hold0.style.visibility = 'hidden'; return; }
+    back.style.visibility = open.style.visibility = hold0.style.visibility = '';
     const n = [(Q[0] - A[0]) / L, (Q[1] - A[1]) / L], m = [(A[0] + Q[0]) / 2, (A[1] + Q[1]) / 2], md = 2 * (m[0] * n[0] + m[1] * n[1]);
     const F = new DOMMatrix([1 - 2 * n[0] * n[0], -2 * n[0] * n[1], -2 * n[0] * n[1], 1 - 2 * n[1] * n[1], md * n[0], md * n[1]]); // over the crease
     const M = new DOMMatrix([1, 0, 0, 1, -bx, 0]).multiply(F).multiply(new DOMMatrix([-1, 0, 0, 1, 2 * spine, 0])).multiply(new DOMMatrix([1, 0, 0, 1, bx, 0]));
-    poly(front, half(1, m, n), px); poly(back, half(-1, m, n).map(q => [2 * spine - q[0], q[1]]), bx); put(back, M);
+    poly(front, half(1, m, n), px); poly(back, half(-1, m, n).map(q => [2 * spine - q[0], q[1]]), bx); put(back, M); put(hold0, M);
     const lay = (o, d) => new DOMMatrix([d[0], d[1], -d[1], d[0], o[0], o[1]]).multiply(new DOMMatrix([1, 0, 0, 1, 0, -1.5 * H]));
     const s = Math.min(1, u / 60) * Math.min(1, (2 * w - u) / 60 + (two ? 0 : 1)), g = [-sg * (1 - 2 * n[0] * n[0]), -sg * (-2 * n[0] * n[1])];
-    put(c1, new DOMMatrix([1, 0, 0, 1, -px, 0]).multiply(lay(m, [-n[0], -n[1]]))); put(c2, lay(Q, g));
+    put(c1, new DOMMatrix([1, 0, 0, 1, -px, 0]).multiply(lay(m, [-n[0], -n[1]])));
     const I = new DOMMatrix([1, 0, 0, 1, bx, 0]).multiply(M).multiply(new DOMMatrix([1, 0, 0, 1, -bx, 0])).inverse(), B = new DOMMatrix([1, 0, 0, 1, -bx, 0]).multiply(I);
+    { const D = 3 * (H + bw), q = (a, b) => { const z = B.transformPoint(new DOMPoint(m[0] - n[1] * a + n[0] * b, m[1] + n[0] * a + n[1] * b)); return [z.x, z.y]; }; poly(hold0, [q(-D, 0), q(D, 0), q(D, D), q(-D, D)], 0); }
+    if (cr) { const z = Math.max(0, Math.min(1, (u / (2 * w) - .72) / .26)); cr.style.opacity = z * z; }
     put(roll, B.multiply(lay(m, n))); put(lip, B.multiply(lay(Q, [-g[0], -g[1]])));
-    for (const e of [c1, c2, roll, lip]) e.style.opacity = s;
+    for (const e of [c1, sh2, roll, lip]) e.style.opacity = s;
   };
   late.forEach(f => f()); set(U, 0);
-  let run = 0; const me = leaf = { el, fwd, w,
+  let run = 0; $('fold').style.visibility = 'hidden'; const me = leaf = { el, fwd, w, back: undo, set: u => set(u, 0),
     // x, y: the finger now; x0: where it came down. Wherever the page was taken, its edge soon catches up with the finger and stays there
     drag(x, y, x0, yy) {
       run++; grip(yy); const ix = Math.max(0, (fwd ? 1 : -1) * (x - x0)), iy = tug ? Math.max(0, tug * (y - yy)) : 0, k = Math.max(0, 1 - Math.hypot(ix, iy) / (w * (two ? .6 : .45))), u = left ? x : bw - x, u0 = left ? x0 : bw - x0;
@@ -963,7 +981,7 @@ function flip(p) {
     // how far the held spot has come, in any direction
     get far() { return Math.hypot(back1 ? 2 * w - U : U, V) / (2 * w); }, tug(d) { tug = d; },
     end(ok) {
-      const r = ++run, a = U, va = V, b = (back1 ? !ok : ok) ? 2 * w : 0, far = Math.abs(b - a) / (2 * w), own = far > .97, ms = own ? 620 : 200 + 420 * far, t0 = performance.now(); if (ok) done(true);
+      const r = ++run, a = U, va = V, b = (back1 ? !ok : ok) ? 2 * w : 0, far = Math.abs(b - a) / (2 * w), own = far > .97, ms = own ? 620 : 200 + 420 * far, t0 = performance.now(); if (ok) { me.back = null; done(true); }
       if (own) y0 = H;
       const step = now => { if (leaf !== me || r !== run) return; const x = Math.max(0, Math.min(1, (now - t0) / ms)), e = own ? (x < .5 ? 2 * x * x : 1 - (2 - 2 * x) ** 2 / 2) : 1 - (1 - x) ** 2.4; set(a + (b - a) * e, own ? -Math.sin(Math.PI * e) * H * .16 : va * (1 - e)); if (x < 1) return requestAnimationFrame(step); if (!ok) done(false); leafOff(); };
       requestAnimationFrame(step);
@@ -1018,7 +1036,7 @@ function open(b, id, i = 0, r = 0) {
 }
 // if the letters were still loading, lay the page out once more when they arrive
 function settle() { if (!document.fonts || document.fonts.status === 'loaded') return; const keep = { ...place }; document.fonts.ready.then(() => { if ($('read').hidden) return; if (place.l === keep.l) place = keep; lay(); }); }
-const close = () => { const T = isT(book.b) || isN(book.b) || isP(book.b); clearTimeout(job); $('read').hidden = true; $(T ? 'teh' : 'home').hidden = false; if (T) teh(); lock?.release?.().catch(() => {}); lock = null; home(); };
+const close = () => { const T = isT(book.b) || isN(book.b) || isP(book.b); clearTimeout(job); clearTimeout(warmT); leafOff(); unstep(); $('read').hidden = true; $(T ? 'teh' : 'home').hidden = false; if (T) teh(); lock?.release?.().catch(() => {}); lock = null; home(); };
 let lock = null; const awake = async () => { try { lock = await navigator.wakeLock.request('screen'); } catch (e) {} };
 // scrolling on hides the menu; a clear scroll back, or a tap, brings it
 let lastY = 0, held = 0, sc;
@@ -1035,13 +1053,24 @@ setInterval(() => { if (!$('home').hidden && !document.activeElement?.matches('#
 
 // swipe like a Hebrew sefer: left-to-right turns forward
 let sx = 0, sy = 0, moved = false, held3 = null, vx = 0, lx = 0, lt = 0; const pad = $('box');
+let edgeAt = null, depth = 0; const DROID = /Android/.test(navigator.userAgent);
+// a few steps are laid down while the finger is on the page (Chrome skips steps a page adds by itself)
+const steps = () => { if (DROID && !$('read').hidden && navigator.userActivation?.isActive !== false) while (depth < 8) history.pushState({ d: ++depth }, ''); };
+const unstep = () => { if (depth) { const n = depth; depth = 0; history.go(-n); } };
+if (history.state?.d) history.replaceState(null, '');
+addEventListener('popstate', e => { if (!DROID || $('read').hidden) return; depth = e.state?.d || 0;
+  if (!$('sheet').hidden) return shut();
+  if (paged && edgeAt && performance.now() - edgeAt[0] < 1800) { const d = edgeAt[1]; edgeAt = null; return step1(+d); } close(); });
 let hold = 0, vy = 0, ly = 0, tugd = 0; const lift = (d, x, y) => { const R = pad.getBoundingClientRect(); held3 = flip(page + d); if (held3) held3.dir = d; return R; };
-pad.addEventListener('touchstart', e => {
-  touching = true; clearTimeout(hold); sx = lx = e.touches[0].clientX; sy = e.touches[0].clientY; lt = e.timeStamp; vx = vy = tugd = 0; ly = sy; moved = false; if (held3) { held3.drop?.(); held3 = null; } if (!paged || e.touches.length > 1) return;
+$('bar').addEventListener('click', e => { if (moved) { moved = false; e.stopPropagation(); e.preventDefault(); } }, true); // a pull that began on a button is not a press
+const HANDS = [pad, $('bar'), $('cap')], onAll = (n, f) => HANDS.forEach(h => h.addEventListener(n, f, { passive: true }));
+onAll('touchstart', e => {
+  if (leaf?.back) leafOff(); // one that is still falling back, or was only getting ready
+  touching = true; clearTimeout(hold); sx = lx = e.touches[0].clientX; sy = e.touches[0].clientY; lt = e.timeStamp; vx = vy = tugd = 0; ly = sy; moved = false; edgeAt = sx < 40 || sx > innerWidth - 40 ? [e.timeStamp, sx < innerWidth / 2 ? 1 : -1] : null; if (held3) { held3.drop?.(); held3 = null; } if (!paged || e.touches.length > 1) return;
   // hold the edge of the page and it lifts to the finger, before any movement
-  const R = pad.getBoundingClientRect(), f = (sx - R.left) / R.width; if (f < .14 || f > .86) hold = setTimeout(() => { if (moved || held3 || !touching) return; lift(f < .5 ? 1 : -1); if (held3) { moved = true; held3.held = 1; held3.peek?.(sy - R.top); } }, 190);
-}, { passive: true });
-pad.addEventListener('touchmove', e => {
+  const R = pad.getBoundingClientRect(), f = (sx - R.left) / R.width; if (pad.contains(e.target) && (f < .14 || f > .86)) hold = setTimeout(() => { if (moved || held3 || !touching) return; lift(f < .5 ? 1 : -1); if (held3) { moved = true; held3.held = 1; held3.peek?.(sy - R.top); } }, 190);
+});
+onAll('touchmove', e => {
   if (!paged || e.touches.length > 1) return; const x = e.touches[0].clientX, y = e.touches[0].clientY, dx = x - sx, dy = y - sy, R = pad.getBoundingClientRect();
   if (!moved && Math.hypot(dx, dy) > 9) clearTimeout(hold);
   if (!moved && Math.hypot(dx, dy) > 9) { // any place, any way: across, up, down or slanting
@@ -1049,8 +1078,8 @@ pad.addEventListener('touchmove', e => {
   }
   if (held3) { held3.drag(x - R.left, y - R.top, sx - R.left, sy - R.top); }
   if (e.timeStamp > lt) { vx = (x - lx) / (e.timeStamp - lt); vy = (y - ly) / (e.timeStamp - lt); } lx = x; ly = y; lt = e.timeStamp;
-}, { passive: true });
-for (const n of ['touchend', 'touchcancel']) pad.addEventListener(n, e => { touching = e.touches.length > 0; clearTimeout(hold); if (held3) { const f = held3; held3 = null; const s = vx * f.dir + vy * tugd; f.end(n === 'touchend' && (s > .3 || ((f.far ?? 1) > .3 && s > -.25))); } }, { passive: true });
+});
+for (const n of ['touchend', 'touchcancel']) onAll(n, e => { touching = e.touches.length > 0; calmAt = performance.now(); if (n === 'touchcancel' && (sx < 48 || sx > innerWidth - 48)) edgeAt = [calmAt, sx < innerWidth / 2 ? 1 : -1]; else if (n === 'touchend') { edgeAt = null; steps(); } clearTimeout(hold); if (held3) { const f = held3; held3 = null; const s = vx * f.dir + vy * tugd; f.end(n === 'touchend' && (s > .3 || ((f.far ?? 1) > .3 && s > -.25))); } });
 pad.addEventListener('click', e => {
   if (moved) { moved = false; return; }
   if (e.target.closest('.done')) return;
@@ -1058,10 +1087,10 @@ pad.addEventListener('click', e => {
   const t = e.target.closest('[data-x]');
   if (t?.dataset.x) return reveal(t.dataset.x);
   const f = pad.getBoundingClientRect(), x = (e.clientX - f.left) / f.width;
-  if (paged && x < .22) return turn(page + 1); if (paged && x > .78) return turn(page - 1);
+  if (paged && x < .22) return step1(+1); if (paged && x > .78) return step1(-1);
   if (!paged) note(); $('read').classList.toggle('full');
 });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('sheet').hidden) return shut(); if ($('read').hidden || !$('sheet').hidden || !paged) return; if (['ArrowLeft', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); turn(page + 1); } if (['ArrowRight', 'PageUp'].includes(e.key)) { e.preventDefault(); turn(page - 1); } });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('sheet').hidden) return shut(); if ($('read').hidden || !$('sheet').hidden || !paged) return; if (['ArrowLeft', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); step1(+1); } if (['ArrowRight', 'PageUp'].includes(e.key)) { e.preventDefault(); step1(-1); } });
 
 // ---- the two calendars side by side: a Hebrew month, with the English date under each day
 let calN = 0, calFirst = 0;
