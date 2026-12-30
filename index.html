@@ -455,7 +455,7 @@ function nameSheet() {
 }
 // ---- tefillos that go with Tehillim: before, after, for a choleh, parnassah, at a kever, mishnayos for a neshamah
 let PRY = null, ask = { k: '', o: '' };
-const ENDS = [41, 72, 89, 106, 150].map(uOf), ORD = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי'], ORN = ['רִאשׁוֹן', 'שֵׁנִי', 'שְׁלִישִׁי', 'רְבִיעִי', 'חֲמִישִׁי'], CHM = ['בְּרֵאשִׁית', 'שְׁמוֹת', 'וַיִּקְרָא', 'בַּמִּדְבָּר', 'דְּבָרִים'];
+const ENDS = [41, 72, 89, 106, 150].map(uOf), ORD = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי'], ORN = ['רִאשׁוֹן', 'שֵׁנִי', 'שְׁלִישִׁי', 'רְבִיעִי', 'חֲמִישִׁי'], CHM = ['בְּרֵאשִׁית', 'שְׁמוֹת', 'וַיִּקְרָא', 'בַּמִּדְבָּר', 'דְּבָרִים'];
 const FULL = [20, 6, 9, 13, 16, 17, 18, 22, 23, 28, 30, 31, 32, 33, 37, 38, 39, 41, 49, 55, 56, 69, 86, 88, 89, 90, 91, 102, 103, 104, 107, 116, 118, 142, 143, 148], SHORT = [20, 30, 121, 130, 142], KEVER = [33, 16, 17, 72, 91, 104, 130];
 const PT = { before: 'לפני תהילים', after: 'אחרי תהילים', sefer: 'אחרי ספר שלם', choleh: 'לחולה', parnasa: 'לפרנסה', kever: 'על הקבר', mish: 'משניות לעילוי נשמה' };
 const pTitle = b => { const [k, o, n] = b.slice(2).split('/'); return _(PT[k]) + (k === 'sefer' ? ': ' + _('ספר {0}', _(ORD[o])) : n ? ': ' + n : ''); };
@@ -482,7 +482,7 @@ function pBook(b) {
   else if (k === 'sefer') L = pAfter(+o);
   else if (k === 'choleh') {
     L = [...(o === 'full' ? FULL : SHORT).flatMap(pTeh), ...(n ? let119(n, 'קי״ט') : []), ...let119('קרע שטן', 'קי״ט'), ...pAfter(-1, n)];
-    const x = D['Shabbat Morning Services/Prayer for Sick']; if (x) L.push(pRow('מי שברך לחולה', x.s.map(s => { if (pHol()) return s; const a = s.findIndex(q => /הַגּוּף \($/.test(q[1])), z = s.findIndex(q => /^ הַשְׁתָּא/.test(q[1])); return a < 0 || z < 0 ? s : [...s.slice(0, a), ['p', s[a][1].replace(/ \($/, ',')], ...s.slice(z)]; }), { fold: 'מי שברך לחולה' }));
+    const x = D['Shabbat Morning Services/Prayer for Sick']; if (x) L.push(pRow('מי שברך לחולה', x.s.map(s => { if (pHol()) return s; const a = s.findIndex(q => /הַגּוּף \($/.test(q[1])), z = s.findIndex(q => /^ הַשְׁתָּא/.test(q[1])); return a < 0 || z < 0 ? s : [...s.slice(0, a), ['p', s[a][1].replace(/ \($/, ',')], ...s.slice(z)]; }), { fold: 'מי שברך לחולה' }));
   }
   else if (k === 'parnasa') { const x = D['Various Prayers & Segulot/Prayer for Livelihood']; L = [...[23, 104, 128, 145].flatMap(pTeh), ...(x ? [pRow('תפילה על הפרנסה', x.s.slice(1))] : [])]; }
   else if (k === 'kever') {
@@ -659,7 +659,7 @@ function reading(b, v) {
 // the books of Shabbos: which tefillah each one belongs to, and the Shabbos they are matched to (today, or the coming one)
 const SHAB = { 'Shabbat Candle Lighting': 'none', 'Shabbat Eve Mincha': 'mincha', 'Kabbalat Shabbat': 'maariv', 'Shabbat Eve Maariv': 'maariv', 'Shabbat Evening Meal': 'maariv', 'Shabbat Morning Services': 'shacharit', 'Musaf': 'musaf', 'Shabbat Day Meal': 'shacharit', 'Shabbat Mincha': 'mincha' };
 const shabDay = b => { const n = C.t >= C.z.tzet ? C.n + 1 : C.n, s = n + 6 - n % 7; return b === 'Shabbat Eve Mincha' ? s - 1 : s; };
-const MON = { 1: 'נִיסָן', 2: 'אִיָּר', 3: 'סִיוָן', 4: 'תַּמּוּז', 5: 'מְנַחֵם אָב', 6: 'אֱלוּל', 8: 'מַרְחֶשְׁוָן', 9: 'כִּסְלֵו', 10: 'טֵבֵת', 11: 'שְׁבָט', 12: 'אֲדָר', 13: 'אֲדָר שֵׁנִי' }, YOM = ['רִאשׁוֹן', 'שֵׁנִי', 'שְׁלִישִׁי', 'רְבִיעִי', 'חֲמִישִׁי', 'שִׁשִּׁי', 'שַׁבַּת קֹדֶשׁ'];
+const MON = { 1: 'נִיסָן', 2: 'אִיָּר', 3: 'סִיוָן', 4: 'תַּמּוּז', 5: 'מְנַחֵם אָב', 6: 'אֱלוּל', 8: 'מַרְחֶשְׁוָן', 9: 'כִּסְלֵו', 10: 'טֵבֵת', 11: 'שְׁבָט', 12: 'אֲדָר', 13: 'אֲדָר שֵׁנִי' }, YOM = ['רִאשׁוֹן', 'שֵׁנִי', 'שְׁלִישִׁי', 'רְבִיעִי', 'חֲמִישִׁי', 'שִׁשִּׁי', 'שַׁבַּת קֹדֶשׁ'];
 // month, days and molad in Birchas Hachodesh, and next week's parsha at Mincha
 function fill(L, b) {
   const s = shabDay(b), has = k => L.some(r => r.s.some(x => x.some(p => typeof p !== 'string' && p[1].includes(k)))), put = f => L = L.map(r => ({ ...r, s: r.s.flatMap(f) }));
@@ -667,7 +667,7 @@ function fill(L, b) {
   if (has('{MONTH}')) {
     const D2 = []; let m; for (let k = 1; k < 32 && !m; k++) { const h = Day.heb(s + k); if (h.d === 30 || h.d === 1) D2.push(s + k); if (h.d === 1) m = h; }
     const t = Day.molad(m.y, m.m) + 8456500, ch = Math.round(t / (1e4 / 3)), min = Math.floor(ch / 18), q = min % 1440, H = Math.floor(q / 60);
-    swap('{MONTH}', m.m === 12 && Day.leap(m.y) ? 'אֲדָר רִאשׁוֹן' : MON[m.m]); swap('{DAYS}', D2.map(n => YOM[n % 7]).join(' וּלְמָחֳרָתוֹ בְּיוֹם '));
+    swap('{MONTH}', m.m === 12 && Day.leap(m.y) ? 'אֲדָר רִאשׁוֹן' : MON[m.m]); swap('{DAYS}', D2.map(n => YOM[n % 7]).join(' וּלְמָחֳרָתוֹ בְּיוֹם '));
     swap('{MOLAD}', _('המולד: {0}, {1} ו-{2} חלקים', dayName(Math.floor(min / 1440) + 719163), `<bdi dir="ltr">${H % 12 || 12}:${String(q % 60).padStart(2, '0')} ${H < 12 ? 'AM' : 'PM'}</bdi>`, ch % 18));
   }
   if (has('{LEYN}')) { const i = LEYN ? Day.leyn(s + 1, C.il) : -1; put(x => typeof x[0] === 'string' || x[0][1] !== '{LEYN}' ? [x] : i < 0 ? [] : [[['h', PARSHA('פרשת ' + Day.sedra(i))]], ...aliyos(LEYN.parsha[i])]); }
@@ -742,8 +742,8 @@ function more(wait = 90) {
 }
 // sizes, as printed: B the short brachos and Shema, b the main tefillos, sm what is only for some
 const SIZE = { B: 'b2', b: 'b1', sm: 'sm', bl: 'bl', an: 'an', kh: 'kh' };
-const SEF = ['חֶסֶד', 'גְּבוּרָה', 'תִּפְאֶרֶת', 'נֶצַח', 'הוֹד', 'יְסוֹד', 'מַלְכוּת'];
-const SHEB = ['שֶׁבְּחֶסֶד', 'שֶׁבִּגְבוּרָה', 'שֶׁבְּתִפְאֶרֶת', 'שֶׁבְּנֶצַח', 'שֶׁבְּהוֹד', 'שֶׁבִּיסוֹד', 'שֶׁבְּמַלְכוּת'];
+const SEF = ['חֶסֶד', 'גְּבוּרָה', 'תִּפְאֶרֶת', 'נֶצַח', 'הוֹד', 'יְסוֹד', 'מַלְכוּת'];
+const SHEB = ['שֶׁבְּחֶסֶד', 'שֶׁבִּגְבוּרָה', 'שֶׁבְּתִפְאֶרֶת', 'שֶׁבְּנֶצַח', 'שֶׁבְּהוֹד', 'שֶׁבִּיסוֹד', 'שֶׁבְּמַלְכוּת'];
 // the first word of a paragraph stands a little larger
 const W1 = (r, P, K) => !K.includes('B') && !K.includes('an') && r.u === undefined && P.some(p => p[0] === 'p' && (/^\s*(<small[^>]*>[^<]*<\/small>\s*)*(<(small|big)>)*<b>/.test(p[1]) || (/^(Weekday|Upon|Maariv|After)/.test(r.id) && !r.id.endsWith('Avinu Malkeinu') && p[1].length > 90)));
 function word1(h) {
@@ -1150,7 +1150,7 @@ $('sheet').addEventListener('pointerdown', e => { // counted when the finger com
 function settings() {
   const y = $('sheet').hidden ? 0 : $('sheet').scrollTop, sw = (k, on, v, n, s) => `<button class="sw" role="switch" data-k="${k}" data-v="${v}" aria-checked="${on}"><span>${_(n)}${s ? `<small>${_(s)}</small>` : ''}</span><i></i></button>`;
   show(_('Settings'), `<div class="gp lg"><div class="seg">${langs()}</div></div>
-  <div class="gp"><div class="pv ${st.font}" id="pv" style="--fs:${st.fs}px"><p>מה טובו</p><p><b>מַה</b> טֹּבוּ אֹהָלֶיךָ יַעֲקֹב, מִשְׁכְּנֹתֶיךָ יִשְׂרָאֵל: וַאֲנִי בְּרֹב חַסְדְּךָ אָבוֹא בֵיתֶךָ, אֶשְׁתַּחֲוֶה אֶל הֵיכַל קָדְשְׁךָ בְּיִרְאָתֶךָ:</p></div><div class="fonts">${[['stam', 'Ksav Ashuris', 'Stam'], ['haimish', 'Haimish', 'Haimish'], ['yad', 'Handwriting', "'Ksav Yad'"], ['art', 'ArtScroll style', 'Hadas'], ['serif', 'Siddur font', "'Noto Serif Hebrew'"], ['sans', 'Plain', "'Noto Sans Hebrew'"]].map(([v, t, f]) => `<button data-k="font" data-v="${v}" aria-pressed="${st.font === v}"><span style="font-family:${f}">שָׁלוֹם רָב</span>${_(t)}</button>`).join('')}</div><div class="siz"><button data-fs="-2" aria-label="Smaller">א</button><input id="fsr" type="range" min="16" max="46" step="2" value="${st.fs}" aria-label="${_('Text size')}"><button data-fs="2" aria-label="Larger">א</button></div></div>
+  <div class="gp"><div class="pv ${st.font}" id="pv" style="--fs:${st.fs}px"><p>מה טובו</p><p><b>מַה</b> טֹּבוּ אֹהָלֶיךָ יַעֲקֹב, מִשְׁכְּנֹתֶיךָ יִשְׂרָאֵל: וַאֲנִי בְּרֹב חַסְדְּךָ אָבוֹא בֵיתֶךָ, אֶשְׁתַּחֲוֶה אֶל הֵיכַל קָדְשְׁךָ בְּיִרְאָתֶךָ:</p></div><div class="fonts">${[['stam', 'Ksav Ashuris', 'Stam'], ['haimish', 'Haimish', 'Haimish'], ['yad', 'Handwriting', "'Ksav Yad'"], ['art', 'ArtScroll style', 'Hadas'], ['serif', 'Siddur font', "'Noto Serif Hebrew'"], ['sans', 'Plain', "'Noto Sans Hebrew'"]].map(([v, t, f]) => `<button data-k="font" data-v="${v}" aria-pressed="${st.font === v}"><span style="font-family:${f}">שָׁלוֹם רָב</span>${_(t)}</button>`).join('')}</div><div class="siz"><button data-fs="-2" aria-label="Smaller">א</button><input id="fsr" type="range" min="16" max="46" step="2" value="${st.fs}" aria-label="${_('Text size')}"><button data-fs="2" aria-label="Larger">א</button></div></div>
   <div class="gp"><div class="set"><span>${_('Layout')}</span>${seg('layout', [['auto', 'Auto'], ['pages', 'Pages'], ['scroll', 'Scroll']])}</div><div class="set"><span>${_('Colors')}</span>${seg('look', [['auto', 'Auto'], ['light', 'Day'], ['dark', 'Night']])}</div><div class="set pps"><span>${_('Paper')}</span><div>${[['paper', 'white', 'White'], ['paper', 'linen', 'Linen'], ['paper', 'velvet', 'Velvet'], ['paper', 'old', 'Old sefer'], ['nite', 'black', 'Black'], ['nite', 'purple', 'Purple']].filter(o => (o[0] === 'nite') === night()).map(([k, v, n]) => `<button class="pp ${v}" data-k="${k}" data-v="${v}" aria-label="${_(n)}" title="${_(n)}" aria-pressed="${(st[k] || (k === 'nite' ? 'black' : 'white')) === v}"></button>`).join('')}</div></div></div>
   <div class="gp">${sw('all', !st.all, !st.all, 'Only what is said today')}${sw('notes', !!st.notes, !st.notes, 'Halacha notes')}${st.deep || deepOn ? sw('deep', !!st.deep, !st.deep, 'Deeper tefillos', 'Kabbalah, kavanos and personal, in Shacharis') : ''}<div class="set"><label for="cty">${_('City')}</label><select id="cty">${CITY.map((c, i) => `<option value="${i}" ${i === st.city ? 'selected' : ''}>${_(c[0])}</option>`).join('')}</select></div></div>
   <details style="color:var(--soft);font-size:14px;padding:0 4px"><summary style="min-height:44px;line-height:44px">${_('About this siddur')} <bdi id="ver"></bdi></summary><p>${_('Auto layout: two pages when the phone is open, one column when it is closed. In pages, swipe or tap the edge to turn.')}</p><p>${_('Additions and zmanim are calculated, and minhagim differ. Check a printed siddur or luach when in doubt.')}</p><p dir="ltr" style="text-align:left">Text: Siddur Sefard, Torat Emet (public domain) and the Metsudah siddur, 1981 (CC BY), through <a href="https://www.sefaria.org" style="color:var(--rub)">Sefaria</a>. Day markings adapted from the <a href="https://github.com/Nt-f/amud" style="color:var(--rub)">Amud</a> project (GPL-3.0). Vowels unchanged; cantillation marks removed. Tehillim: Miqra according to the Masorah (CC BY-SA), through Sefaria, shown as it is read and without cantillation marks. Fonts: Siddur Stam, adapted from Sofer Stam Ashkenaz with letters by Yoram Gnat (GPL with font exception), Hadassah from Culmus and Sofer (GPL with font exception), Handwriting, drawn for this siddur, Haimish, adapted from Vilna Sofer (Culmus and Sofer) with a new curled lamed (GPL with font exception), Noto Hebrew (OFL).</p></details>`, 'en');
