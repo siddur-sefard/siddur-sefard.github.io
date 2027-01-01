@@ -211,6 +211,7 @@ Only what is said today||נאר וואס מען זאגט היינט|רק מה ש
 About this siddur||איבער דעם סידור|אודות הסידור
 Deeper tefillos||טיפערע תפילות|תפילות נוספות על דרך הסוד
 Kabbalah, kavanos and personal, in Shacharis||קבלה, כוונות און פערזענליך, ביי שחרית|קבלה, כוונות ותפילות אישיות, בשחרית
+With Yiddish, for every day||מיט אידיש, פאר יעדן טאג|עם אידיש, לכל יום
 כוונות|Kavanos
 תפלה לתשובה|Tefillah for teshuvah
 תפלה על הפרנסה|Tefillah for parnassah

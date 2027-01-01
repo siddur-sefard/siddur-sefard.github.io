@@ -80,7 +80,7 @@ h2{font:700 19px/1.2 "Noto Serif Hebrew",serif;color:var(--rub);margin:0 0 6px}
     <div class="stripes"></div></header>
   <div class="wrap">
     <section id="sr"><div class="find"><svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg><input id="q" type="search" autocomplete="off"><button id="qx" aria-label="Clear" hidden>✕</button></div><div id="found" hidden></div></section>
-    <section><div class="svc" id="svc"></div><div id="today" hidden></div><button id="zl"></button><button id="kl" data-b="Kiddush Levanah" data-id="Kiddush Levanah" data-s="0" hidden></button><button id="tehgo"></button><div class="quick" id="quick"></div></section>
+    <section><div class="svc" id="svc"></div><div id="today" hidden></div><button id="zl"></button><button id="kl" data-b="Kiddush Levanah" data-id="Kiddush Levanah" data-s="0" hidden></button><button id="tehgo"></button><button id="chokgo" hidden></button><div class="quick" id="quick"></div></section>
     <section><div id="marks"></div><h2 id="allh"></h2><div id="toc"></div><p id="off" hidden style="color:var(--soft);font-size:13px"></p></section>
   </div>
 </main>
@@ -256,6 +256,7 @@ select{font:inherit;font-size:16px;color:var(--ink);background:var(--card);borde
 <script src="day.js"></script>
 <script src="lang.js"></script>
 <script src="menorah.js"></script>
+<script src="chok.js"></script>
 <script>
 {
 const $ = i => document.getElementById(i), H = 36e5;
@@ -295,7 +296,7 @@ function home() {
   $('allh').innerHTML = `${_('כל הסידור')} <small style="font:400 14px 'Noto Sans Hebrew',system-ui,sans-serif;color:var(--soft)">${_('נוסח ספרד')}</small>`; if (order.length) toc();
   $('hdate').textContent = hebDate(h, 1);
   $('hsub').textContent = dayName(C.heb, night) + ' · ' + PARSHA(Day.parsha(C.heb, C.il));
-  $('hen').textContent = engDate(C.n);
+  $('hen').textContent = engDate(C.n); Chok.card();
   $('svc').innerHTML = Object.entries(HELP).map(([k, t]) => `<button class="${k === C.svc ? 'on' : ''}" ${go(k)}>${_(t)}<small>${{ shacharit: _('עד {0}', hm(C.z.tefila)), mincha: `<bdi dir="ltr">${hm(C.z.minchaG)}–${hm(C.z.set)}</bdi>`, maariv: _('מ־{0}', hm(C.z.tzet)) }[k]}</small></button>`).join('');
   const L = st.last, fresh = L && C.t - L.at < 3 * H && L.at <= C.t;
   $('quick').innerHTML = (fresh ? link(_('המשך'), esc(lab(L)), 'data-last="1"') : '') + [['ברכת המזון', 'Birchat HaMazon', 'Birchat HaMazon/Birchat HaMazon'], ['קריאת שמע שעל המיטה', 'Bedtime Shema'], ['תפילת הדרך', 'Blessings', "Blessings/Traveler's Prayer"], ['ברכה אחרונה', 'Blessings', "Blessings/Me'ein Shalosh"], ['סדר ברכות', 'Blessings', "Birchat HaMazon/Blessing on Foods"]].slice(0, fresh ? 5 : 4).map(([t, b, i]) => link(_(t), '', go(b === 'Blessings' && i.startsWith('Birchat') ? 'Birchat HaMazon' : b, i))).join('');
@@ -1058,18 +1059,18 @@ let wait, seen = '';
 const turned = () => { clearTimeout(wait); seen = size() + innerWidth + innerHeight; wait = setTimeout(() => { if (size() + innerWidth + innerHeight !== seen) return turned(); if (!$('read').hidden && size() !== laid) lay(); }, 110); };
 { const o = new ResizeObserver(turned); o.observe(document.body); o.observe($('box')); } for (const e of ['resize', 'orientationchange']) addEventListener(e, () => { turned(); setTimeout(turned, 500); });
 document.fonts?.load(`20px ${{ stam: 'Stam', art: 'Hadas', haimish: 'Haimish', yad: '"Ksav Yad"', serif: '"Noto Serif Hebrew"', sans: '"Noto Sans Hebrew"' }[st.font]}`, 'א').catch(() => {});
-document.addEventListener('visibilitychange', () => { if (document.hidden) return; if ($('read').hidden) { home(); if (!$('teh').hidden) teh(); } else awake(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) return; if (Chok.on()) return; if ($('read').hidden) { home(); if (!$('teh').hidden) teh(); } else awake(); });
 setInterval(() => { if (!$('home').hidden && !document.activeElement?.matches('#q')) home(); }, 6e4);
 
 // swipe like a Hebrew sefer: left-to-right turns forward
 let sx = 0, sy = 0, moved = false, held3 = null, vx = 0, lx = 0, lt = 0; const pad = $('box');
 let edgeAt = null, depth = 0; const DROID = /Android/.test(navigator.userAgent);
 // a few steps are laid down while the finger is on the page (Chrome skips steps a page adds by itself)
-const steps = () => { if (DROID && !$('read').hidden && navigator.userActivation?.isActive !== false) while (depth < 8) history.pushState({ d: ++depth }, ''); };
+const steps = () => { if (DROID && (!$('read').hidden || Chok.on()) && navigator.userActivation?.isActive !== false) while (depth < 8) history.pushState({ d: ++depth }, ''); };
 const unstep = () => { if (depth) { const n = depth; depth = 0; history.go(-n); } };
 if (history.state?.d) history.replaceState(null, '');
-addEventListener('popstate', e => { if (!DROID || $('read').hidden) return; depth = e.state?.d || 0;
-  if (!$('sheet').hidden) return shut();
+addEventListener('popstate', e => { if (!DROID || $('read').hidden && !Chok.on()) return; depth = e.state?.d || 0;
+  if (!$('sheet').hidden) return shut(); if (Chok.on()) return Chok.shut();
   if (paged && edgeAt && performance.now() - edgeAt[0] < 1800) { const d = edgeAt[1]; edgeAt = null; return step1(+d); } close(); });
 let hold = 0, vy = 0, ly = 0, tugd = 0; const lift = (d, x, y) => { const R = pad.getBoundingClientRect(); held3 = flip(page + d); if (held3) held3.dir = d; return R; };
 $('bar').addEventListener('click', e => { if (moved) { moved = false; e.stopPropagation(); e.preventDefault(); } }, true); // a pull that began on a button is not a press
@@ -1152,14 +1153,14 @@ function settings() {
   show(_('Settings'), `<div class="gp lg"><div class="seg">${langs()}</div></div>
   <div class="gp"><div class="pv ${st.font}" id="pv" style="--fs:${st.fs}px"><p>מה טובו</p><p><b>מַה</b> טֹּבוּ אֹהָלֶיךָ יַעֲקֹב, מִשְׁכְּנֹתֶיךָ יִשְׂרָאֵל: וַאֲנִי בְּרֹב חַסְדְּךָ אָבוֹא בֵיתֶךָ, אֶשְׁתַּחֲוֶה אֶל הֵיכַל קָדְשְׁךָ בְּיִרְאָתֶךָ:</p></div><div class="fonts">${[['stam', 'Ksav Ashuris', 'Stam'], ['haimish', 'Haimish', 'Haimish'], ['yad', 'Handwriting', "'Ksav Yad'"], ['art', 'ArtScroll style', 'Hadas'], ['serif', 'Siddur font', "'Noto Serif Hebrew'"], ['sans', 'Plain', "'Noto Sans Hebrew'"]].map(([v, t, f]) => `<button data-k="font" data-v="${v}" aria-pressed="${st.font === v}"><span style="font-family:${f}">שָׁלוֹם רָב</span>${_(t)}</button>`).join('')}</div><div class="siz"><button data-fs="-2" aria-label="Smaller">א</button><input id="fsr" type="range" min="16" max="46" step="2" value="${st.fs}" aria-label="${_('Text size')}"><button data-fs="2" aria-label="Larger">א</button></div></div>
   <div class="gp"><div class="set"><span>${_('Layout')}</span>${seg('layout', [['auto', 'Auto'], ['pages', 'Pages'], ['scroll', 'Scroll']])}</div><div class="set"><span>${_('Colors')}</span>${seg('look', [['auto', 'Auto'], ['light', 'Day'], ['dark', 'Night']])}</div><div class="set pps"><span>${_('Paper')}</span><div>${[['paper', 'white', 'White'], ['paper', 'linen', 'Linen'], ['paper', 'velvet', 'Velvet'], ['paper', 'old', 'Old sefer'], ['nite', 'black', 'Black'], ['nite', 'purple', 'Purple']].filter(o => (o[0] === 'nite') === night()).map(([k, v, n]) => `<button class="pp ${v}" data-k="${k}" data-v="${v}" aria-label="${_(n)}" title="${_(n)}" aria-pressed="${(st[k] || (k === 'nite' ? 'black' : 'white')) === v}"></button>`).join('')}</div></div></div>
-  <div class="gp">${sw('all', !st.all, !st.all, 'Only what is said today')}${sw('notes', !!st.notes, !st.notes, 'Halacha notes')}${st.deep || deepOn ? sw('deep', !!st.deep, !st.deep, 'Deeper tefillos', 'Kabbalah, kavanos and personal, in Shacharis') : ''}<div class="set"><label for="cty">${_('City')}</label><select id="cty">${CITY.map((c, i) => `<option value="${i}" ${i === st.city ? 'selected' : ''}>${_(c[0])}</option>`).join('')}</select></div></div>
+  <div class="gp">${sw('all', !st.all, !st.all, 'Only what is said today')}${sw('notes', !!st.notes, !st.notes, 'Halacha notes')}${st.deep || deepOn ? sw('deep', !!st.deep, !st.deep, 'Deeper tefillos', 'Kabbalah, kavanos and personal, in Shacharis') : ''}${st.chok || deepOn ? sw('chok', !!st.chok, !st.chok, 'חק לישראל', 'With Yiddish, for every day') : ''}<div class="set"><label for="cty">${_('City')}</label><select id="cty">${CITY.map((c, i) => `<option value="${i}" ${i === st.city ? 'selected' : ''}>${_(c[0])}</option>`).join('')}</select></div></div>
   <details style="color:var(--soft);font-size:14px;padding:0 4px"><summary style="min-height:44px;line-height:44px">${_('About this siddur')} <bdi id="ver"></bdi></summary><p>${_('Auto layout: two pages when the phone is open, one column when it is closed. In pages, swipe or tap the edge to turn.')}</p><p>${_('Additions and zmanim are calculated, and minhagim differ. Check a printed siddur or luach when in doubt.')}</p><p dir="ltr" style="text-align:left">Text: Siddur Sefard, Torat Emet (public domain) and the Metsudah siddur, 1981 (CC BY), through <a href="https://www.sefaria.org" style="color:var(--rub)">Sefaria</a>. Day markings adapted from the <a href="https://github.com/Nt-f/amud" style="color:var(--rub)">Amud</a> project (GPL-3.0). Vowels unchanged; cantillation marks removed. Tehillim: Miqra according to the Masorah (CC BY-SA), through Sefaria, shown as it is read and without cantillation marks. Fonts: Siddur Stam, adapted from Sofer Stam Ashkenaz with letters by Yoram Gnat (GPL with font exception), Hadassah from Culmus and Sofer (GPL with font exception), Handwriting, drawn for this siddur, Haimish, adapted from Vilna Sofer (Culmus and Sofer) with a new curled lamed (GPL with font exception), Noto Hebrew (OFL).</p></details>`, 'en');
   $('sheet').scrollTop = y; window.caches?.keys().then(k => { const v = k.filter(x => /^siddur-\d+$/.test(x)).map(x => +x.slice(7)); if (v.length && $('ver')) $('ver').textContent = '· ' + Math.max(...v); }).catch(() => {}); $('fsr').oninput = e => $('pv').style.setProperty('--fs', e.target.value + 'px'); $('fsr').onchange = e => { st.fs = +e.target.value; save(); redo(); };
   $('cty').onchange = e => { st.city = +e.target.value; save(); redo(); };
 }
 const night = () => st.look === 'dark' || (st.look !== 'light' && matchMedia('(prefers-color-scheme:dark)').matches);
 const look = () => { document.documentElement.dataset.paper = night() ? st.nite || 'black' : st.paper || 'white'; document.documentElement.style.colorScheme = st.look === 'auto' ? '' : st.look; };
-function redo() { look(); if ($('read').hidden) return home(); const p = { ...place }, id = book.L[p.l]?.id; draw(book.b); place = { ...p, l: Math.max(0, book.L.findIndex(r => r.id === id)) }; lay(); settle(); }
+function redo() { look(); if (Chok.on()) return Chok.redraw(); if ($('read').hidden) return home(); const p = { ...place }, id = book.L[p.l]?.id; draw(book.b); place = { ...p, l: Math.max(0, book.L.findIndex(r => r.id === id)) }; lay(); settle(); }
 $('set1').onclick = $('set2').onclick = () => { deepOn = false; settings(); }; $('back').onclick = close; $('where').onclick = jump;
 $('mark').onclick = () => { if (isT(book.b)) return ribbons(); const r = book.L[place.l], i = st.marks.findIndex(m => m.b === book.b && m.id === r.id); if (i >= 0) st.marks.splice(i, 1); else st.marks.push({ b: book.b, id: r.id, i: place.i, label: gname(book.b) + ' · ' + _(r.t) }); save(); status(); };
 document.addEventListener('click', e => {
@@ -1181,6 +1182,7 @@ document.addEventListener('click', e => {
   else if (d.g) { const L = order.filter(r => r.g === d.g && (st.deep || !r.deep)); if (L.length < 2) { shut(); open(d.g); } else show(esc(gname(d.g)), L[0].k >= 0 ? parshas(L, r => go(d.g, r.id)) : L.map(r => link(esc(_(r.t)), '', go(d.g, r.id))).join('')); }
   else if (d.b) { shut(); open(d.b, d.id, d.s); }
 });
+Chok.init({ st, clock, show, shut, settings: () => { deepOn = false; settings(); }, awake, home, tell, steps, sleep: () => { unstep(); lock?.release?.().catch(() => {}); lock = null; } });
 look(); matchMedia('(prefers-color-scheme:dark)').addEventListener?.('change', look); home();
 // the first time, one question: which language
 if (!st.lang && !Q) show('שפה · שפראך · Language', `<div class="langs" style="padding-bottom:20px">${LANGS.map(([v, t]) => `<button data-k="lang" data-v="${v}">${t}</button>`).join('')}</div>`);
